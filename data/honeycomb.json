@@ -1,0 +1,14 @@
+[
+{"build": "HRI39", "tag": "android-3.0_r1", "notes": "Earliest Honeycomb version"},
+{"build": "HRI66", "tag": "android-3.0_r1.1", "notes": ""},
+{"build": "HWI69", "tag": "android-3.0_r1.2", "notes": ""},
+{"build": "HRI83", "tag": "android-3.0_r1.3", "notes": ""},
+{"build": "HMJ37", "tag": "android-3.1_r1", "notes": ""},
+{"build": "HTJ85B", "tag": "android-3.2_r1", "notes": ""},
+{"build": "HTK55D", "tag": "android-3.2.1_r1", "notes": ""},
+{"build": "HTK75D", "tag": "android-3.2.1_r2", "notes": ""},
+{"build": "HLK75C", "tag": "android-3.2.2_r1", "notes": ""},
+{"build": "HLK75D", "tag": "android-3.2.2_r2", "notes": ""},
+{"build": "HLK75F", "tag": "android-3.2.4_r1", "notes": ""},
+{"build": "HLK75H", "tag": "android-3.2.6_r1", "notes": "Latest Honeycomb version"}
+]
