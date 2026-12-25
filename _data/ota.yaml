@@ -1,0 +1,885 @@
+---
+metadata:
+  description: 'Android OTA updates: the A/B payload.bin format applied by update_engine, Virtual A/B
+    merge state, the misc partition and bootloader control block, and recovery commands'
+  credits:
+  - rickmark
+  sources:
+  - https://github.com/GrapheneOS/platform_system_update_engine/blob/84e8caedd50d942d657fcf1a94285a40d0461df6/update_metadata.proto
+  - https://github.com/GrapheneOS/platform_system_update_engine/blob/84e8caedd50d942d657fcf1a94285a40d0461df6/payload_consumer/payload_constants.cc
+  - https://github.com/GrapheneOS/platform_system_update_engine/blob/84e8caedd50d942d657fcf1a94285a40d0461df6/update_engine.conf
+  - https://github.com/GrapheneOS/platform_system_update_engine/blob/84e8caedd50d942d657fcf1a94285a40d0461df6/client_library/include/update_engine/update_status.h
+  - https://github.com/GrapheneOS/platform_system_update_engine/blob/84e8caedd50d942d657fcf1a94285a40d0461df6/common/error_code.h
+  - https://github.com/GrapheneOS/platform_bootable_recovery/blob/e22a98009c3411d2abb521998a75b09aeb223ba1/bootloader_message/include/bootloader_message/bootloader_message_core.h
+  - https://github.com/GrapheneOS/platform_bootable_recovery/blob/e22a98009c3411d2abb521998a75b09aeb223ba1/recovery.cpp
+  - https://github.com/GrapheneOS/platform_bootable_recovery/blob/e22a98009c3411d2abb521998a75b09aeb223ba1/recovery_main.cpp
+  - https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/boot/aidl/android/hardware/boot/MergeStatus.aidl
+  - https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/boot/aidl/android/hardware/boot/IBootControl.aidl
+  upstream:
+  - project: system/update_engine
+    fork: https://github.com/GrapheneOS/platform_system_update_engine
+    branch: 17-qpr2
+    commit: 84e8caedd50d942d657fcf1a94285a40d0461df6
+    commit_subject: Snap for 16212802 from c12794be6c7e2c56b84ea0e104d21edf99b72974 to 26Q4-release
+  - project: bootable/recovery
+    fork: https://github.com/GrapheneOS/platform_bootable_recovery
+    branch: 17-qpr2
+    commit: e22a98009c3411d2abb521998a75b09aeb223ba1
+    commit_subject: Snap for 16102614 from 9e66b277c7cb08657b12b323c69ac360990d12bc to 26Q4-release
+  - project: hardware/interfaces
+    fork: https://github.com/GrapheneOS/platform_hardware_interfaces
+    branch: 17-qpr2
+    commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+    commit_subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/41890051'] into
+      26Q4-release.
+  upstream_note: Read from the newest Google commit beneath the GrapheneOS patches on the 17-qpr2 branch
+    of the GrapheneOS fork. No GrapheneOS commit was used. Intended to match android-17.0.0_r2 (CP4A.261205.010)
+    but not yet compared with android.googlesource.com.
+  collections:
+  - payload
+  - payload_versions
+  - install_operations
+  - cow_merge_operations
+  - manifest
+  - update_status
+  - error_codes
+  - merge_status
+  - boot_control
+  - misc_layout
+  - bootloader_message
+  - misc_system_messages
+  - bcb_commands
+  - recovery_arguments
+  - recovery_files
+payload:
+  magic: CrAU
+  byte_order: big-endian
+  max_header_size: 24
+  layout:
+  - name: magic
+    type: char[4]
+    description: '"CrAU"'
+  - name: file_format_version
+    type: uint64
+    description: Payload major version
+  - name: manifest_size
+    type: uint64
+    description: Size of the serialized DeltaArchiveManifest
+  - name: metadata_signature_size
+    type: uint32
+    description: Present from major version 2
+  - name: manifest
+    type: DeltaArchiveManifest
+    description: Uncompressed protobuf
+  - name: metadata_signature_message
+    type: Signatures
+    description: Signature of everything before it
+  - name: blobs
+    description: Operation data addressed by data_offset and data_length
+  - name: payload_signatures_message_size
+    type: uint64
+  - name: payload_signatures_message
+    type: Signatures
+    description: Signature of the whole payload except the metadata signature
+  proto_package: chromeos_update_engine
+payload_versions:
+  major:
+    '2':
+      name: kBrilloMajorPayloadVersion
+      description: The only supported major version
+  minor:
+    '0':
+      name: kFullPayloadMinorVersion
+      description: Full payloads
+    '1':
+      name: kInPlaceMinorPayloadVersion
+      description: In-place delta
+      deprecated: true
+    '2':
+      name: kSourceMinorPayloadVersion
+      description: A to B delta; minimum supported
+    '3':
+      name: kOpSrcHashMinorPayloadVersion
+      description: Per-operation source hash
+    '4':
+      name: kBrotliBsdiffMinorPayloadVersion
+      description: BROTLI_BSDIFF, ZERO and DISCARD
+    '5':
+      name: kPuffdiffMinorPayloadVersion
+      description: PUFFDIFF
+    '6':
+      name: kVerityMinorPayloadVersion
+      description: Hash tree and FEC generation on the device
+    '7':
+      name: kPartialUpdateMinorPayloadVersion
+      description: Partial updates such as kernel only
+    '8':
+      name: kZucchiniMinorPayloadVersion
+      description: ZUCCHINI
+    '9':
+      name: kLZ4DIFFMinorPayloadVersion
+      description: LZ4DIFF operations; the version update_engine.conf declares
+    '10':
+      name: kZstdMinorPayloadVersion
+      description: REPLACE_ZSTD; maximum supported
+install_operations:
+  REPLACE:
+    value: 0
+    description: Write the attached data to dst_extents, zero-padded to the block size
+  REPLACE_BZ:
+    value: 1
+    description: bzip2-decompress the attached data into dst_extents
+  MOVE:
+    value: 2
+    description: Copy src_extents to dst_extents within one partition
+    deprecated: true
+  BSDIFF:
+    value: 3
+    description: Apply a bsdiff patch to src_extents of the same partition
+    deprecated: true
+  SOURCE_COPY:
+    value: 4
+    description: Copy src_extents of the old partition to dst_extents of the new one
+    minor_version: 2
+  SOURCE_BSDIFF:
+    value: 5
+    description: Apply a bsdiff patch to src_extents of the old partition
+    minor_version: 2
+  ZERO:
+    value: 6
+    description: Write zeros to dst_extents
+    minor_version: 4
+  DISCARD:
+    value: 7
+    description: Discard dst_extents; their contents become undefined
+    minor_version: 4
+  REPLACE_XZ:
+    value: 8
+    description: xz-decompress the attached data into dst_extents
+    minor_version: 3
+  PUFFDIFF:
+    value: 9
+    description: Apply a puffdiff patch to src_extents of the old partition
+    minor_version: 5
+  BROTLI_BSDIFF:
+    value: 10
+    description: Like SOURCE_BSDIFF with a brotli-compressed patch
+    minor_version: 4
+  ZUCCHINI:
+    value: 11
+    description: Apply a Zucchini patch
+    minor_version: 8
+  LZ4DIFF_BSDIFF:
+    value: 12
+    description: bsdiff patch over LZ4-decompressed blocks
+    minor_version: 9
+  LZ4DIFF_PUFFDIFF:
+    value: 13
+    description: puffdiff patch over LZ4-decompressed blocks
+    minor_version: 9
+  REPLACE_ZSTD:
+    value: 14
+    description: zstd-decompress the attached data into dst_extents
+    minor_version: 10
+cow_merge_operations:
+  COW_COPY:
+    value: 0
+    description: Identical blocks
+  COW_XOR:
+    value: 1
+    description: Source and destination blocks are highly similar
+  COW_REPLACE:
+    value: 2
+    description: Raw replace
+manifest:
+  DeltaArchiveManifest:
+    block_size:
+      number: 3
+      label: optional
+      type: uint32
+      default: 4096
+    signatures_offset:
+      number: 4
+      label: optional
+      type: uint64
+    signatures_size:
+      number: 5
+      label: optional
+      type: uint64
+    minor_version:
+      number: 12
+      label: optional
+      type: uint32
+      default: 0
+    partitions:
+      number: 13
+      label: repeated
+      type: PartitionUpdate
+    max_timestamp:
+      number: 14
+      label: optional
+      type: int64
+    dynamic_partition_metadata:
+      number: 15
+      label: optional
+      type: DynamicPartitionMetadata
+    partial_update:
+      number: 16
+      label: optional
+      type: bool
+    apex_info:
+      number: 17
+      label: repeated
+      type: ApexInfo
+    security_patch_level:
+      number: 18
+      label: optional
+      type: string
+  PartitionUpdate:
+    partition_name:
+      number: 1
+      label: required
+      type: string
+    run_postinstall:
+      number: 2
+      label: optional
+      type: bool
+    postinstall_path:
+      number: 3
+      label: optional
+      type: string
+    filesystem_type:
+      number: 4
+      label: optional
+      type: string
+    new_partition_signature:
+      number: 5
+      label: repeated
+      type: Signatures.Signature
+    old_partition_info:
+      number: 6
+      label: optional
+      type: PartitionInfo
+    new_partition_info:
+      number: 7
+      label: optional
+      type: PartitionInfo
+    operations:
+      number: 8
+      label: repeated
+      type: InstallOperation
+    postinstall_optional:
+      number: 9
+      label: optional
+      type: bool
+    hash_tree_data_extent:
+      number: 10
+      label: optional
+      type: Extent
+    hash_tree_extent:
+      number: 11
+      label: optional
+      type: Extent
+    hash_tree_algorithm:
+      number: 12
+      label: optional
+      type: string
+    hash_tree_salt:
+      number: 13
+      label: optional
+      type: bytes
+    fec_data_extent:
+      number: 14
+      label: optional
+      type: Extent
+    fec_extent:
+      number: 15
+      label: optional
+      type: Extent
+    fec_roots:
+      number: 16
+      label: optional
+      type: uint32
+      default: 2
+    version:
+      number: 17
+      label: optional
+      type: string
+    merge_operations:
+      number: 18
+      label: repeated
+      type: CowMergeOperation
+    estimate_cow_size:
+      number: 19
+      label: optional
+      type: uint64
+    estimate_op_count_max:
+      number: 20
+      label: optional
+      type: uint64
+  InstallOperation:
+    type:
+      number: 1
+      label: required
+      type: Type
+    data_offset:
+      number: 2
+      label: optional
+      type: uint64
+    data_length:
+      number: 3
+      label: optional
+      type: uint64
+    src_extents:
+      number: 4
+      label: repeated
+      type: Extent
+    src_length:
+      number: 5
+      label: optional
+      type: uint64
+    dst_extents:
+      number: 6
+      label: repeated
+      type: Extent
+    dst_length:
+      number: 7
+      label: optional
+      type: uint64
+    data_sha256_hash:
+      number: 8
+      label: optional
+      type: bytes
+    src_sha256_hash:
+      number: 9
+      label: optional
+      type: bytes
+  CowMergeOperation:
+    type:
+      number: 1
+      label: optional
+      type: Type
+    src_extent:
+      number: 2
+      label: optional
+      type: Extent
+    dst_extent:
+      number: 3
+      label: optional
+      type: Extent
+    src_offset:
+      number: 4
+      label: optional
+      type: uint32
+  Extent:
+    start_block:
+      number: 1
+      label: optional
+      type: uint64
+    num_blocks:
+      number: 2
+      label: optional
+      type: uint64
+  PartitionInfo:
+    size:
+      number: 1
+      label: optional
+      type: uint64
+    hash:
+      number: 2
+      label: optional
+      type: bytes
+  DynamicPartitionMetadata:
+    groups:
+      number: 1
+      label: repeated
+      type: DynamicPartitionGroup
+    snapshot_enabled:
+      number: 2
+      label: optional
+      type: bool
+    vabc_enabled:
+      number: 3
+      label: optional
+      type: bool
+    vabc_compression_param:
+      number: 4
+      label: optional
+      type: string
+    cow_version:
+      number: 5
+      label: optional
+      type: uint32
+    vabc_feature_set:
+      number: 6
+      label: optional
+      type: VABCFeatureSet
+    compression_factor:
+      number: 7
+      label: optional
+      type: uint64
+    disable_ublk:
+      number: 8
+      label: optional
+      type: bool
+    block_devices:
+      number: 9
+      label: repeated
+      type: SuperBlockDevice
+  DynamicPartitionGroup:
+    name:
+      number: 1
+      label: required
+      type: string
+    size:
+      number: 2
+      label: optional
+      type: uint64
+    partition_names:
+      number: 3
+      label: repeated
+      type: string
+  SuperBlockDevice:
+    name:
+      number: 1
+      label: optional
+      type: string
+    size:
+      number: 2
+      label: optional
+      type: uint64
+  VABCFeatureSet:
+    threaded:
+      number: 1
+      label: optional
+      type: bool
+    batch_writes:
+      number: 2
+      label: optional
+      type: bool
+  ApexInfo:
+    package_name:
+      number: 1
+      label: optional
+      type: string
+    version:
+      number: 2
+      label: optional
+      type: int64
+    is_compressed:
+      number: 3
+      label: optional
+      type: bool
+    decompressed_size:
+      number: 4
+      label: optional
+      type: int64
+update_status:
+  IDLE:
+    value: 0
+  CHECKING_FOR_UPDATE:
+    value: 1
+  UPDATE_AVAILABLE:
+    value: 2
+  DOWNLOADING:
+    value: 3
+  VERIFYING:
+    value: 4
+  FINALIZING:
+    value: 5
+  UPDATED_NEED_REBOOT:
+    value: 6
+  REPORTING_ERROR_EVENT:
+    value: 7
+  ATTEMPTING_ROLLBACK:
+    value: 8
+  DISABLED:
+    value: 9
+  NEED_PERMISSION_TO_UPDATE:
+    value: 10
+  CLEANUP_PREVIOUS_UPDATE:
+    value: 11
+error_codes:
+  kSuccess:
+    value: 0
+  kError:
+    value: 1
+  kFilesystemCopierError:
+    value: 4
+  kPostinstallRunnerError:
+    value: 5
+  kPayloadMismatchedType:
+    value: 6
+  kInstallDeviceOpenError:
+    value: 7
+  kKernelDeviceOpenError:
+    value: 8
+  kDownloadTransferError:
+    value: 9
+  kPayloadHashMismatchError:
+    value: 10
+  kPayloadSizeMismatchError:
+    value: 11
+  kDownloadPayloadVerificationError:
+    value: 12
+  kDownloadNewPartitionInfoError:
+    value: 13
+  kDownloadWriteError:
+    value: 14
+  kNewRootfsVerificationError:
+    value: 15
+  kNewKernelVerificationError:
+    value: 16
+  kSignedDeltaPayloadExpectedError:
+    value: 17
+  kDownloadPayloadPubKeyVerificationError:
+    value: 18
+  kPostinstallBootedFromFirmwareB:
+    value: 19
+  kDownloadStateInitializationError:
+    value: 20
+  kDownloadInvalidMetadataMagicString:
+    value: 21
+  kDownloadSignatureMissingInManifest:
+    value: 22
+  kDownloadManifestParseError:
+    value: 23
+  kDownloadMetadataSignatureError:
+    value: 24
+  kDownloadMetadataSignatureVerificationError:
+    value: 25
+  kDownloadMetadataSignatureMismatch:
+    value: 26
+  kDownloadOperationHashVerificationError:
+    value: 27
+  kDownloadOperationExecutionError:
+    value: 28
+  kDownloadOperationHashMismatch:
+    value: 29
+  kDownloadInvalidMetadataSize:
+    value: 32
+  kDownloadInvalidMetadataSignature:
+    value: 33
+  kDownloadOperationHashMissingError:
+    value: 38
+  kDownloadMetadataSignatureMissingError:
+    value: 39
+  kPostinstallPowerwashError:
+    value: 41
+  kUpdateCanceledByChannelChange:
+    value: 42
+  kPostinstallFirmwareRONotUpdatable:
+    value: 43
+  kUnsupportedMajorPayloadVersion:
+    value: 44
+  kUnsupportedMinorPayloadVersion:
+    value: 45
+  kFilesystemVerifierError:
+    value: 47
+  kUserCanceled:
+    value: 48
+  kNonCriticalUpdateInOOBE:
+    value: 49
+  kPayloadTimestampError:
+    value: 51
+  kUpdatedButNotActive:
+    value: 52
+  kNoUpdate:
+    value: 53
+  kRollbackNotPossible:
+    value: 54
+  kVerityCalculationError:
+    value: 56
+  kInternalLibCurlError:
+    value: 57
+  kUnresolvedHostError:
+    value: 58
+  kUnresolvedHostRecovered:
+    value: 59
+  kNotEnoughSpace:
+    value: 60
+  kDeviceCorrupted:
+    value: 61
+  kPackageExcludedFromUpdate:
+    value: 62
+  kPostInstallMountError:
+    value: 63
+  kOverlayfsenabledError:
+    value: 64
+  kUpdateProcessing:
+    value: 65
+  kUpdateAlreadyInstalled:
+    value: 66
+  kDevModeFlag:
+    value: 2147483648
+    flag: true
+  kResumedFlag:
+    value: 1073741824
+    flag: true
+  kTestImageFlag:
+    value: 536870912
+    flag: true
+merge_status:
+  NONE:
+    value: 0
+    description: No snapshot or merge in progress
+  UNKNOWN:
+    value: 1
+    description: Merge status could not be determined
+  SNAPSHOTTED:
+    value: 2
+    description: Partitions are snapshotted but no merge has started
+  MERGING:
+    value: 3
+    description: A merge is in progress
+  CANCELLED:
+    value: 4
+    description: The bootloader canceled a merge
+boot_control:
+  interface: android.hardware.boot.IBootControl
+  methods:
+  - getActiveBootSlot
+  - getCurrentSlot
+  - getNumberSlots
+  - getSnapshotMergeStatus
+  - getSuffix
+  - isSlotBootable
+  - isSlotMarkedSuccessful
+  - markBootSuccessful
+  - setActiveBootSlot
+  - setSlotAsUnbootable
+  - setSnapshotMergeStatus
+misc_layout:
+  BOOTLOADER_MESSAGE_OFFSET_IN_MISC:
+    offset: 0
+    size: 2048
+    description: bootloader_message
+  VENDOR_SPACE_OFFSET_IN_MISC:
+    offset: 2048
+    description: Vendor bootloader space up to 16K; 2K to 4K may hold bootloader_message_ab
+  WIPE_PACKAGE_OFFSET_IN_MISC:
+    offset: 16384
+    description: Wipe package for A/B devices, used by uncrypt and recovery, up to 32K
+  SYSTEM_SPACE_OFFSET_IN_MISC:
+    offset: 32768
+    size: 32768
+    description: AOSP system space holding misc_system_messages in order
+bootloader_message:
+  struct: bootloader_message
+  size: 2048
+  fields:
+  - name: command
+    type: char[32]
+    offset: 0
+    size: 32
+    description: BCB command, see bcb_commands
+  - name: status
+    type: char[32]
+    offset: 32
+    size: 32
+  - name: recovery
+    type: char[768]
+    offset: 64
+    size: 768
+    description: Recovery arguments, newline separated, starting with "recovery"
+  - name: stage
+    type: char[32]
+    offset: 832
+    size: 32
+    description: Stage of a multistage package
+  - name: reserved
+    type: char[1184]
+    offset: 864
+    size: 1184
+misc_system_messages:
+  misc_virtual_ab_message:
+    offset: 0
+    size: 64
+    version: 2
+    magic: '0x56740AB0'
+    fields:
+    - name: version
+      type: uint8_t
+      offset: 0
+      size: 1
+    - name: magic
+      type: uint32_t
+      offset: 1
+      size: 4
+    - name: merge_status
+      type: uint8_t
+      offset: 5
+      size: 1
+      description: A merge_status value
+    - name: source_slot
+      type: uint8_t
+      offset: 6
+      size: 1
+      description: Slot when merge_status was written
+    - name: reserved
+      type: uint8_t[57]
+      offset: 7
+      size: 57
+  misc_memtag_message:
+    offset: 64
+    size: 64
+    version: 1
+    magic: '0x5afefe5a'
+    fields:
+    - name: version
+      type: uint8_t
+      offset: 0
+      size: 1
+    - name: magic
+      type: uint32_t
+      offset: 1
+      size: 4
+    - name: memtag_mode
+      type: uint32_t
+      offset: 5
+      size: 4
+    - name: reserved
+      type: uint8_t[55]
+      offset: 9
+      size: 55
+    flags:
+      MISC_MEMTAG_MODE_MEMTAG: '0x1'
+      MISC_MEMTAG_MODE_MEMTAG_ONCE: '0x2'
+      MISC_MEMTAG_MODE_MEMTAG_KERNEL: '0x4'
+      MISC_MEMTAG_MODE_MEMTAG_KERNEL_ONCE: '0x8'
+      MISC_MEMTAG_MODE_MEMTAG_OFF: '0x10'
+      MISC_MEMTAG_MODE_FORCED: '0x20'
+  misc_kcmdline_message:
+    offset: 128
+    size: 64
+    version: 1
+    magic: '0x6ab5110c'
+    fields:
+    - name: version
+      type: uint8_t
+      offset: 0
+      size: 1
+    - name: magic
+      type: uint32_t
+      offset: 1
+      size: 4
+    - name: kcmdline_flags
+      type: uint64_t
+      offset: 5
+      size: 8
+    - name: reserved
+      type: uint8_t[51]
+      offset: 13
+      size: 51
+    flags:
+      MISC_KCMDLINE_BINDER_FORCE_RUST: '0x1'
+      MISC_KCMDLINE_BINDER_FORCE_C: '0x2'
+  misc_control_message:
+    offset: 192
+    size: 64
+    version: 1
+    magic: '0x736d6f72'
+    fields:
+    - name: version
+      type: uint8_t
+      offset: 0
+      size: 1
+    - name: magic
+      type: uint32_t
+      offset: 1
+      size: 4
+    - name: misctrl_flags
+      type: uint64_t
+      offset: 5
+      size: 8
+    - name: reserved
+      type: uint8_t[51]
+      offset: 13
+      size: 51
+    flags:
+      MISC_CONTROL_16KB_BEFORE: '0x1'
+  misc_gsi_message:
+    offset: 256
+    size: 64
+    version: 1
+    magic: '0x6d677369'
+    description: DSU state so fastboot gsi works from the bootloader
+    fields:
+    - name: version
+      type: uint8_t
+      offset: 0
+      size: 1
+    - name: magic
+      type: uint32_t
+      offset: 1
+      size: 4
+    - name: status
+      type: uint8_t
+      offset: 5
+      size: 1
+    - name: attempt
+      type: uint8_t
+      offset: 6
+      size: 1
+    - name: active_slot
+      type: char[33]
+      offset: 7
+      size: 33
+    - name: reserved
+      type: uint8_t[24]
+      offset: 40
+      size: 24
+bcb_commands:
+  boot-recovery:
+    description: Boot recovery with the arguments in the recovery field
+  boot-fastboot:
+    description: Boot recovery straight into fastbootd
+  boot-rescue:
+    description: Boot recovery into rescue mode
+  bootonce-bootloader:
+    description: Stop in the bootloader on the next boot
+  boot-quiescent:
+    description: Written by recovery to keep quiescent mode across a reboot
+recovery_arguments:
+- name: --update_package
+  argument: path
+  description: Verify and install an OTA package
+- name: --install_with_fuse
+  description: Install the package through FUSE
+- name: --wipe_data
+  description: Erase user data and cache, then reboot
+- name: --prompt_and_wipe_data
+  description: Tell the user data is corrupt and wipe it with consent
+- name: --wipe_cache
+  description: Wipe cache only, then reboot
+- name: --wipe_ab
+- name: --wipe_package_size
+  argument: size
+- name: --reformat_data
+  argument: filesystem
+- name: --keep_memtag_mode
+- name: --show_text
+  description: Show the recovery text menu
+- name: --just_exit
+  description: Do nothing; exit and reboot
+- name: --sideload
+- name: --sideload_auto_reboot
+- name: --rescue
+- name: --fastboot
+  description: Start fastbootd
+- name: --locale
+  argument: locale
+- name: --reason
+  argument: reason
+- name: --retry_count
+  argument: count
+- name: --security
+- name: --shutdown_after
+recovery_files:
+- name: /cache/recovery/command
+  description: Arguments for recovery, one per line
+- name: /cache/recovery/log
+  description: Combined log of recovery runs
+- name: /cache/recovery/last_log
+- name: /cache/recovery/last_kmsg
+- name: /cache/recovery/last_locale
