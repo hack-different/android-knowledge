@@ -1,0 +1,1450 @@
+---
+metadata:
+  description: 'APEX modules built from AOSP for Android 17: where each is defined, its manifest, contents, the release it launched in, and the classpath jars it carries'
+  credits:
+  - rickmark
+  sources:
+  - https://github.com/GrapheneOS/platform_build/tree/db2af4273fbe327f4d082f92e42193fbbedc3d1b/target/product
+  - https://github.com/GrapheneOS/platform_art/tree/17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2
+  - https://github.com/GrapheneOS/platform_bionic/tree/1e1721d77f0129d8c097bc7a745c65cece499ae1
+  - https://github.com/GrapheneOS/platform_external_conscrypt/tree/5cf7a620f867e90ff22a5f0c0ec93cccc655e30d
+  - https://github.com/GrapheneOS/platform_external_icu/tree/1e7e33d3e9d275174ee05ff172ad48c88b710106
+  - https://github.com/GrapheneOS/platform_frameworks_av/tree/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e
+  - https://github.com/GrapheneOS/platform_hardware_interfaces/tree/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+  - https://github.com/GrapheneOS/platform_packages_modules_AdServices/tree/7a7b46c1568bd9604a7201f39a86f79b8d0dd043
+  - https://github.com/GrapheneOS/platform_packages_modules_AppSearch/tree/46e27dcdb2b598abb11a32e34d9413167949a754
+  - https://github.com/GrapheneOS/platform_packages_modules_Bluetooth/tree/7b79fed755a8431b61c86e899833e188a9999aba
+  - https://github.com/GrapheneOS/platform_packages_modules_ConfigInfrastructure/tree/1e8ea321c04d57cff55385fa507beeeb67e51b66
+  - https://github.com/GrapheneOS/platform_packages_modules_Connectivity/tree/0aadd7d299818ab59e0b8e231dd280e5bf214e2e
+  - https://github.com/GrapheneOS/platform_packages_modules_DnsResolver/tree/901c355e9b264d0c7d5da43ca8ae9e321c5039e4
+  - https://github.com/GrapheneOS/platform_packages_modules_HealthFitness/tree/1185eb3cc61ee2168d885bdcc28b1dc57780e034
+  - https://github.com/GrapheneOS/platform_packages_modules_NetworkStack/tree/86761b27ac465267c08ad1d722651890ea6a6bc4
+  - https://github.com/GrapheneOS/platform_packages_modules_Nfc/tree/d1ff68e8d96b0dbf6820783416ece5e98d55570e
+  - https://github.com/GrapheneOS/platform_packages_modules_Permission/tree/9fcbe4397cca9a9c4f70ed61390ccbdbb79e733f
+  - https://github.com/GrapheneOS/platform_packages_modules_RemoteKeyProvisioning/tree/1f48c2f389d328c44275f900c9f9835b2abd7cf1
+  - https://github.com/GrapheneOS/platform_packages_modules_StatsD/tree/23b6a73e1dce8d5b801d9c4740c443e8011cc11a
+  - https://github.com/GrapheneOS/platform_packages_modules_Uwb/tree/3a857c27a5bac56fed4aba151248dbe6de87b8e4
+  - https://github.com/GrapheneOS/platform_packages_modules_Virtualization/tree/52a278e3355aeffb1bd87e355a17a76a75d228a6
+  - https://github.com/GrapheneOS/platform_packages_modules_Wifi/tree/ad9e09123cdc332e21b4e66186d2b71d9a097f7c
+  - https://github.com/GrapheneOS/platform_packages_modules_adb/tree/9a91d7d1e4a70e449b87f7e4131b38869e92b5ef
+  - https://github.com/GrapheneOS/platform_packages_providers_MediaProvider/tree/09e526d23570781660a430bcde6ddabb11c8eb5f
+  - https://github.com/GrapheneOS/platform_system_timezone/tree/998e33760cb22ff07437e654e56a5cee21ce587b
+  source_note: Read from the upstream Google commits beneath the GrapheneOS patches on the 17-qpr2 branches of GrapheneOS forks on GitHub (the commit per project is in each entry). build/make is at db2af4273fbe327f4d082f92e42193fbbedc3d1b, "Version bump to CP4A.261205.010", the build of android-17.0.0_r2. None of this was compared with android.googlesource.com. launched comes from the <letter>-launched-apex-module defaults an APEX uses. installed_by and the jar lists come from build/make/target/product (base_system.mk, default_art_config.mk and others), with any RELEASE_ flag condition. Entries marked source_unread are installed by build/make but their project has no GrapheneOS fork, so their definition was not read. contents lists only the top-level lists of the apex module, not those under arch, multilib or select().
+  collections:
+  - apexes
+apexes:
+  com.android.adbd:
+    source:
+      project: packages/modules/adb
+      path: apex/Android.bp
+      commit: 9a91d7d1e4a70e449b87f7e4131b38869e92b5ef
+      url: https://github.com/GrapheneOS/platform_packages_modules_adb/blob/9a91d7d1e4a70e449b87f7e4131b38869e92b5ef/apex/Android.bp
+    launched:
+      defaults: r-launched-apex-module
+      android: 11
+    compressible: true
+    key: com.android.adbd.key
+    certificate: com.android.adbd.certificate
+    contents:
+      binaries:
+      - adbd
+      prebuilts:
+      - com.android.adbd.init.rc
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+  com.android.adservices:
+    source:
+      project: packages/modules/AdServices
+      path: apex/Android.bp
+      commit: 7a7b46c1568bd9604a7201f39a86f79b8d0dd043
+      url: https://github.com/GrapheneOS/platform_packages_modules_AdServices/blob/7a7b46c1568bd9604a7201f39a86f79b8d0dd043/apex/Android.bp
+    launched:
+      defaults: t-launched-apex-module
+      android: 13
+    key: com.android.adservices.key
+    certificate: com.android.adservices.certificate
+    contents:
+      bootclasspath_fragments:
+      - com.android.adservices-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - com.android.adservices-systemserverclasspath-fragment
+      apps:
+      - AdServicesApk
+      - SdkSandbox
+      prebuilts:
+      - current_sdkinfo
+      jni_libs:
+      - libhpke_jni
+      - libtflite_support_classifiers_native
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-adservices
+    - framework-sdksandbox
+    system_server_jars:
+    - service-adservices
+    - service-sdksandbox
+  com.android.appsearch:
+    source:
+      project: packages/modules/AppSearch
+      path: /Android.bp
+      commit: 46e27dcdb2b598abb11a32e34d9413167949a754
+      url: https://github.com/GrapheneOS/platform_packages_modules_AppSearch/blob/46e27dcdb2b598abb11a32e34d9413167949a754/Android.bp
+    launched:
+      defaults: t-launched-apex-module
+      android: 13
+    key: com.android.appsearch.key
+    certificate: com.android.appsearch.certificate
+    contents:
+      bootclasspath_fragments:
+      - com.android.appsearch-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - com.android.appsearch-systemserverclasspath-fragment
+      apps:
+      - com.android.appsearch.apk
+      prebuilts:
+      - current_sdkinfo
+      jni_libs:
+      - libappsearchservice
+      - libicing_anywhere
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-appsearch
+    system_server_jars:
+    - service-appsearch
+  com.android.art:
+    source:
+      project: art
+      path: build/apex/Android.bp
+      commit: 17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2
+      url: https://github.com/GrapheneOS/platform_art/blob/17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2/build/apex/Android.bp
+    provide_native_libs:
+    - libjdwp.so
+    require_native_libs:
+    - libicu_jni.so
+    - libcom_android_compos_ffi_c.so
+    launched:
+      defaults: s-launched-apex-module
+      android: 12
+    key: com.android.art.key
+    certificate: com.android.art.certificate
+    contents:
+      bootclasspath_fragments:
+      - art-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - art-systemserverclasspath-fragment
+      native_shared_libs:
+      - libadbconnection
+      - libandroidio
+      - libart
+      - libdexfile
+      - libexpat
+      - libnativebridge
+      - libnativehelper
+      - libnativeloader
+      - libopenjdk
+      - libopenjdkjvm
+      - libopenjdkjvmti
+      - libperfetto_hprof
+      - libsigchain
+      prebuilts:
+      - art-linker-config
+      - com.android.art.init.rc
+      - current_sdkinfo
+      - dirty-image-objects-art
+    installed_by:
+    - makefile: build/make/target/product/generic.mk
+    - makefile: build/make/target/product/runtime_libart.mk
+      condition: not ifeq (true,$(PRODUCT_ART_TARGET_INCLUDE_DEBUG_BUILD))
+    system_server_jars:
+    - service-art
+  com.android.art.debug:
+    source:
+      project: art
+      path: build/apex/Android.bp
+      commit: 17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2
+      url: https://github.com/GrapheneOS/platform_art/blob/17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2/build/apex/Android.bp
+    manifest_name: com.android.art
+    manifest_version: 990091000
+    provide_native_libs:
+    - libjdwp.so
+    require_native_libs:
+    - libicu_jni.so
+    - libcom_android_compos_ffi_c.so
+    launched:
+      defaults: s-launched-apex-module
+      android: 12
+    key: com.android.art.key
+    certificate: com.android.art.certificate
+    contents:
+      bootclasspath_fragments:
+      - art-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - art-systemserverclasspath-fragment
+      native_shared_libs:
+      - libadbconnection
+      - libadbconnectiond
+      - libandroidio
+      - libart
+      - libartd
+      - libdexfile
+      - libdexfiled
+      - libexpat
+      - libnativebridge
+      - libnativehelper
+      - libnativeloader
+      - libopenjdk
+      - libopenjdkd
+      - libopenjdkjvm
+      - libopenjdkjvmti
+      - libopenjdkjvmtid
+      - libperfetto_hprof
+      - libperfetto_hprofd
+      - libsigchain
+      prebuilts:
+      - art-linker-config
+      - com.android.art.init.rc
+      - current_sdkinfo
+      - dirty-image-objects-art
+    installed_by:
+    - makefile: build/make/target/product/generic.mk
+    - makefile: build/make/target/product/runtime_libart.mk
+      condition: ifeq (true,$(PRODUCT_ART_TARGET_INCLUDE_DEBUG_BUILD))
+  com.android.bettertogether:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+      condition: ifeq ($(RELEASE_BETTERTOGETHER_MODULE),true)
+    boot_jars:
+    - jar: framework-bettertogether
+      condition: ifeq ($(RELEASE_BETTERTOGETHER_MODULE),true)
+    standalone_system_server_jars:
+    - jar: service-device-to-device
+      condition: ifeq ($(RELEASE_BETTERTOGETHER_MODULE),true)
+    system_server_jars:
+    - jar: service-device-to-device
+      condition: ifeq ($(RELEASE_BETTERTOGETHER_MODULE),true)
+    source_unread: true
+  com.android.bt:
+    source:
+      project: packages/modules/Bluetooth
+      path: apex/Android.bp
+      commit: 7b79fed755a8431b61c86e899833e188a9999aba
+      url: https://github.com/GrapheneOS/platform_packages_modules_Bluetooth/blob/7b79fed755a8431b61c86e899833e188a9999aba/apex/Android.bp
+    launched:
+      defaults: b-launched-apex-module
+      android: 16
+    key: com.android.bt.key
+    certificate: com.android.bt.certificate
+    contents:
+      bootclasspath_fragments:
+      - com.android.bt-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - com.android.bt-systemserverclasspath-fragment
+      apps:
+      - Bluetooth
+      prebuilts:
+      - audio_set_configurations_bfbs
+      - audio_set_configurations_json
+      - audio_set_scenarios_bfbs
+      - audio_set_scenarios_json
+      - audio_set_scenarios_test_json
+      - bt_stack.conf
+      - interop_database.conf
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-bluetooth
+    standalone_system_server_jars:
+    - service-bluetooth
+  com.android.cellbroadcast:
+    installed_by:
+    - makefile: build/make/target/product/telephony_system.mk
+    source_unread: true
+  com.android.compos:
+    source:
+      project: packages/modules/Virtualization
+      path: build/compos/Android.bp
+      commit: 52a278e3355aeffb1bd87e355a17a76a75d228a6
+      url: https://github.com/GrapheneOS/platform_packages_modules_Virtualization/blob/52a278e3355aeffb1bd87e355a17a76a75d228a6/build/compos/Android.bp
+    provide_native_libs:
+    - libcom_android_compos_ffi_c.so
+    updatable: false
+    system_ext_specific: true
+    key: com.android.compos.key
+    certificate: com.android.compos.certificate
+    contents:
+      systemserverclasspath_fragments:
+      - com.android.compos-systemserverclasspath-fragment
+      native_shared_libs:
+      - libcom_android_compos_ffi_c
+      - libminijail
+      binaries:
+      - compos_key_helper
+      - compos_verify
+      - composd
+      - composd_cmd
+      - compsvc
+      apps:
+      - CompOSPayloadApp
+      prebuilts:
+      - com.android.compos.init.rc
+  com.android.configinfrastructure:
+    source:
+      project: packages/modules/ConfigInfrastructure
+      path: apex/Android.bp
+      commit: 1e8ea321c04d57cff55385fa507beeeb67e51b66
+      url: https://github.com/GrapheneOS/platform_packages_modules_ConfigInfrastructure/blob/1e8ea321c04d57cff55385fa507beeeb67e51b66/apex/Android.bp
+    launched:
+      defaults: u-launched-apex-module
+      android: 14
+    key: com.android.configinfrastructure.key
+    certificate: com.android.configinfrastructure.certificate
+    contents:
+      bootclasspath_fragments:
+      - com.android.configinfrastructure-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - com.android.configinfrastructure-systemserverclasspath-fragment
+      binaries:
+      - aconfigd-mainline
+      - aflags_updatable
+      prebuilts:
+      - com.android.configinfrastrcture.init.rc
+      - current_sdkinfo
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-configinfrastructure
+    system_server_jars:
+    - service-configinfrastructure
+  com.android.conscrypt:
+    source:
+      project: external/conscrypt
+      path: apex/Android.bp
+      commit: 5cf7a620f867e90ff22a5f0c0ec93cccc655e30d
+      url: https://github.com/GrapheneOS/platform_external_conscrypt/blob/5cf7a620f867e90ff22a5f0c0ec93cccc655e30d/apex/Android.bp
+    launched:
+      defaults: q-launched-apex-module
+      android: 10
+    compressible: true
+    key: apex.conscrypt.key
+    certificate: com.android.conscrypt.certificate
+    contents:
+      bootclasspath_fragments:
+      - com.android.conscrypt-bootclasspath-fragment
+      binaries:
+      - boringssl_self_test
+      prebuilts:
+      - cacerts_apex
+      - com.android.conscrypt.ld.config.txt
+      - current_sdkinfo
+      jni_libs:
+      - libjavacrypto
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - conscrypt
+    - framework-conscrypt-nsc
+  com.android.crashrecovery:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-crashrecovery
+    system_server_jars:
+    - service-crashrecovery
+    source_unread: true
+  com.android.devicelock:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-devicelock
+    standalone_system_server_jars:
+    - service-devicelock
+    source_unread: true
+  com.android.extservices:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    source_unread: true
+  com.android.files:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+      condition: ifeq ($(RELEASE_FILES_MODULE),true)
+    - makefile: build/make/target/product/handheld_system.mk
+    source_unread: true
+  com.android.hardware.audio:
+    source:
+      project: hardware/interfaces
+      path: audio/aidl/default/apex/com.android.hardware.audio/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/audio/aidl/default/apex/com.android.hardware.audio/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      native_shared_libs:
+      - libaecsw
+      - libagc1sw
+      - libagc2sw
+      - libbassboostsw
+      - libbundleaidl
+      - libdownmixaidl
+      - libdynamicsprocessingaidl
+      - libenvreverbsw
+      - libequalizersw
+      - liberaser
+      - libextensioneffect
+      - libhapticgeneratoraidl
+      - libloudnessenhanceraidl
+      - libnssw
+      - libpreprocessingaidl
+      - libpresetreverbsw
+      - libreverbaidl
+      - libspatializersw
+      - libvirtualizersw
+      - libvisualizeraidl
+      - libvolumesw
+      binaries:
+      - android.hardware.audio.effect.service-aidl.example
+      - android.hardware.audio.service-aidl.example
+      prebuilts:
+      - android.hardware.audio.service-aidl.example.rc
+      - android.hardware.audio.service-aidl.xml
+      - android.hardware.bluetooth.audio.xml
+      - audio_eraser_classifier_model
+      - audio_eraser_separator_model
+  com.android.hardware.authsecret:
+    source:
+      project: hardware/interfaces
+      path: authsecret/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/authsecret/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.authsecret-service.example
+      prebuilts:
+      - android.hardware.authsecret-service.example.rc
+      - android.hardware.authsecret-service.example.xml
+  com.android.hardware.biometrics.face.virtual:
+    source:
+      project: hardware/interfaces
+      path: biometrics/face/aidl/default/apex/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/biometrics/face/aidl/default/apex/Android.bp
+    manifest_version: 2
+    updatable: false
+    system_ext_specific: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.biometrics.face-service.example
+      prebuilts:
+      - face-virtual-apex.rc
+      - face_virtual
+      - inactive
+  com.android.hardware.biometrics.fingerprint.virtual:
+    source:
+      project: hardware/interfaces
+      path: biometrics/fingerprint/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/biometrics/fingerprint/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    system_ext_specific: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.biometrics.fingerprint-service.example
+      prebuilts:
+      - fingerprint-virtual.rc
+      - fingerprint_virtual
+      - inactive
+    installed_by:
+    - makefile: build/make/target/product/base_product.mk
+  com.android.hardware.boot:
+    source:
+      project: hardware/interfaces
+      path: boot/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/boot/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.boot-service.default
+      prebuilts:
+      - android.hardware.boot-service.default.rc
+  com.android.hardware.cas:
+    source:
+      project: hardware/interfaces
+      path: cas/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/cas/aidl/default/Android.bp
+    manifest_version: 1
+    require_native_libs:
+    - :mediacas
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.cas-service.example
+      prebuilts:
+      - android.hardware.cas-service.xml
+      - cas-default.rc
+    installed_by:
+    - makefile: build/make/target/product/base_vendor.mk
+  com.android.hardware.contexthub:
+    source:
+      project: hardware/interfaces
+      path: contexthub/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/contexthub/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.contexthub-service.example
+      prebuilts:
+      - android.hardware.context_hub.prebuilt.xml
+      - android.hardware.contexthub-service.example.rc
+      - contexthub-default.xml
+  com.android.hardware.dumpstate:
+    source:
+      project: hardware/interfaces
+      path: dumpstate/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/dumpstate/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.dumpstate-service.example
+      prebuilts:
+      - dumpstate-default.rc
+      - dumpstate-default.xml
+  com.android.hardware.gatekeeper.nonsecure:
+    source:
+      project: hardware/interfaces
+      path: gatekeeper/aidl/software/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/gatekeeper/aidl/software/Android.bp
+    manifest_name: com.android.hardware.gatekeeper
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.google.cf.apex.key
+    certificate: com.google.cf.apex.certificate
+    contents:
+      binaries:
+      - android.hardware.gatekeeper-service.nonsecure
+      prebuilts:
+      - android.hardware.gatekeeper-service.nonsecure.rc
+      - gatekeeper_nonsecure_vintf
+  com.android.hardware.gatekeeper.rust.nonsecure:
+    source:
+      project: hardware/interfaces
+      path: gatekeeper/aidl/software/rust/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/gatekeeper/aidl/software/rust/Android.bp
+    manifest_name: com.android.hardware.gatekeeper
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.google.cf.apex.key
+    certificate: com.google.cf.apex.certificate
+    contents:
+      binaries:
+      - android.hardware.gatekeeper-service.rust.nonsecure
+      prebuilts:
+      - android.hardware.gatekeeper-service.rust.nonsecure.rc
+      - gatekeeper_nonsecure_vintf
+  com.android.hardware.gnss:
+    source:
+      project: hardware/interfaces
+      path: gnss/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/gnss/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.gnss-service.example
+      prebuilts:
+      - android.hardware.location.gps.prebuilt.xml
+      - gnss-default.rc
+      - gnss-default.xml
+  com.android.hardware.input.processor:
+    source:
+      project: hardware/interfaces
+      path: input/processor/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/input/processor/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.input.processor-service.example
+      prebuilts:
+      - android.hardware.input.processor.xml
+      - inputprocessor-default.rc
+  com.android.hardware.keymint.rust_nonsecure:
+    source:
+      project: hardware/interfaces
+      path: security/keymint/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/security/keymint/aidl/default/Android.bp
+    manifest_name: com.android.hardware.keymint
+    manifest_version: 1
+    updatable: false
+    soc_specific: true
+    key: com.google.cf.apex.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.security.keymint-service.nonsecure
+      prebuilts:
+      - android.hardware.hardware_keystore.xml
+      - keymint_aidl_nonsecure_init_rc
+  com.android.hardware.memtrack:
+    source:
+      project: hardware/interfaces
+      path: memtrack/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/memtrack/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.memtrack-service.apex
+      prebuilts:
+      - memtrack-default-apex.rc
+      - memtrack-default.xml
+  com.android.hardware.net.nlinterceptor:
+    source:
+      project: hardware/interfaces
+      path: wifi/netlinkinterceptor/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/wifi/netlinkinterceptor/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.net.nlinterceptor-service.default
+      prebuilts:
+      - nlinterceptor.rc
+      - nlinterceptor.xml
+  com.android.hardware.nfc:
+    source:
+      project: hardware/interfaces
+      path: nfc/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/nfc/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.nfc-service
+      prebuilts:
+      - android.hardware.nfc.hce.prebuilt.xml
+      - android.hardware.nfc.prebuilt.xml
+      - libnfc-hal.conf-default
+      - nfc-service.rc
+      - nfc-service.xml
+  com.android.hardware.power:
+    source:
+      project: hardware/interfaces
+      path: power/aidl/default/apex/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/power/aidl/default/apex/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.power-service.example
+      - android.hardware.power.stats-service.example
+      prebuilts:
+      - android.hardware.power.stats.xml
+      - android.hardware.power.xml
+      - com.android.hardware.power.rc
+  com.android.hardware.rebootescrow:
+    source:
+      project: hardware/interfaces
+      path: rebootescrow/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/rebootescrow/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.rebootescrow-service.default
+      prebuilts:
+      - android.hardware.reboot_escrow.prebuilt.xml
+      - rebootescrow-default.rc
+      - rebootescrow-default.xml
+  com.android.hardware.secure_element:
+    source:
+      project: hardware/interfaces
+      path: secure_element/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/secure_element/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.secure_element-service.example
+      prebuilts:
+      - secure_element.rc
+      - secure_element.xml
+  com.android.hardware.security.authgraph:
+    source:
+      project: hardware/interfaces
+      path: security/authgraph/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/security/authgraph/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.security.authgraph-service.nonsecure
+      prebuilts:
+      - authgraph.rc
+      - authgraph.xml
+  com.android.hardware.security.secretkeeper:
+    source:
+      project: hardware/interfaces
+      path: security/secretkeeper/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/security/secretkeeper/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.security.secretkeeper-service.nonsecure
+      prebuilts:
+      - secretkeeper.rc
+      - secretkeeper.xml
+  com.android.hardware.sensors:
+    source:
+      project: hardware/interfaces
+      path: sensors/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/sensors/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.sensors-service.example
+      prebuilts:
+      - sensors-default.rc
+      - sensors-default.xml
+  com.android.hardware.tetheroffload:
+    source:
+      project: hardware/interfaces
+      path: tetheroffload/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/tetheroffload/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.tetheroffload-service.example
+      prebuilts:
+      - tetheroffload-example.rc
+      - tetheroffload-example.xml
+  com.android.hardware.thermal:
+    source:
+      project: hardware/interfaces
+      path: thermal/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/thermal/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.thermal-service.example
+      prebuilts:
+      - android.hardware.thermal.example.rc
+      - android.hardware.thermal.example.xml
+  com.android.hardware.threadnetwork:
+    source:
+      project: hardware/interfaces
+      path: threadnetwork/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/threadnetwork/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.threadnetwork-service
+      - ot-rcp
+      prebuilts:
+      - android.hardware.thread_network.prebuilt.xml
+      - threadnetwork-default.xml
+      - threadnetwork-service.rc
+  com.android.hardware.usb:
+    source:
+      project: hardware/interfaces
+      path: usb/aidl/default/apex/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/usb/aidl/default/apex/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.usb-service.example
+      prebuilts:
+      - android.hardware.usb-service.example.xml
+      - com.android.hardware.usb.rc
+  com.android.hardware.uwb:
+    source:
+      project: hardware/interfaces
+      path: uwb/aidl/default/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/uwb/aidl/default/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.uwb-service
+      prebuilts:
+      - uwb-service.rc
+      - uwb-service.xml
+  com.android.hardware.vibrator:
+    source:
+      project: hardware/interfaces
+      path: vibrator/aidl/default/apex/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/vibrator/aidl/default/apex/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.vibrator-service.example
+      prebuilts:
+      - android.hardware.vibrator.xml
+      - com.android.hardware.vibrator.rc
+  com.android.hardware.wifi:
+    source:
+      project: hardware/interfaces
+      path: wifi/apex/Android.bp
+      commit: ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
+      url: https://github.com/GrapheneOS/platform_hardware_interfaces/blob/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/wifi/apex/Android.bp
+    manifest_version: 1
+    updatable: false
+    vendor: true
+    key: com.android.hardware.key
+    certificate: com.android.hardware.certificate
+    contents:
+      binaries:
+      - android.hardware.wifi-service
+      prebuilts:
+      - com.android.hardware.wifi.rc
+  com.android.healthfitness:
+    source:
+      project: packages/modules/HealthFitness
+      path: apex/Android.bp
+      commit: 1185eb3cc61ee2168d885bdcc28b1dc57780e034
+      url: https://github.com/GrapheneOS/platform_packages_modules_HealthFitness/blob/1185eb3cc61ee2168d885bdcc28b1dc57780e034/apex/Android.bp
+    min_sdk_version: '34'
+    updatable: true
+    key: com.android.healthfitness.key
+    certificate: com.android.healthfitness.certificate
+    contents:
+      bootclasspath_fragments:
+      - com.android.healthfitness-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - com.android.healthfitness-systemserverclasspath-fragment
+      apps:
+      - HealthConnectBackupRestore
+      - HealthConnectController
+      prebuilts:
+      - current_sdkinfo
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-healthfitness
+    system_server_jars:
+    - service-healthfitness
+  com.android.i18n:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - core-icu4j
+    source_unread: true
+  com.android.ipsec:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - android.net.ipsec.ike
+    source_unread: true
+  com.android.media:
+    source:
+      project: frameworks/av
+      path: apex/Android.bp
+      commit: 358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e
+      url: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/apex/Android.bp
+    require_native_libs:
+    - libandroid.so
+    - libbinder_ndk.so
+    - libmediandk.so
+    - :sphal
+    launched:
+      defaults: q-launched-apex-module
+      android: 10
+    compressible: true
+    key: com.android.media.key
+    certificate: com.android.media.certificate
+    contents:
+      bootclasspath_fragments:
+      - com.android.media-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - com.android.media-systemserverclasspath-fragment
+      native_shared_libs:
+      - libmediaformatshaper
+      - libmediaparser-jni
+      prebuilts:
+      - RELEASE_MEDIAMETRICS_MODULE
+      - code_coverage.policy
+      - com.android.media-mediametrics.37rc
+      - com.android.media-mediatranscoding.32rc
+      - com.android.media-mediatranscoding.rc
+      - crash_dump.policy
+      - current_sdkinfo
+      - media-linker-config
+      - mediaextractor.policy
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - updatable-media
+    system_server_jars:
+    - service-media-s
+  com.android.media.swcodec:
+    source:
+      project: frameworks/av
+      path: apex/Android.bp
+      commit: 358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e
+      url: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/apex/Android.bp
+    require_native_libs:
+    - :sphal
+    launched:
+      defaults: q-launched-apex-module
+      android: 10
+    compressible: true
+    key: com.android.media.swcodec.key
+    certificate: com.android.media.swcodec.certificate
+    contents:
+      native_shared_libs:
+      - libcom.android.media.swcodec.apexcodecs
+      - libstagefright_foundation
+      prebuilts:
+      - code_coverage.policy
+      - com.android.media.swcodec-ld.config.txt
+      - com.android.media.swcodec-mediaswcodec.32rc
+      - com.android.media.swcodec-mediaswcodec.rc
+      - crash_dump.no_mmap_mprotect_prctl.policy
+      - crash_dump.policy
+      - mediaswcodec.policy
+      - mediaswcodec.xml
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+  com.android.mediaprovider:
+    source:
+      project: packages/providers/MediaProvider
+      path: apex/Android.bp
+      commit: 09e526d23570781660a430bcde6ddabb11c8eb5f
+      url: https://github.com/GrapheneOS/platform_packages_providers_MediaProvider/blob/09e526d23570781660a430bcde6ddabb11c8eb5f/apex/Android.bp
+    launched:
+      defaults: r-launched-apex-module
+      android: 11
+    compressible: true
+    key: com.android.mediaprovider.key
+    certificate: com.android.mediaprovider.certificate
+    contents:
+      bootclasspath_fragments:
+      - com.android.mediaprovider-bootclasspath-fragment
+      apps:
+      - MediaProvider
+      - Photopicker
+      - Signature
+      prebuilts:
+      - current_sdkinfo
+      jni_libs:
+      - libpdfclient
+      sh_binaries:
+      - media_provider
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-mediaprovider
+    - framework-pdf
+    - framework-pdf-v
+    - framework-photopicker
+  com.android.microfuchsia:
+    source:
+      project: packages/modules/Virtualization
+      path: microfuchsia/apex/Android.bp
+      commit: 52a278e3355aeffb1bd87e355a17a76a75d228a6
+      url: https://github.com/GrapheneOS/platform_packages_modules_Virtualization/blob/52a278e3355aeffb1bd87e355a17a76a75d228a6/microfuchsia/apex/Android.bp
+    manifest_version: 1
+    updatable: false
+    system_ext_specific: true
+    key: com.android.microfuchsia.key
+    contents:
+      binaries:
+      - microfuchsiad
+      prebuilts:
+      - com.android.microfuchsia.init.rc
+  com.android.neuralnetworks:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - jar: framework-ondeviceintelligence
+      condition: ifeq ($(RELEASE_ONDEVICE_INTELLIGENCE_MODULE),true)
+    system_server_jars:
+    - jar: service-ondeviceintelligence
+      condition: ifeq ($(RELEASE_ONDEVICE_INTELLIGENCE_MODULE),true)
+    source_unread: true
+  com.android.nfcservices:
+    source:
+      project: packages/modules/Nfc
+      path: apex/Android.bp
+      commit: d1ff68e8d96b0dbf6820783416ece5e98d55570e
+      url: https://github.com/GrapheneOS/platform_packages_modules_Nfc/blob/d1ff68e8d96b0dbf6820783416ece5e98d55570e/apex/Android.bp
+    module_type: custom_apex
+    launched:
+      defaults: b-launched-apex-module
+      android: 16
+    key: com.android.nfcservices.key
+    certificate: com.android.nfcservices.certificate
+    contents:
+      apps:
+      - NfcNciApex
+      prebuilts:
+      - libnfc-nci.conf-default
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+      condition: not ifeq ($(RELEASE_PACKAGE_NFC_STACK),NfcNci)
+    boot_jars:
+    - jar: framework-nfc
+      condition: not ifeq ($(RELEASE_PACKAGE_NFC_STACK),NfcNci)
+  com.android.npumanager:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+      condition: ifeq ($(RELEASE_NPUMANAGER_MODULE),true)
+    boot_jars:
+    - jar: framework-npumanager
+      condition: ifeq ($(RELEASE_NPUMANAGER_MODULE),true)
+    system_server_jars:
+    - jar: service-npumanager
+      condition: ifeq ($(RELEASE_NPUMANAGER_MODULE),true)
+    source_unread: true
+  com.android.ondevicepersonalization:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-ondevicepersonalization
+    system_server_jars:
+    - service-ondevicepersonalization
+    source_unread: true
+  com.android.os.statsd:
+    source:
+      project: packages/modules/StatsD
+      path: apex/Android.bp
+      commit: 23b6a73e1dce8d5b801d9c4740c443e8011cc11a
+      url: https://github.com/GrapheneOS/platform_packages_modules_StatsD/blob/23b6a73e1dce8d5b801d9c4740c443e8011cc11a/apex/Android.bp
+    launched:
+      defaults: r-launched-apex-module
+      android: 11
+    key: com.android.os.statsd.key
+    certificate: com.android.os.statsd.certificate
+    contents:
+      bootclasspath_fragments:
+      - com.android.os.statsd-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - com.android.os.statsd-systemserverclasspath-fragment
+      native_shared_libs:
+      - libstatspull
+      - libstatssocket
+      binaries:
+      - statsd
+      prebuilts:
+      - com.android.os.statsd.init.rc
+      - current_sdkinfo
+      jni_libs:
+      - libstats_jni
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-statsd
+    standalone_system_server_jars:
+    - service-statsd
+  com.android.permission:
+    source:
+      project: packages/modules/Permission
+      path: /Android.bp
+      commit: 9fcbe4397cca9a9c4f70ed61390ccbdbb79e733f
+      url: https://github.com/GrapheneOS/platform_packages_modules_Permission/blob/9fcbe4397cca9a9c4f70ed61390ccbdbb79e733f/Android.bp
+    launched:
+      defaults: r-launched-apex-module
+      android: 11
+    compressible: true
+    key: com.android.permission.key
+    certificate: com.android.permission.certificate
+    contents:
+      bootclasspath_fragments:
+      - com.android.permission-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - com.android.permission-systemserverclasspath-fragment
+      apps:
+      - PermissionController
+      - SafetyCenterResources
+      prebuilts:
+      - current_sdkinfo
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-permission
+    - framework-permission-s
+    system_server_jars:
+    - service-permission
+  com.android.profiling:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+      condition: ifeq ($(RELEASE_PACKAGE_PROFILING_MODULE),true)
+    boot_jars:
+    - jar: framework-profiling
+      condition: ifeq ($(RELEASE_PACKAGE_PROFILING_MODULE),true)
+    - jar: framework-anomaly-detector
+      condition: ifeq ($(RELEASE_PACKAGE_PROFILING_MODULE),true); ifeq ($(RELEASE_ANOMALY_DETECTOR),true)
+    standalone_system_server_jars:
+    - jar: service-profiling
+      condition: ifeq ($(RELEASE_PACKAGE_PROFILING_MODULE),true)
+    system_server_jars:
+    - jar: service-anomaly-detector
+      condition: ifeq ($(RELEASE_PACKAGE_PROFILING_MODULE),true); ifeq ($(RELEASE_ANOMALY_DETECTOR),true)
+    source_unread: true
+  com.android.ranging:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+      condition: ifneq (,$(RELEASE_RANGING_STACK))
+    source_unread: true
+  com.android.resolv:
+    source:
+      project: packages/modules/DnsResolver
+      path: apex/Android.bp
+      commit: 901c355e9b264d0c7d5da43ca8ae9e321c5039e4
+      url: https://github.com/GrapheneOS/platform_packages_modules_DnsResolver/blob/901c355e9b264d0c7d5da43ca8ae9e321c5039e4/apex/Android.bp
+    launched:
+      defaults: q-launched-apex-module
+      android: 10
+    compressible: true
+    key: com.android.resolv.key
+    certificate: com.android.resolv.certificate
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+  com.android.rkpd:
+    source:
+      project: packages/modules/RemoteKeyProvisioning
+      path: apex/Android.bp
+      commit: 1f48c2f389d328c44275f900c9f9835b2abd7cf1
+      url: https://github.com/GrapheneOS/platform_packages_modules_RemoteKeyProvisioning/blob/1f48c2f389d328c44275f900c9f9835b2abd7cf1/apex/Android.bp
+    min_sdk_version: '33'
+    updatable: true
+    key: com.android.rkpd.key
+    certificate: com.android.rkpd.certificate
+    contents:
+      systemserverclasspath_fragments:
+      - com.android.rkpd-systemserverclasspath-fragment
+      apps:
+      - rkpdapp
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    system_server_jars:
+    - service-rkp
+  com.android.runtime:
+    source:
+      project: bionic
+      path: apex/Android.bp
+      commit: 1e1721d77f0129d8c097bc7a745c65cece499ae1
+      url: https://github.com/GrapheneOS/platform_bionic/blob/1e1721d77f0129d8c097bc7a745c65cece499ae1/apex/Android.bp
+    module_type: runtime_apex
+    manifest_version: 1
+    updatable: false
+    key: com.android.runtime.key
+    certificate: com.android.runtime.certificate
+    installed_by:
+    - makefile: build/make/target/product/runtime_libart.mk
+      condition: ifneq ($(RELEASE_DEPRECATE_RUNTIME_APEX),true)
+  com.android.scheduling:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-scheduling
+    standalone_system_server_jars:
+    - service-scheduling
+    source_unread: true
+  com.android.sdkext:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-sdkextensions
+    source_unread: true
+  com.android.telephonycore:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-telephony
+    - jar: framework-telecom
+      condition: ifeq ($(RELEASE_TELECOM_MAINLINE_MODULE),true)
+    system_server_jars:
+    - jar: service-telecom
+      condition: ifeq ($(RELEASE_TELECOM_MAINLINE_MODULE),true)
+    source_unread: true
+  com.android.tethering:
+    source:
+      project: packages/modules/Connectivity
+      path: Tethering/apex/Android.bp
+      commit: 0aadd7d299818ab59e0b8e231dd280e5bf214e2e
+      url: https://github.com/GrapheneOS/platform_packages_modules_Connectivity/blob/0aadd7d299818ab59e0b8e231dd280e5bf214e2e/Tethering/apex/Android.bp
+    launched:
+      defaults: r-launched-apex-module
+      android: 11
+    compressible: true
+    key: com.android.tethering.key
+    contents:
+      bootclasspath_fragments:
+      - com.android.tethering-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - com.android.tethering-systemserverclasspath-fragment
+      binaries:
+      - clatd
+      - ethtool
+      - netbpfload
+      - ot-daemon
+      apps:
+      - ServiceConnectivityResources
+      - Tethering
+      prebuilts:
+      - bpf_source_hash
+      - current_sdkinfo
+      - netbpfload.31rc
+      - netbpfload.33rc
+      - netbpfload.35rc
+      - ot-daemon.34rc
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-connectivity
+    - framework-connectivity-t
+    - framework-connectivity-b
+    - framework-tethering
+    standalone_system_server_jars:
+    - service-connectivity
+  com.android.tzdata:
+    source:
+      project: system/timezone
+      path: apex/Android.bp
+      commit: 998e33760cb22ff07437e654e56a5cee21ce587b
+      url: https://github.com/GrapheneOS/platform_system_timezone/blob/998e33760cb22ff07437e654e56a5cee21ce587b/apex/Android.bp
+    min_sdk_version: '33'
+    updatable: true
+    key: apex.tzdata.key
+    certificate: com.android.tzdata.certificate
+    contents:
+      prebuilts:
+      - apex_icu_res_files_ver10
+      - apex_icu_res_files_ver8
+      - apex_icu_res_files_ver9
+      - apex_telephonylookup.xml_ver10
+      - apex_telephonylookup.xml_ver8
+      - apex_telephonylookup.xml_ver9
+      - apex_tz_version
+      - apex_tz_version_ver10
+      - apex_tz_version_ver8
+      - apex_tz_version_ver9
+      - apex_tzdata
+      - apex_tzdata_ver10
+      - apex_tzdata_ver8
+      - apex_tzdata_ver9
+      - apex_tzlookup.xml_ver10
+      - apex_tzlookup.xml_ver8
+      - apex_tzlookup.xml_ver9
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+      condition: named by $(RELEASE_PACKAGE_TZDATA_MODULE)
+  com.android.uprobestats:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - jar: framework-uprobestats
+      condition: ifeq ($(RELEASE_UPROBESTATS_BRIDGE_SERVICE),true)
+    standalone_system_server_jars:
+    - jar: service-uprobestats-bridge
+      condition: ifeq ($(RELEASE_UPROBESTATS_BRIDGE_SERVICE),true)
+    source_unread: true
+  com.android.uwb:
+    source:
+      project: packages/modules/Uwb
+      path: apex/Android.bp
+      commit: 3a857c27a5bac56fed4aba151248dbe6de87b8e4
+      url: https://github.com/GrapheneOS/platform_packages_modules_Uwb/blob/3a857c27a5bac56fed4aba151248dbe6de87b8e4/apex/Android.bp
+    launched:
+      defaults: t-launched-apex-module
+      android: 13
+    key: com.android.uwb.key
+    certificate: com.android.uwb.certificate
+    contents:
+      bootclasspath_fragments:
+      - com.android.uwb-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - com.android.uwb-systemserverclasspath-fragment
+      apps:
+      - ServiceUwbResources
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-uwb
+    - jar: framework-ranging
+      condition: ifneq (,$(RELEASE_RANGING_STACK))
+    standalone_system_server_jars:
+    - service-uwb
+    - jar: service-ranging
+      condition: ifneq (,$(RELEASE_RANGING_STACK))
+  com.android.virt:
+    source:
+      project: packages/modules/Virtualization
+      path: build/apex/Android.bp
+      commit: 52a278e3355aeffb1bd87e355a17a76a75d228a6
+      url: https://github.com/GrapheneOS/platform_packages_modules_Virtualization/blob/52a278e3355aeffb1bd87e355a17a76a75d228a6/build/apex/Android.bp
+    module_type: virt_apex
+    require_native_libs:
+    - libEGL.so
+    - libGLESv2.so
+    - libvulkan.so
+    - libandroid.so
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-virtualization
+    system_server_jars:
+    - jar: service-virtualization
+      condition: ifeq ($(RELEASE_AVF_ENABLE_LLPVM_CHANGES),true)
+  com.android.webapp:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+      condition: ifeq ($(RELEASE_WEBAPP_MODULE),true)
+    boot_jars:
+    - jar: framework-webapp
+      condition: ifeq ($(RELEASE_WEBAPP_MODULE),true)
+    source_unread: true
+  com.android.webview.bootstrap:
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+      condition: ifeq ($(RELEASE_USE_WEBVIEW_BOOTSTRAP_MODULE),true)
+    source_unread: true
+  com.android.wifi:
+    source:
+      project: packages/modules/Wifi
+      path: apex/Android.bp
+      commit: ad9e09123cdc332e21b4e66186d2b71d9a097f7c
+      url: https://github.com/GrapheneOS/platform_packages_modules_Wifi/blob/ad9e09123cdc332e21b4e66186d2b71d9a097f7c/apex/Android.bp
+    launched:
+      defaults: r-launched-apex-module
+      android: 11
+    compressible: true
+    key: com.android.wifi.key
+    certificate: com.android.wifi.certificate
+    contents:
+      bootclasspath_fragments:
+      - com.android.wifi-bootclasspath-fragment
+      systemserverclasspath_fragments:
+      - com.android.wifi-systemserverclasspath-fragment
+      binaries:
+      - RELEASE_WIFI_MAINLINE_SUPPLICANT_BINARY
+      - wpa_supplicant_mainline
+      apps:
+      - OsuLogin
+      - ServiceWifiResources
+      - WifiDialog
+      prebuilts:
+      - cacerts_wfa
+      - mainline_supplicant_conf
+      - mainline_supplicant_rc
+      jni_libs:
+      - libservice-wifi-jni
+    installed_by:
+    - makefile: build/make/target/product/base_system.mk
+    boot_jars:
+    - framework-wifi
+    standalone_system_server_jars:
+    - service-wifi
