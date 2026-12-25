@@ -16,8 +16,23 @@ Google Play lists individual variants. Match the whole tuple of brand, name, dev
 
 For example, run `jq '.[] | select(.device == "panther")' data/devices.json` or `jq '.[] | select(.build == "DRC92")' data/builds.json`.
 
+## Platform reference
+
+The YAML files in [`_data`](_data) describe the Android platform itself, built from the Android Open Source Project in the same layout as [apple-knowledge](https://github.com/hack-different/apple-knowledge/tree/main/_data). Each file opens with a `metadata` block naming its collections. See [CONTRIBUTING](CONTRIBUTING.md#add-reference-data) for the format.
+
+| Area | Covers |
+| --- | --- |
+| System services | Binder services that system_server registers, with their classes and AIDL interfaces |
+| Native daemons and init | init, its `.rc` services, and native daemons such as servicemanager, vold and netd |
+| Partitions and storage | Partition names, dynamic partitions, file systems and mount points |
+| Boot chain and updates | Bootloader stages, Android Verified Boot, A/B slots and OTA updates |
+| HALs and modules | HIDL and AIDL HAL interfaces and Mainline APEX modules |
+| Security and properties | SELinux, permissions, keystore and system properties |
+
+For example, run `yq '.metadata.collections' _data/*.yaml` to list what each file holds.
+
 ## Updating
 
-Run `python3 refresh.py` with Python 3.10 or newer, then `python3 -m unittest`. For offline reproduction supply the original UTF-16 CSV and AOSP HTML as positional arguments. Check [source checksums](data/sources.json), review upstream changes and update the counts before committing.
+Run `python3 refresh.py` with Python 3.10 or newer, then `python3 -m unittest` (install `pyyaml` to check the YAML files). For offline reproduction supply the original UTF-16 CSV and AOSP HTML as positional arguments. Check [source checksums](data/sources.json), review upstream changes and update the counts before committing.
 
 Android documentation tables adapted from the Android Open Source Project, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Columns were renamed, HTML removed and whitespace normalized. Google Play device identifiers are attributed separately above.
