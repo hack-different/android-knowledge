@@ -1,0 +1,263 @@
+---
+metadata:
+  description: >-
+    Standard Android partitions: what each holds, where it mounts, whether it
+    is AVB-signed, carries a build.prop or care map, and the first release
+    whose build tooling knows it. Current facts describe Android 17 QPR2
+    (build CP4A.261205.010, tag android-17.0.0_r2), read from the upstream
+    Google commits beneath GrapheneOS's public forks, excluding every
+    GrapheneOS commit: platform_build db2af4273fbe ("Version bump to
+    CP4A.261205.010") and platform_system_core f27a8b52f9bf (26Q4-release
+    snapshot). These commits were not compared with android.googlesource.com,
+    which was unreachable. Each fact was also checked against tag
+    android-16.0.0_r3 on the aosp-mirror GitHub mirror and is unchanged there.
+    introduced and removed are API levels with the Android version beside
+    them, derived by comparing build/make at each android-N.0.0_r1 tag on
+    aosp-mirror (AVB_PARTITIONS and PARTITIONS_WITH_CARE_MAP in releasetools
+    common.py, BOARD_USES_*IMAGE in core/board_config.mk, liblp in
+    system/core). They give the release in which AOSP's build first supports a
+    partition, not when devices had to ship it. A field is left out when no
+    source in reach confirmed it.
+  credits:
+  - rickmark
+  sources:
+  - https://github.com/GrapheneOS/platform_build/blob/db2af4273fbe327f4d082f92e42193fbbedc3d1b/tools/releasetools/common.py
+  - https://github.com/GrapheneOS/platform_build/blob/db2af4273fbe327f4d082f92e42193fbbedc3d1b/core/board_config.mk
+  - https://github.com/GrapheneOS/platform_build/blob/db2af4273fbe327f4d082f92e42193fbbedc3d1b/core/Makefile
+  - https://github.com/GrapheneOS/platform_build/blob/db2af4273fbe327f4d082f92e42193fbbedc3d1b/target/product/generic/Android.bp
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/first_stage_mount_android.cpp
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc
+  - https://github.com/GrapheneOS/platform_system_fs_fs_mgr/blob/157112fcbaa00b6e84c63146cfde249c56cd652c/liblp/include/liblp/metadata_format.h
+  - https://github.com/aosp-mirror/platform_build/blob/android-16.0.0_r3/tools/releasetools/common.py
+  - https://github.com/aosp-mirror/platform_build/blob/android-16.0.0_r3/core/board_config.mk
+  collections:
+  - partitions
+  - super_metadata
+partitions:
+  boot:
+    description: >-
+      Kernel image. With a generic kernel image (BOARD_USES_GENERIC_KERNEL_IMAGE)
+      it holds the GKI kernel; with BOARD_USES_RECOVERY_AS_BOOT it also
+      carries the recovery ramdisk.
+    avb: true
+    build_prop: true
+  init_boot:
+    description: >-
+      Generic ramdisk with first-stage init, split out of boot so the kernel
+      and ramdisk update separately. The build passes OS version and patch
+      level into init_boot.img.
+    avb: true
+    build_prop: true
+    introduced: 33
+    introduced_version: '13'
+  vendor_boot:
+    description: >-
+      Vendor half of a generic boot image. The build can place ramdisk
+      recovery resources (BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT), a
+      standalone recovery ramdisk (BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT)
+      and the GSI AVB keys (BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT) here.
+    avb: true
+    introduced: 30
+    introduced_version: '11'
+  vendor_kernel_boot:
+    description: Additional vendor boot image, signed as its own AVB partition.
+    avb: true
+    introduced: 33
+    introduced_version: '13'
+  dtbo:
+    description: Device tree overlays applied on top of the base device tree.
+    avb: true
+    introduced: 28
+    introduced_version: '9'
+  vbmeta:
+    description: >-
+      Top-level Android Verified Boot metadata, holding descriptors for the
+      partitions in AVB_PARTITIONS or chaining to vbmeta_system and
+      vbmeta_vendor.
+  vbmeta_system:
+    description: Chained vbmeta partition for partitions built on the system side.
+    introduced: 30
+    introduced_version: '11'
+  vbmeta_vendor:
+    description: Chained vbmeta partition for partitions built on the vendor side.
+    introduced: 30
+    introduced_version: '11'
+  pvmfw:
+    description: Protected virtual machine firmware image (BOARD_USES_PVMFWIMAGE).
+    avb: true
+    introduced: 31
+    introduced_version: '12'
+  recovery:
+    description: >-
+      Recovery image. The build can instead fold recovery into boot
+      (BOARD_USES_RECOVERY_AS_BOOT) or vendor_boot, and can leave the kernel
+      out of it (BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE).
+    avb: true
+  super:
+    description: >-
+      Physical container for dynamic partitions. liblp metadata in it maps
+      each logical partition to extents and records slot suffixes, so A/B
+      slots are kept inside its metadata. First-stage init mounts /metadata
+      and then creates the logical partitions from super. In Android 17 liblp
+      and the rest of fs_mgr moved from system/core to platform/system/fs/fs_mgr.
+    dynamic: false
+    introduced: 29
+    introduced_version: '10'
+  system:
+    description: >-
+      Platform image. First-stage init mounts it at /system and switch_roots
+      into it, so its root becomes /. Carries /system/bin/init, /system/bin
+      and /system/etc, which the root links to.
+    mount_point: /
+    avb: true
+    build_prop: true
+    care_map: true
+  system_ext:
+    description: >-
+      Extension of system. TARGET_COPY_OUT_SYSTEM_EXT is either system_ext
+      (its own image) or system/system_ext; /system/system_ext links to
+      /system_ext.
+    mount_point: /system_ext
+    avb: true
+    build_prop: true
+    care_map: true
+    introduced: 30
+    introduced_version: '11'
+  system_dlkm:
+    description: >-
+      GKI kernel modules. /system/lib/modules links to
+      /system_dlkm/lib/modules. TARGET_COPY_OUT_SYSTEM_DLKM is system_dlkm or
+      system/system_dlkm.
+    mount_point: /system_dlkm
+    avb: true
+    build_prop: true
+    care_map: true
+    introduced: 33
+    introduced_version: '13'
+  product:
+    description: >-
+      Product-specific modules. TARGET_COPY_OUT_PRODUCT is product or
+      system/product; /system/product links to /product. Holds
+      /product/etc/security/adb_keys, which /adb_keys links to.
+    mount_point: /product
+    avb: true
+    build_prop: true
+    care_map: true
+    introduced: 28
+    introduced_version: '9'
+  product_services:
+    description: >-
+      Short-lived partition for product services. From Android 11 the build
+      sets TARGET_COPY_OUT_PRODUCT_SERVICES to TARGET_COPY_OUT_PRODUCT and
+      system_ext takes its place.
+    avb: true
+    introduced: 29
+    introduced_version: '10'
+    removed: 30
+    removed_version: '11'
+  vendor:
+    description: >-
+      SoC and device code. TARGET_COPY_OUT_VENDOR is vendor or system/vendor;
+      /system/vendor links to /vendor.
+    mount_point: /vendor
+    avb: true
+    build_prop: true
+    care_map: true
+  vendor_dlkm:
+    description: >-
+      Vendor kernel modules. TARGET_COPY_OUT_VENDOR_DLKM is vendor_dlkm,
+      vendor/vendor_dlkm or system/vendor/vendor_dlkm. /vendor_dlkm/etc links
+      to /vendor/vendor_dlkm/etc when the partition is absent.
+    mount_point: /vendor_dlkm
+    avb: true
+    build_prop: true
+    care_map: true
+    introduced: 31
+    introduced_version: '12'
+  odm:
+    description: >-
+      ODM customizations of the vendor board support package.
+      TARGET_COPY_OUT_ODM is odm, vendor/odm or system/vendor/odm. On a generic
+      system image /odm/* (app, apex, bin, etc and others) links to
+      /vendor/odm/* until an odm image is mounted
+      over it.
+    mount_point: /odm
+    avb: true
+    build_prop: true
+    care_map: true
+    introduced: 29
+    introduced_version: '10'
+  odm_dlkm:
+    description: >-
+      ODM kernel modules. TARGET_COPY_OUT_ODM_DLKM is odm_dlkm, vendor/odm_dlkm
+      or system/vendor/odm_dlkm. /odm_dlkm/etc links to /odm/odm_dlkm/etc when
+      the partition is absent.
+    mount_point: /odm_dlkm
+    avb: true
+    build_prop: true
+    care_map: true
+    introduced: 31
+    introduced_version: '12'
+  userdata:
+    description: >-
+      Apps and user data, mounted by the device's mount_all; init.rc notes that file
+      encryption needs keymaster before /data can be mounted. fs_mgr runs fsck and tuning for ext4
+      and f2fs.
+    mount_point: /data
+    filesystems:
+    - ext4
+    - f2fs
+  metadata:
+    description: >-
+      Early-boot state mounted by first-stage init before the dynamic
+      partitions are created. init.rc creates vold (metadata encryption keys),
+      password_slots, bootstat, ota/snapshots, watchdog, tradeinmode,
+      prefetch, apex and staged-install under it.
+    mount_point: /metadata
+    first_stage_mount: true
+  cache:
+    description: >-
+      Legacy partition for OTA staging, recovery logs and backup staging
+      (/cache/recovery, /cache/backup). On the generic system image /cache is
+      a link to /data/cache.
+    mount_point: /cache
+super_metadata:
+  default_partition_name: super
+  geometry_magic: 0x616c4467
+  geometry_size: 4096
+  header_magic: 0x414C5030
+  major_version: 10
+  minor_version_min: 0
+  minor_version_max: 2
+  sector_size: 512
+  partition_reserved_bytes: 4096
+  partition_attributes:
+    LP_PARTITION_ATTR_NONE:
+      value: 0x0
+    LP_PARTITION_ATTR_READONLY:
+      value: 0x1
+    LP_PARTITION_ATTR_SLOT_SUFFIXED:
+      value: 0x2
+      description: The partition name needs a slot suffix applied
+    LP_PARTITION_ATTR_UPDATED:
+      value: 0x4
+      description: Created or modified for a snapshot-based update rather than flashed by fastboot
+    LP_PARTITION_ATTR_DISABLED:
+      value: 0x8
+      description: Must not be used or mapped
+  header_flags:
+    LP_HEADER_FLAG_VIRTUAL_AB_DEVICE:
+      value: 0x1
+    LP_HEADER_FLAG_OVERLAYS_ACTIVE:
+      value: 0x2
+  group_flags:
+    LP_GROUP_SLOT_SUFFIXED:
+      value: 0x1
+  block_device_flags:
+    LP_BLOCK_DEVICE_SLOT_SUFFIXED:
+      value: 0x1
+  extent_target_types:
+    LP_TARGET_TYPE_LINEAR:
+      value: 0
+    LP_TARGET_TYPE_ZERO:
+      value: 1
