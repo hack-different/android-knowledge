@@ -1,0 +1,641 @@
+---
+metadata:
+  description: 'Android IDs (AIDs): the fixed platform UIDs and GIDs and the reserved ID ranges from android_filesystem_config.h'
+  credits:
+  - rickmark
+  sources:
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/libcutils/include/private/android_filesystem_config.h
+  aosp:
+    tag: android-17.0.0_r2
+    build: CP4A.261205.010
+    project: platform/system/core
+    branch: 26Q4-release
+    commit: f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a
+    mirror: https://github.com/GrapheneOS/platform_system_core
+    note: 'Read from the AOSP commit named here, as carried in the history of a GrapheneOS fork on GitHub,
+      with GrapheneOS changes excluded. The tag is inferred: the same fork base of platform/build is "Version
+      bump to CP4A.261205.010", the build ID of android-17.0.0_r2. android.googlesource.com was not reachable,
+      so nothing here was compared with googlesource.'
+  fields:
+    id: Numeric UID or GID; the header says never to renumber
+    description: 'Comment beside the #define'
+    name: Lowercase user and group name, the macro without AID_; derived here, not quoted from the header
+    kind: supplementary_group for the 3000 series, which the header says are for supplemental groups only
+      and are known to the kernel
+    test_only: Traditional Unix IDs the header says are only for tests such as LTP
+    alias_of: Older macro kept with the same value as another
+    start: First ID of a range
+    end: Last ID of a range
+    partition: Partition whose passwd and group files may define IDs in the range
+  collections:
+  - aids
+  - aid_ranges
+aids:
+  AID_ROOT:
+    id: 0
+    description: traditional unix root user
+    name: root
+  AID_DAEMON:
+    id: 1
+    description: Traditional unix daemon owner.
+    name: daemon
+    test_only: true
+  AID_BIN:
+    id: 2
+    description: Traditional unix binaries owner.
+    name: bin
+    test_only: true
+  AID_SYS:
+    id: 3
+    description: A group with the same gid on Linux/macOS/Android.
+    name: sys
+    test_only: true
+  AID_SYSTEM:
+    id: 1000
+    description: system server
+    name: system
+  AID_RADIO:
+    id: 1001
+    description: telephony subsystem, RIL
+    name: radio
+  AID_BLUETOOTH:
+    id: 1002
+    description: bluetooth subsystem
+    name: bluetooth
+  AID_GRAPHICS:
+    id: 1003
+    description: graphics devices
+    name: graphics
+  AID_INPUT:
+    id: 1004
+    description: input devices
+    name: input
+  AID_AUDIO:
+    id: 1005
+    description: audio devices
+    name: audio
+  AID_CAMERA:
+    id: 1006
+    description: camera devices
+    name: camera
+  AID_LOG:
+    id: 1007
+    description: log devices
+    name: log
+  AID_COMPASS:
+    id: 1008
+    description: compass device
+    name: compass
+  AID_MOUNT:
+    id: 1009
+    description: mountd socket
+    name: mount
+  AID_WIFI:
+    id: 1010
+    description: wifi subsystem
+    name: wifi
+  AID_ADB:
+    id: 1011
+    description: android debug bridge (adbd)
+    name: adb
+  AID_INSTALL:
+    id: 1012
+    description: group for installing packages
+    name: install
+  AID_MEDIA:
+    id: 1013
+    description: mediaserver process
+    name: media
+  AID_DHCP:
+    id: 1014
+    description: dhcp client
+    name: dhcp
+  AID_SDCARD_RW:
+    id: 1015
+    description: external storage write access
+    name: sdcard_rw
+  AID_VPN:
+    id: 1016
+    description: vpn system
+    name: vpn
+  AID_KEYSTORE:
+    id: 1017
+    description: keystore subsystem
+    name: keystore
+  AID_USB:
+    id: 1018
+    description: USB devices
+    name: usb
+  AID_DRM:
+    id: 1019
+    description: DRM server
+    name: drm
+  AID_MDNSR:
+    id: 1020
+    description: MulticastDNSResponder (service discovery)
+    name: mdnsr
+  AID_GPS:
+    id: 1021
+    description: GPS daemon
+    name: gps
+  AID_UNUSED1:
+    id: 1022
+    description: deprecated, DO NOT USE
+    name: unused1
+    deprecated: true
+  AID_MEDIA_RW:
+    id: 1023
+    description: internal media storage write access
+    name: media_rw
+  AID_MTP:
+    id: 1024
+    description: MTP USB driver access
+    name: mtp
+  AID_UNUSED2:
+    id: 1025
+    description: deprecated, DO NOT USE
+    name: unused2
+    deprecated: true
+  AID_DRMRPC:
+    id: 1026
+    description: group for drm rpc
+    name: drmrpc
+  AID_NFC:
+    id: 1027
+    description: nfc subsystem
+    name: nfc
+  AID_SDCARD_R:
+    id: 1028
+    description: external storage read access
+    name: sdcard_r
+  AID_CLAT:
+    id: 1029
+    description: clat part of nat464
+    name: clat
+  AID_LOOP_RADIO:
+    id: 1030
+    description: loop radio devices
+    name: loop_radio
+  AID_MEDIA_DRM:
+    id: 1031
+    description: MediaDrm plugins
+    name: media_drm
+  AID_PACKAGE_INFO:
+    id: 1032
+    description: access to installed package details
+    name: package_info
+  AID_SDCARD_PICS:
+    id: 1033
+    description: external storage photos access
+    name: sdcard_pics
+  AID_SDCARD_AV:
+    id: 1034
+    description: external storage audio/video access
+    name: sdcard_av
+  AID_SDCARD_ALL:
+    id: 1035
+    description: access all users external storage
+    name: sdcard_all
+  AID_LOGD:
+    id: 1036
+    description: log daemon
+    name: logd
+  AID_SHARED_RELRO:
+    id: 1037
+    description: creator of shared GNU RELRO files
+    name: shared_relro
+  AID_DBUS:
+    id: 1038
+    description: dbus-daemon IPC broker process
+    name: dbus
+  AID_TLSDATE:
+    id: 1039
+    description: tlsdate unprivileged user
+    name: tlsdate
+  AID_MEDIA_EX:
+    id: 1040
+    description: mediaextractor process
+    name: media_ex
+  AID_AUDIOSERVER:
+    id: 1041
+    description: audioserver process
+    name: audioserver
+  AID_METRICS_COLL:
+    id: 1042
+    description: metrics_collector process
+    name: metrics_coll
+  AID_METRICSD:
+    id: 1043
+    description: metricsd process
+    name: metricsd
+  AID_WEBSERV:
+    id: 1044
+    description: webservd process
+    name: webserv
+  AID_DEBUGGERD:
+    id: 1045
+    description: debuggerd unprivileged user
+    name: debuggerd
+  AID_MEDIA_CODEC:
+    id: 1046
+    description: mediacodec process
+    name: media_codec
+  AID_CAMERASERVER:
+    id: 1047
+    description: cameraserver process
+    name: cameraserver
+  AID_FIREWALL:
+    id: 1048
+    description: firewalld process
+    name: firewall
+  AID_TRUNKS:
+    id: 1049
+    description: trunksd process (TPM daemon)
+    name: trunks
+  AID_NVRAM:
+    id: 1050
+    description: Access-controlled NVRAM
+    name: nvram
+  AID_DNS:
+    id: 1051
+    description: 'DNS resolution daemon (system: netd)'
+    name: dns
+  AID_DNS_TETHER:
+    id: 1052
+    description: 'DNS resolution daemon (tether: dnsmasq)'
+    name: dns_tether
+  AID_WEBVIEW_ZYGOTE:
+    id: 1053
+    description: WebView zygote process
+    name: webview_zygote
+  AID_VEHICLE_NETWORK:
+    id: 1054
+    description: Vehicle network service
+    name: vehicle_network
+  AID_MEDIA_AUDIO:
+    id: 1055
+    description: GID for audio files on internal media storage
+    name: media_audio
+  AID_MEDIA_VIDEO:
+    id: 1056
+    description: GID for video files on internal media storage
+    name: media_video
+  AID_MEDIA_IMAGE:
+    id: 1057
+    description: GID for image files on internal media storage
+    name: media_image
+  AID_TOMBSTONED:
+    id: 1058
+    description: tombstoned user
+    name: tombstoned
+  AID_MEDIA_OBB:
+    id: 1059
+    description: GID for OBB files on internal media storage
+    name: media_obb
+  AID_ESE:
+    id: 1060
+    description: embedded secure element (eSE) subsystem
+    name: ese
+  AID_OTA_UPDATE:
+    id: 1061
+    description: resource tracking UID for OTA updates
+    name: ota_update
+  AID_AUTOMOTIVE_EVS:
+    id: 1062
+    description: Automotive rear and surround view system
+    name: automotive_evs
+  AID_LOWPAN:
+    id: 1063
+    description: LoWPAN subsystem
+    name: lowpan
+  AID_HSM:
+    id: 1064
+    description: hardware security module subsystem
+    name: hsm
+  AID_RESERVED_DISK:
+    id: 1065
+    description: GID that has access to reserved disk space
+    name: reserved_disk
+  AID_STATSD:
+    id: 1066
+    description: statsd daemon
+    name: statsd
+  AID_INCIDENTD:
+    id: 1067
+    description: incidentd daemon
+    name: incidentd
+  AID_SECURE_ELEMENT:
+    id: 1068
+    description: secure element subsystem
+    name: secure_element
+  AID_LMKD:
+    id: 1069
+    description: low memory killer daemon
+    name: lmkd
+  AID_LLKD:
+    id: 1070
+    description: live lock daemon
+    name: llkd
+  AID_IORAPD:
+    id: 1071
+    description: input/output readahead and pin daemon
+    name: iorapd
+  AID_GPU_SERVICE:
+    id: 1072
+    description: GPU service daemon
+    name: gpu_service
+  AID_NETWORK_STACK:
+    id: 1073
+    description: network stack service
+    name: network_stack
+  AID_GSID:
+    id: 1074
+    description: GSI service daemon
+    name: gsid
+  AID_FSVERITY_CERT:
+    id: 1075
+    description: fs-verity key ownership in keystore
+    name: fsverity_cert
+  AID_CREDSTORE:
+    id: 1076
+    description: identity credential manager service
+    name: credstore
+  AID_EXTERNAL_STORAGE:
+    id: 1077
+    description: Full external storage access including USB OTG volumes
+    name: external_storage
+  AID_EXT_DATA_RW:
+    id: 1078
+    description: GID for app-private data directories on external storage
+    name: ext_data_rw
+  AID_EXT_OBB_RW:
+    id: 1079
+    description: GID for OBB directories on external storage
+    name: ext_obb_rw
+  AID_CONTEXT_HUB:
+    id: 1080
+    description: GID for access to the Context Hub
+    name: context_hub
+  AID_VIRTUALIZATIONSERVICE:
+    id: 1081
+    description: VirtualizationService daemon
+    name: virtualizationservice
+  AID_ARTD:
+    id: 1082
+    description: ART Service daemon
+    name: artd
+  AID_UWB:
+    id: 1083
+    description: UWB subsystem
+    name: uwb
+  AID_THREAD_NETWORK:
+    id: 1084
+    description: Thread Network subsystem
+    name: thread_network
+  AID_DICED:
+    id: 1085
+    description: Android's DICE daemon
+    name: diced
+  AID_DMESGD:
+    id: 1086
+    description: dmesg parsing daemon for kernel report collection
+    name: dmesgd
+  AID_JC_WEAVER:
+    id: 1087
+    description: Javacard Weaver HAL - to manage omapi ARA rules
+    name: jc_weaver
+  AID_JC_STRONGBOX:
+    id: 1088
+    description: Javacard Strongbox HAL - to manage omapi ARA rules
+    name: jc_strongbox
+  AID_JC_IDENTITYCRED:
+    id: 1089
+    description: Javacard Identity Cred HAL - to manage omapi ARA rules
+    name: jc_identitycred
+  AID_SDK_SANDBOX:
+    id: 1090
+    description: SDK sandbox virtual UID
+    name: sdk_sandbox
+  AID_SECURITY_LOG_WRITER:
+    id: 1091
+    description: write to security log
+    name: security_log_writer
+  AID_PRNG_SEEDER:
+    id: 1092
+    description: PRNG seeder daemon
+    name: prng_seeder
+  AID_UPROBESTATS:
+    id: 1093
+    description: uid for uprobestats
+    name: uprobestats
+  AID_CROS_EC:
+    id: 1094
+    description: uid for accessing ChromeOS EC (cros_ec)
+    name: cros_ec
+  AID_MMD:
+    id: 1095
+    description: uid for memory management daemon
+    name: mmd
+  AID_UPDATE_ENGINE_LOG:
+    id: 1096
+    description: GID for accessing update_engine logs
+    name: update_engine_log
+  AID_AP_FIRMWARE:
+    id: 1097
+    description: GID for accessing AP firmware related resources
+    name: ap_firmware
+  AID_PMGD:
+    id: 1098
+    description: process memory guardian daemon
+    name: pmgd
+  AID_SDV_SD_AGENT:
+    id: 1099
+    description: Software defined vehicle service discovery agent
+    name: sdv_sd_agent
+  AID_SDV_DT_AGENT:
+    id: 1100
+    description: Software defined vehicle data tunnel agent
+    name: sdv_dt_agent
+  AID_SDV_RPC_AGENT:
+    id: 1101
+    description: Software defined vehicle RPC agent
+    name: sdv_rpc_agent
+  AID_SDV_INIT_OPEN_DICE:
+    id: 1102
+    description: Software defined vehicle init open dice driver
+    name: sdv_init_open_dice
+  AID_AOAD:
+    id: 1103
+    description: uid for aoa daemon
+    name: aoad
+  AID_PROFCOLLECTD:
+    id: 1104
+    description: profcollectd daemon
+    name: profcollectd
+  AID_SHELL:
+    id: 2000
+    description: adb and debug shell user
+    name: shell
+  AID_CACHE:
+    id: 2001
+    description: cache access
+    name: cache
+  AID_DIAG:
+    id: 2002
+    description: access to diagnostic resources
+    name: diag
+  AID_NET_BT_ADMIN:
+    id: 3001
+    description: 'bluetooth: create any socket'
+    name: net_bt_admin
+    kind: supplementary_group
+  AID_NET_BT:
+    id: 3002
+    description: 'bluetooth: create sco, rfcomm or l2cap sockets'
+    name: net_bt
+    kind: supplementary_group
+  AID_INET:
+    id: 3003
+    description: can create AF_INET and AF_INET6 sockets
+    name: inet
+    kind: supplementary_group
+  AID_NET_RAW:
+    id: 3004
+    description: can create raw INET sockets
+    name: net_raw
+    kind: supplementary_group
+  AID_NET_ADMIN:
+    id: 3005
+    description: can configure interfaces and routing tables.
+    name: net_admin
+    kind: supplementary_group
+  AID_NET_BW_STATS:
+    id: 3006
+    description: read bandwidth statistics
+    name: net_bw_stats
+    kind: supplementary_group
+  AID_NET_BW_ACCT:
+    id: 3007
+    description: change bandwidth statistics accounting
+    name: net_bw_acct
+    kind: supplementary_group
+  AID_READPROC:
+    id: 3009
+    description: Allow /proc read access
+    name: readproc
+    kind: supplementary_group
+  AID_WAKELOCK:
+    id: 3010
+    description: Allow system wakelock read/write access
+    name: wakelock
+    kind: supplementary_group
+  AID_UHID:
+    id: 3011
+    description: Allow read/write to /dev/uhid node
+    name: uhid
+    kind: supplementary_group
+  AID_READTRACEFS:
+    id: 3012
+    description: Allow tracefs read
+    name: readtracefs
+    kind: supplementary_group
+  AID_VIRTUALMACHINE:
+    id: 3013
+    description: Allows VMs to tune for performance
+    name: virtualmachine
+    kind: supplementary_group
+  AID_EVERYBODY:
+    id: 9997
+    description: shared between all apps in the same profile
+    name: everybody
+  AID_MISC:
+    id: 9998
+    description: access to misc storage
+    name: misc
+  AID_NOBODY:
+    id: 9999
+    name: nobody
+  AID_APP:
+    id: 10000
+    description: 'TODO: switch users over to AID_APP_START'
+    alias_of: AID_APP_START
+  AID_OVERFLOWUID:
+    id: 65534
+    description: unmapped user in the user namespace
+    name: overflowuid
+  AID_USER:
+    id: 100000
+    description: 'TODO: switch users over to AID_USER_OFFSET'
+    alias_of: AID_USER_OFFSET
+  AID_USER_OFFSET:
+    id: 100000
+    description: offset for uid ranges for each user
+    note: 'Per-user offset: uid = user_id * 100000 + app_id'
+aid_ranges:
+  AID_OEM_RESERVED:
+    start: 2900
+    end: 2999
+    description: Reserved for the vendor partition (legacy OEM name; oem_N users and groups exist for
+      every value)
+    partition: vendor
+  AID_OEM_RESERVED_2:
+    start: 5000
+    end: 5999
+    description: Also reserved for the vendor partition
+    partition: vendor
+  AID_SYSTEM_RESERVED:
+    start: 6000
+    end: 6499
+    description: Reserved for AIDs defined in the system partition through config.fs
+    partition: system
+  AID_ODM_RESERVED:
+    start: 6500
+    end: 6999
+    description: Reserved for AIDs defined in the odm partition through config.fs
+    partition: odm
+  AID_PRODUCT_RESERVED:
+    start: 7000
+    end: 7499
+    description: Reserved for AIDs defined in the product partition through config.fs
+    partition: product
+  AID_SYSTEM_EXT_RESERVED:
+    start: 7500
+    end: 7999
+    description: Reserved for AIDs defined in the system_ext partition through config.fs
+    partition: system_ext
+  AID_APP:
+    start: 10000
+    end: 19999
+    description: App UIDs, from the first app user to the last
+  AID_CACHE_GID:
+    start: 20000
+    end: 29999
+    description: GIDs for apps to mark cached data
+  AID_EXT_GID:
+    start: 30000
+    end: 39999
+    description: GIDs for apps to mark external data
+  AID_EXT_CACHE_GID:
+    start: 40000
+    end: 49999
+    description: GIDs for apps to mark external cached data
+  AID_SHARED_GID:
+    start: 50000
+    end: 59999
+    description: GIDs for apps in each user to share
+  AID_SDK_SANDBOX_PROCESS:
+    start: 20000
+    end: 29999
+    description: UIDs allocated to sdk sandbox processes
+  AID_PCC_COMPONENT_PROCESS:
+    start: 30000
+    end: 39999
+    description: UIDs allocated to pcc component processes
+  AID_PCC_CACHE_GID:
+    start: 60000
+    end: 69999
+    description: GIDs for pcc to mark cached data
+  AID_ISOLATED:
+    start: 90000
+    end: 99999
+    description: UIDs for fully isolated sandboxed processes
