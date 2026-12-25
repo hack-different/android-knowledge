@@ -1,0 +1,689 @@
+---
+metadata:
+  description: 'How Android lays out storage at runtime: the fstab format that fs_mgr parses,
+    its mount and fs_mgr flags, the filesystems it handles, the directories and symlinks in
+    the root filesystem, and the directories init creates under /data, /metadata and /mnt
+    with their mode, owner and encryption policy. Facts describe Android 17 QPR2 (build CP4A.261205.010,
+    tag android-17.0.0_r2), read from the upstream Google commits beneath GrapheneOS''s public
+    forks, excluding every GrapheneOS commit: platform_build db2af4273fbe ("Version bump to
+    CP4A.261205.010") and platform_system_core f27a8b52f9bf (26Q4-release snapshot). fs_mgr
+    moved out of system/core into platform/system/fs/fs_mgr; GrapheneOS''s fork of it has
+    only a branch for Android 17''s first release, so the fstab data comes from its upstream
+    commit 157112fcbaa0 (26Q2-release). None of these commits were compared with android.googlesource.com,
+    which was unreachable. The fstab flag lists are identical at tag android-16.0.0_r3 on
+    the aosp-mirror GitHub mirror.'
+  credits:
+  - rickmark
+  sources:
+  - https://github.com/GrapheneOS/platform_system_fs_fs_mgr/blob/157112fcbaa00b6e84c63146cfde249c56cd652c/libfstab/fstab.cpp
+  - https://github.com/GrapheneOS/platform_system_fs_fs_mgr/blob/157112fcbaa00b6e84c63146cfde249c56cd652c/libfstab/include/fstab/fstab.h
+  - https://github.com/GrapheneOS/platform_system_fs_fs_mgr/blob/157112fcbaa00b6e84c63146cfde249c56cd652c/fs_mgr.cpp
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc
+  - https://github.com/GrapheneOS/platform_build/blob/db2af4273fbe327f4d082f92e42193fbbedc3d1b/target/product/generic/Android.bp
+  - https://github.com/GrapheneOS/platform_build/blob/db2af4273fbe327f4d082f92e42193fbbedc3d1b/tools/releasetools/common.py
+  - https://github.com/aosp-mirror/platform_system_core/blob/android-16.0.0_r3/fs_mgr/libfstab/fstab.cpp
+  collections:
+  - fstab_format
+  - fstab_locations
+  - fstab_mount_flags
+  - fstab_fs_mgr_flags
+  - filesystems
+  - root_directories
+  - root_symlinks
+  - data_directories
+  - metadata_directories
+  - mnt_directories
+fstab_format:
+  fields:
+  - name: blk_device
+    description: Block device, usually a /dev/block/by-name path or a logical partition name
+  - name: mount_point
+  - name: fs_type
+  - name: mount_flags
+    description: Comma-separated; names in fstab_mount_flags become mount(2) flags and anything
+      else is passed through as filesystem options
+  - name: fs_mgr_flags
+    description: Comma-separated flags from fstab_fs_mgr_flags
+  comments: Lines starting with
+  proc_mounts_fields: 4
+fstab_locations:
+  normal_boot:
+    description: fs_mgr tries the suffixes from the fstab_suffix, hardware and hardware.platform
+      boot properties in that order, and under each suffix these prefixes in order, using
+      the first file that exists.
+    prefixes:
+    - /odm/etc/fstab.
+    - /vendor/etc/fstab.
+    - /system/etc/fstab.
+    - /first_stage_ramdisk/system/etc/fstab.
+    - /fstab.
+    - /first_stage_ramdisk/fstab.
+  recovery:
+    description: /etc/recovery.fstab.<suffix> for the same three suffixes, falling back to
+      /etc/recovery.fstab.
+  device_tree:
+    description: fs_mgr merged entries from the /proc/device-tree firmware/android/fstab node
+      (compatible "android,fstab") into the default fstab. The code is present at android-16.0.0_r3
+      and gone from the Android 17 fs_mgr.
+    removed: 37
+    removed_version: '17'
+fstab_mount_flags:
+  noatime:
+    value: MS_NOATIME
+  noexec:
+    value: MS_NOEXEC
+  nosuid:
+    value: MS_NOSUID
+  nodev:
+    value: MS_NODEV
+  nodiratime:
+    value: MS_NODIRATIME
+  ro:
+    value: MS_RDONLY
+  rw:
+    value: '0'
+  sync:
+    value: MS_SYNCHRONOUS
+  remount:
+    value: MS_REMOUNT
+  bind:
+    value: MS_BIND
+  rec:
+    value: MS_REC
+  unbindable:
+    value: MS_UNBINDABLE
+  private:
+    value: MS_PRIVATE
+  slave:
+    value: MS_SLAVE
+  shared:
+    value: MS_SHARED
+  lazytime:
+    value: MS_LAZYTIME
+  nosymfollow:
+    value: MS_NOSYMFOLLOW
+  defaults:
+    value: '0'
+fstab_fs_mgr_flags:
+  wait:
+    field: wait
+    description: Wait for the block device to appear before mounting
+  check:
+    field: check
+    description: Run fsck (e2fsck for ext4
+    fsck.f2fs for f2fs) before mounting: null
+  nonremovable:
+    field: nonremovable
+  recoveryonly:
+    field: recovery_only
+  noemulatedsd:
+    field: no_emulated_sd
+    description: No emulated sdcard daemon; the SD card is the only external storage
+  notrim:
+    field: no_trim
+  formattable:
+    field: formattable
+  slotselect:
+    field: slot_select
+    description: Append the current A/B slot suffix to the block device
+  slotselect_other:
+    field: slot_select_other
+    description: Append the other A/B slot suffix
+  latemount:
+    field: late_mount
+    description: Mount only when mount_all runs with --late
+  nofail:
+    field: no_fail
+  quota:
+    field: quota
+  avb:
+    field: avb
+    takes: optional =<vbmeta partition>
+    description: Verify with Android Verified Boot; the argument names the vbmeta partition
+      to use
+  avb_keys:
+    takes: path
+    description: AVB keys used to verify the partition, for example a DSU image
+  avb_hashtree_digest:
+    takes: path
+    description: File holding the hex-encoded root digest of the hashtree descriptor
+  logical:
+    field: logical
+    description: The block device is a dynamic partition in super
+  checkpoint=block:
+    field: checkpoint_blk
+    description: Block-level checkpointing for updates
+  checkpoint=fs:
+    field: checkpoint_fs
+    description: Filesystem checkpointing for updates
+  first_stage_mount:
+    field: first_stage_mount
+    description: Mounted by first-stage init
+  fsverity:
+    field: fs_verity
+  metadata_csum:
+    field: ext_meta_csum
+  fscompress:
+    field: fs_compress
+  overlayfs_remove_missing_lowerdir:
+    field: overlayfs_remove_missing_lowerdir
+  overlay=on:
+    field: overlay_on
+  overlay=off:
+    field: overlay_off
+  encryptable:
+    takes: userdata
+    description: Marks an adoptable storage volume. The argument is ignored. Rejected unless
+      voldmanaged is also set
+    since full-disk encryption is no longer supported: null
+  forceencrypt:
+    description: Full-disk encryption flag; fs_mgr now rejects it as no longer supported
+  forcefdeorfbe:
+    description: Full-disk encryption flag; fs_mgr now rejects it as no longer supported
+  voldmanaged:
+    takes: <label>:<partition number or auto>
+    description: Volume managed by vold, for example voldmanaged=sdcard:3
+  length:
+    takes: bytes
+    description: Size of the partition
+  swapprio:
+    takes: integer
+    description: Swap priority
+  zramsize:
+    takes: bytes or percent (0 to 200) of RAM
+  zram_backingdev_size:
+    takes: bytes
+    description: Size of the zram backing device
+  max_comp_streams:
+    takes: integer
+  fileencryption:
+    takes: optional =<options>
+    description: Enable file-based encryption
+    with default options when none are given: null
+  reservedsize:
+    takes: bytes
+    description: Space reserved on the partition
+  readahead_size_kb:
+    takes: 0 to 16384
+  eraseblk:
+    takes: power of 2, at least 4096
+    description: Flash erase block size
+  logicalblk:
+    takes: power of 2, at least 4096
+    description: Flash logical block size
+  keydirectory:
+    takes: path
+    description: Enables metadata encryption
+    with the key in this directory: null
+  metadata_encryption:
+    takes: options
+    description: Cipher and flags for metadata encryption when the defaults are not enough;
+      does not enable it by itself
+  sysfs_path:
+    takes: path
+    description: Path used to trigger device garbage collection from vold idle maintenance
+  device:
+    takes: path
+    description: Additional user devices for the filesystem
+filesystems:
+  ext4:
+    description: fs_mgr treats ext2, ext3 and ext4 as extfs for fsck and tuning
+  f2fs:
+    description: fs_mgr runs fsck.f2fs and supports reserve_root as a filesystem option
+  erofs:
+    description: Read-only filesystem; DSU synthesizes ext4 and erofs entries for first-stage partitions
+  squashfs:
+    description: Read-only filesystem listed in releasetools PARTITION_TYPES
+  emmc:
+    description: Raw partition with no filesystem; fs_mgr skips it with mtd and swap entries, as for boot or recovery
+  swap:
+    description: Swap entry, including zram
+  overlay:
+    description: overlayfs, mounted by fs_mgr from an entry's lowerdir and used by adb remount
+root_directories:
+  /apex:
+    description: Mount points for activated APEX modules
+    set: generic_rootdirs
+  /bootstrap-apex:
+    set: generic_rootdirs
+  /config:
+    description: configfs, mounted by init.rc with nodev noexec nosuid
+    set: generic_rootdirs
+  /data:
+    description: Mount point of userdata
+    set: generic_rootdirs
+  /data_mirror:
+    description: tmpfs mounted in post-fs-data; holds bind mounts of the CE and DE data directories,
+      storage_area and app profiles
+    set: generic_rootdirs
+  /debug_ramdisk:
+    set: generic_rootdirs
+  /dev:
+    description: Device nodes; init.rc mounts binderfs at /dev/binderfs
+    set: generic_rootdirs
+  /linkerconfig:
+    description: Generated linker configuration; init bind-mounts /linkerconfig/bootstrap
+      over it in early-init
+    set: generic_rootdirs
+  /metadata:
+    description: Mount point of the metadata partition
+    set: generic_rootdirs
+  /mnt:
+    description: Staging mount points for storage, vold, APEX and VMs (see mnt_directories)
+    set: generic_rootdirs
+  /odm:
+    description: Mount point of the odm partition
+    set: generic_rootdirs
+  /odm_dlkm:
+    description: Mount point of the odm_dlkm partition
+    set: generic_rootdirs
+  /oem:
+    set: generic_rootdirs
+  /postinstall:
+    set: generic_rootdirs
+  /proc:
+    set: generic_rootdirs
+  /product:
+    description: Mount point of the product partition
+    set: android_rootdirs
+  /second_stage_resources:
+    set: generic_rootdirs
+  /storage:
+    description: Per-user storage view; init.rc bind-mounts /mnt/user/0 here with slave propagation
+    set: generic_rootdirs
+  /sys:
+    set: generic_rootdirs
+  /system:
+    description: Mount point of the system partition before first-stage init switches root
+      into it
+    set: generic_rootdirs
+  /system_dlkm:
+    description: Mount point of the system_dlkm partition
+    set: generic_rootdirs
+  /system_ext:
+    description: Mount point of the system_ext partition
+    set: android_rootdirs
+  /tmp:
+    description: tmpfs mounted in early-init
+    set: generic_rootdirs
+  /vendor:
+    description: Mount point of the vendor partition
+    set: generic_rootdirs
+  /vendor_dlkm:
+    description: Mount point of the vendor_dlkm partition
+    set: generic_rootdirs
+root_symlinks:
+  /adb_keys:
+    target: /product/etc/security/adb_keys
+    set: generic_symlinks
+  /bin:
+    target: /system/bin
+    set: generic_symlinks
+  /bugreports:
+    target: /data/user_de/0/com.android.shell/files/bugreports
+    set: generic_symlinks
+  /cache:
+    target: /data/cache
+    set: android_symlinks
+  /d:
+    target: /sys/kernel/debug
+    set: generic_symlinks
+  /dsp:
+    target: /vendor/lib/dsp
+    set: extra_vendor_symlinks
+  /etc:
+    target: /system/etc
+    set: generic_symlinks
+  /firmware:
+    target: /vendor/firmware_mnt
+    set: extra_vendor_symlinks
+  /init:
+    target: /system/bin/init
+    set: generic_symlinks
+  /odm/apex:
+    target: /vendor/odm/apex
+    set: generic_symlinks
+  /odm/app:
+    target: /vendor/odm/app
+    set: generic_symlinks
+  /odm/bin:
+    target: /vendor/odm/bin
+    set: generic_symlinks
+  /odm/etc:
+    target: /vendor/odm/etc
+    set: generic_symlinks
+  /odm/firmware:
+    target: /vendor/odm/firmware
+    set: generic_symlinks
+  /odm/framework:
+    target: /vendor/odm/framework
+    set: generic_symlinks
+  /odm/lib:
+    target: /vendor/odm/lib
+    set: generic_symlinks
+  /odm/lib64:
+    target: /vendor/odm/lib64
+    set: generic_symlinks
+  /odm/overlay:
+    target: /vendor/odm/overlay
+    set: generic_symlinks
+  /odm/priv-app:
+    target: /vendor/odm/priv-app
+    set: generic_symlinks
+  /odm/usr:
+    target: /vendor/odm/usr
+    set: generic_symlinks
+  /odm_dlkm/etc:
+    target: /odm/odm_dlkm/etc
+    set: android_symlinks
+  /persist:
+    target: /mnt/vendor/persist
+    set: extra_vendor_symlinks
+  /sdcard:
+    target: /storage/self/primary
+    set: generic_symlinks
+  /system/lib/modules:
+    target: /system_dlkm/lib/modules
+    set: generic_symlinks
+  /system/product:
+    target: /product
+    set: android_symlinks
+  /system/system_ext:
+    target: /system_ext
+    set: android_symlinks
+  /system/vendor:
+    target: /vendor
+    set: generic_symlinks
+  /vendor_dlkm/etc:
+    target: /vendor/vendor_dlkm/etc
+    set: android_symlinks
+data_directories:
+  /data/anr:
+    mode: '0775'
+    owner: system
+    group: system
+    encryption: Require
+  /data/apex:
+    mode: '0755'
+    owner: root
+    group: system
+    encryption: None
+  /data/app:
+    mode: '0771'
+    owner: system
+    group: system
+    encryption: Require
+  /data/app-asec:
+    mode: '0700'
+    owner: root
+    group: root
+    encryption: Require
+  /data/app-ephemeral:
+    mode: '0771'
+    owner: system
+    group: system
+    encryption: Require
+  /data/app-lib:
+    mode: '0771'
+    owner: system
+    group: system
+    encryption: Require
+  /data/app-metadata:
+    mode: '0700'
+    owner: system
+    group: system
+    encryption: Require
+  /data/app-private:
+    mode: '0771'
+    owner: system
+    group: system
+    encryption: Require
+  /data/app-staging:
+    mode: '0751'
+    owner: system
+    group: system
+    encryption: DeleteIfNecessary
+  /data/backup:
+    mode: '0700'
+    owner: system
+    group: system
+    encryption: Require
+  /data/bootchart:
+    mode: '0755'
+    owner: shell
+    group: shell
+    encryption: Require
+  /data/cache:
+    mode: '0770'
+    owner: system
+    group: cache
+    encryption: Require
+  /data/dalvik-cache:
+    mode: '0771'
+    owner: root
+    group: root
+    encryption: Require
+  /data/drm:
+    mode: '0770'
+    owner: drm
+    group: drm
+    encryption: Require
+  /data/incremental:
+    mode: '0771'
+    owner: system
+    group: system
+    encryption: Require
+  /data/local:
+    mode: '0751'
+    owner: root
+    group: root
+    encryption: Require
+  /data/media:
+    mode: '0550'
+    owner: media_rw
+    group: media_rw
+    encryption: None
+  /data/mediadrm:
+    mode: '0770'
+    owner: mediadrm
+    group: mediadrm
+    encryption: Require
+  /data/misc:
+    mode: '01771'
+    owner: system
+    group: misc
+    encryption: Require
+  /data/misc_ce:
+    mode: '0551'
+    owner: system
+    group: misc
+    encryption: None
+  /data/misc_de:
+    mode: '0551'
+    owner: system
+    group: misc
+    encryption: None
+  /data/nfc:
+    mode: '0770'
+    owner: nfc
+    group: nfc
+    encryption: Require
+  /data/ota:
+    mode: '0771'
+    owner: root
+    group: root
+    encryption: Require
+  /data/ota_package:
+    mode: '0770'
+    owner: system
+    group: cache
+    encryption: Require
+  /data/per_boot:
+    mode: '0710'
+    owner: system
+    group: system
+    encryption: Require
+    key: per_boot_ref
+  /data/preloads:
+    mode: '0775'
+    owner: system
+    group: system
+    encryption: None
+  /data/property:
+    mode: '0700'
+    owner: root
+    group: root
+    encryption: Require
+  /data/resource-cache:
+    mode: '0771'
+    owner: system
+    group: system
+    encryption: Require
+  /data/rollback:
+    mode: '0700'
+    owner: system
+    group: system
+    encryption: DeleteIfNecessary
+  /data/rollback-history:
+    mode: '0700'
+    owner: system
+    group: system
+    encryption: DeleteIfNecessary
+  /data/rollback-observer:
+    mode: '0700'
+    owner: system
+    group: system
+    encryption: DeleteIfNecessary
+  /data/ss:
+    mode: '0700'
+    owner: system
+    group: system
+    encryption: Require
+  /data/storage_area:
+    mode: '0551'
+    owner: root
+    group: root
+    encryption: None
+  /data/system:
+    mode: '0775'
+    owner: system
+    group: system
+    encryption: Require
+  /data/system_ce:
+    mode: '0550'
+    owner: system
+    group: system
+    encryption: None
+  /data/system_de:
+    mode: '0550'
+    owner: system
+    group: system
+    encryption: None
+  /data/tombstones:
+    mode: '0775'
+    owner: system
+    group: system
+    encryption: Require
+  /data/user:
+    mode: '0511'
+    owner: system
+    group: system
+    encryption: None
+  /data/user_de:
+    mode: '0511'
+    owner: system
+    group: system
+    encryption: None
+  /data/vendor:
+    mode: '0771'
+    owner: root
+    group: root
+    encryption: Require
+  /data/vendor_ce:
+    mode: '0551'
+    owner: root
+    group: root
+    encryption: None
+  /data/vendor_de:
+    mode: '0551'
+    owner: root
+    group: root
+    encryption: None
+metadata_directories:
+  /metadata/apex:
+    mode: '0700'
+    owner: root
+    group: system
+  /metadata/bootstat:
+    mode: '0750'
+    owner: system
+    group: log
+  /metadata/ota:
+    mode: '0750'
+    owner: root
+    group: system
+  /metadata/password_slots:
+    mode: '0771'
+    owner: root
+    group: system
+  /metadata/prefetch:
+    mode: '0770'
+    owner: root
+    group: system
+  /metadata/staged-install:
+    mode: '0770'
+    owner: root
+    group: system
+  /metadata/tradeinmode:
+    mode: '0770'
+    owner: root
+    group: system
+  /metadata/watchdog:
+    mode: '0770'
+    owner: root
+    group: system
+mnt_directories:
+  /mnt/appfuse:
+    mode: '0711'
+    owner: root
+    group: root
+  /mnt/asec:
+    mode: '0755'
+    owner: root
+    group: system
+  /mnt/expand:
+    mode: '0771'
+    owner: system
+    group: system
+  /mnt/media_rw:
+    mode: '0750'
+    owner: root
+    group: external_storage
+  /mnt/obb:
+    mode: '0755'
+    owner: root
+    group: system
+  /mnt/pass_through:
+    mode: '0700'
+    owner: root
+    group: root
+  /mnt/pre_reboot_dexopt:
+    mode: '0755'
+    owner: artd
+    group: artd
+  /mnt/runtime:
+    mode: '0700'
+    owner: root
+    group: root
+  /mnt/secure:
+    mode: '0700'
+    owner: root
+    group: root
+  /mnt/user:
+    mode: '0755'
+    owner: root
+    group: root
+  /mnt/vm:
+    mode: '0755'
+    owner: root
+    group: root
