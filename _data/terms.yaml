@@ -1,0 +1,795 @@
+---
+metadata:
+  description: Glossary of Android platform and reverse engineering terms and acronyms
+  credits:
+  - rickmark
+  collections:
+  - term_list
+term_list:
+  A/B:
+  - title: A/B (seamless) updates
+    description: Two slots (_a, _b) of each updatable partition so an OTA writes the inactive slot while
+      the device runs.
+    see:
+    - VAB
+    - slot
+    - update_engine
+    data:
+    - ota
+    - partitions
+  AAB:
+  - title: Android App Bundle
+    description: Publishing format (.aab) that Google Play splits into per-device APKs.
+    see:
+    - APK
+  ABI:
+  - title: Application Binary Interface
+    description: CPU and calling-convention target of native code, such as arm64-v8a, armeabi-v7a, x86_64.
+    see:
+    - NDK
+  ACK:
+  - title: Android Common Kernel
+    description: Google-maintained Linux kernel branches carrying Android patches, from which GKI is built.
+    see:
+    - GKI
+  adb:
+  - title: Android Debug Bridge
+    description: Host tool and on-device adbd daemon for shell, file transfer, port forwarding and app
+      install over USB or TCP.
+    see:
+    - adbd
+    data:
+    - daemons
+  adbd:
+  - title: adb daemon
+    description: On-device side of adb, run from the adbd APEX.
+    see:
+    - adb
+    - APEX
+    data:
+    - daemons
+    - apex
+  AID:
+  - title: Android ID
+    description: Fixed UID / GID numbers such as AID_SYSTEM (1000) and AID_SHELL (2000) from android_filesystem_config.h.
+    see:
+    - UID
+    data:
+    - aids
+  AIDL:
+  - title: Android Interface Definition Language
+    description: Language for Binder interfaces; used for app services and, since Android 11, stable HALs.
+    see:
+    - Binder
+    - HAL
+    - HIDL
+    data:
+    - hals
+    - system_services
+  AMS:
+  - title: ActivityManagerService
+    description: system_server service behind the "activity" binder that manages processes, activities
+      and the task stack.
+    see:
+    - system_server
+    data:
+    - system_services
+  ANR:
+  - title: Application Not Responding
+    description: Dialog and trace dump raised when an app main thread or broadcast receiver blocks too
+      long.
+  AOSP:
+  - title: Android Open Source Project
+    description: The open-source base of Android, published at android.googlesource.com.
+  APEX:
+  - title: Android Pony EXpress
+    description: Updatable module container (ext4 or erofs image plus manifest) mounted under /apex, used
+      for Mainline modules.
+    see:
+    - Mainline
+    - apexd
+    data:
+    - apex
+  apexd:
+  - title: APEX daemon
+    description: Native daemon that verifies, activates and mounts APEX packages at boot.
+    see:
+    - APEX
+    data:
+    - daemons
+  APK:
+  - title: Android Package
+    description: ZIP-based app package holding dex, resources, native libraries and AndroidManifest.xml.
+    see:
+    - DEX
+    - AAB
+  ART:
+  - title: Android Runtime
+    description: Managed runtime that replaced Dalvik in Android 5; runs dex with an interpreter, JIT
+      and AOT-compiled oat code. Ships as the com.android.art APEX.
+    see:
+    - Dalvik
+    - DEX
+    - OAT
+    data:
+    - apex
+  ASB:
+  - title: Android Security Bulletin
+    description: Monthly list of fixed vulnerabilities and the matching security patch level.
+    see:
+    - SPL
+  AVB:
+  - title: Android Verified Boot
+    description: Verified boot implementation (libavb, avbtool) that checks vbmeta signatures and partition
+      hashes or hashtrees.
+    see:
+    - vbmeta
+    - dm-verity
+    - rollback index
+    data:
+    - avb
+  AVD:
+  - title: Android Virtual Device
+    description: An emulator device configuration from Android Studio.
+    see:
+    - Cuttlefish
+    - goldfish
+  AVF:
+  - title: Android Virtualization Framework
+    description: APIs and the virtualizationservice / crosvm stack that run Microdroid VMs under pKVM.
+    see:
+    - pKVM
+    - Microdroid
+  BCB:
+  - title: Bootloader Control Block
+    description: Struct in the misc partition that tells the bootloader to boot recovery or carry a command.
+    see:
+    - misc
+    - recovery
+    data:
+    - ota
+  Binder:
+  - title: Binder IPC
+    description: 'Android kernel IPC driver and object model behind AIDL; three contexts: /dev/binder,
+      /dev/hwbinder, /dev/vndbinder.'
+    see:
+    - AIDL
+    - servicemanager
+    data:
+    - system_services
+  BL:
+  - title: Bootloader
+    description: Vendor boot stages before the kernel; implements AVB and fastboot on most devices.
+    see:
+    - AVB
+    - fastboot
+  boot.img:
+  - title: Boot image
+    description: Kernel (and before Android 13 the generic ramdisk) with a boot image header, versions
+      0 to 4.
+    see:
+    - init_boot
+    - vendor_boot
+    data:
+    - partitions
+  BROM:
+  - title: Boot ROM
+    description: Mask ROM first-stage loader in the SoC; MediaTek BROM and Qualcomm PBL expose emergency
+      download modes.
+    see:
+    - EDL
+    - PBL
+  bugreport:
+  - title: Bug report
+    description: Zip of dumpsys, logcat, dmesg and system state captured by dumpstate (adb bugreport).
+    see:
+    - dumpsys
+  CDD:
+  - title: Compatibility Definition Document
+    description: Requirements a device must meet to be called Android compatible.
+    see:
+    - CTS
+  CE:
+  - title: Credential Encrypted storage
+    description: Per-user storage (/data/user/N) unlocked only after the user first unlocks the device.
+    see:
+    - DE
+    - FBE
+    data:
+    - storage
+  CTS:
+  - title: Compatibility Test Suite
+    description: Test suite that devices must pass for Google certification.
+    see:
+    - CDD
+    - VTS
+  Cuttlefish:
+  - title: Cuttlefish
+    description: Configurable virtual Android device (crosvm or QEMU) used to run AOSP builds without
+      hardware.
+    see:
+    - AVD
+  Dalvik:
+  - title: Dalvik
+    description: Register-based VM that ran dex bytecode before ART; dex opcodes are still called Dalvik
+      bytecode.
+    see:
+    - ART
+    - DEX
+  DE:
+  - title: Device Encrypted storage
+    description: Storage (/data/user_de/N) available before first unlock, for direct-boot-aware apps.
+    see:
+    - CE
+    - FBE
+    data:
+    - storage
+  DEX:
+  - title: Dalvik Executable
+    description: Bytecode container (classes.dex) for app and framework code.
+    see:
+    - ART
+    - smali
+    - OAT
+  dm-verity:
+  - title: Device-mapper verity
+    description: Kernel target that checks each read block against a Merkle hashtree described in vbmeta.
+    see:
+    - AVB
+    - FEC
+    data:
+    - avb
+  DSU:
+  - title: Dynamic System Updates
+    description: Boots a GSI from images on /data without replacing the installed system (gsid).
+    see:
+    - GSI
+  DTB:
+  - title: Device Tree Blob
+    description: Flattened device tree describing hardware to the kernel; overlays live in the dtbo partition.
+    see:
+    - DTBO
+    data:
+    - partitions
+  DTBO:
+  - title: Device Tree Blob Overlay
+    description: Partition holding device tree overlays applied by the bootloader.
+    see:
+    - DTB
+    data:
+    - partitions
+  dumpsys:
+  - title: dumpsys
+    description: Tool that calls dump() on binder services to print their state.
+    see:
+    - Binder
+    data:
+    - system_services
+  EDL:
+  - title: Emergency Download mode
+    description: Qualcomm PBL mode (Sahara and Firehose protocols over USB, 9008) for low-level flashing.
+    see:
+    - BROM
+    - PBL
+  erofs:
+  - title: Enhanced Read-Only File System
+    description: Compressed read-only filesystem used for system, vendor and APEX images on newer devices.
+    data:
+    - storage
+  f2fs:
+  - title: Flash-Friendly File System
+    description: Log-structured filesystem commonly used for userdata.
+    data:
+    - storage
+  fastboot:
+  - title: fastboot
+    description: USB / TCP protocol spoken by the bootloader (and fastbootd) for flashing and unlocking.
+    see:
+    - fastbootd
+    - BL
+    data:
+    - fastboot
+  fastbootd:
+  - title: Userspace fastboot
+    description: fastboot implemented in recovery so dynamic partitions inside super can be flashed.
+    see:
+    - fastboot
+    - super
+    data:
+    - fastboot
+  FBE:
+  - title: File-Based Encryption
+    description: Per-file encryption with fscrypt, with separate CE and DE keys per user.
+    see:
+    - CE
+    - DE
+    - FDE
+    data:
+    - storage
+  FCM:
+  - title: Framework Compatibility Matrix
+    description: List of HAL versions a framework release requires or accepts, by FCM level.
+    see:
+    - VINTF
+    - HAL
+    data:
+    - hals
+  FDE:
+  - title: Full-Disk Encryption
+    description: Older block-level userdata encryption, removed in favour of FBE in Android 13.
+    see:
+    - FBE
+  FEC:
+  - title: Forward Error Correction
+    description: Reed-Solomon data stored with dm-verity so corrupted blocks can be repaired.
+    see:
+    - dm-verity
+    data:
+    - avb
+  fs_mgr:
+  - title: Filesystem manager
+    description: Library that parses fstab, sets up dm-verity, and mounts partitions.
+    see:
+    - fstab
+    data:
+    - storage
+  fstab:
+  - title: File system table
+    description: Mount table read by init first stage and vold, with Android fs_mgr flags.
+    see:
+    - fs_mgr
+    data:
+    - storage
+  GKI:
+  - title: Generic Kernel Image
+    description: Google-built kernel binary with a stable KMI, with vendor drivers as loadable modules.
+    see:
+    - ACK
+    - KMI
+  GMS:
+  - title: Google Mobile Services
+    description: Proprietary Google apps and Play services that are not part of AOSP.
+    see:
+    - AOSP
+  goldfish:
+  - title: goldfish / ranchu
+    description: Virtual hardware platform of the Android Emulator.
+    see:
+    - AVD
+  GSI:
+  - title: Generic System Image
+    description: Pure AOSP system image that boots on any Treble-compliant device.
+    see:
+    - Treble
+    - DSU
+  HAL:
+  - title: Hardware Abstraction Layer
+    description: Interface between the framework and vendor drivers; today AIDL services, formerly HIDL
+      or legacy .so modules.
+    see:
+    - AIDL
+    - HIDL
+    - VINTF
+    data:
+    - hals
+  HIDL:
+  - title: HAL Interface Definition Language
+    description: HAL interface language from Android 8, deprecated for new HALs since Android 13 in favour
+      of AIDL.
+    see:
+    - HAL
+    - hwservicemanager
+    data:
+    - hals
+  hwservicemanager:
+  - title: HIDL service manager
+    description: Registry for HIDL services on /dev/hwbinder.
+    see:
+    - HIDL
+    - servicemanager
+    data:
+    - daemons
+  init:
+  - title: init
+    description: PID 1. Runs first and second stage boot, parses .rc files, starts services and owns system
+      properties.
+    see:
+    - ueventd
+    - rc
+    data:
+    - init
+    - daemons
+  init_boot:
+  - title: init_boot partition
+    description: Holds the generic ramdisk from Android 13, separate from the kernel in boot.
+    see:
+    - boot.img
+    - ramdisk
+    data:
+    - partitions
+  JNI:
+  - title: Java Native Interface
+    description: Bridge between Java / Kotlin and native code; RegisterNatives and Java_ symbols are key
+      RE targets.
+    see:
+    - NDK
+  key attestation:
+  - title: Key attestation
+    description: KeyMint-signed certificate chain describing a key and the device boot state (verified
+      boot, SPL).
+    see:
+    - KeyMint
+    - AVB
+    data:
+    - keystore
+  Keymaster:
+  - title: Keymaster
+    description: Older HAL for hardware-backed keys, replaced by KeyMint in Android 12.
+    see:
+    - KeyMint
+    data:
+    - keystore
+  KeyMint:
+  - title: KeyMint
+    description: AIDL HAL in the TEE or StrongBox that generates and uses hardware-backed keys.
+    see:
+    - Keystore
+    - TEE
+    - StrongBox
+    data:
+    - keystore
+  Keystore:
+  - title: Android Keystore
+    description: Framework and keystore2 daemon that give apps access to KeyMint keys.
+    see:
+    - KeyMint
+    data:
+    - keystore
+  KMI:
+  - title: Kernel Module Interface
+    description: Stable symbol list between a GKI kernel and vendor modules.
+    see:
+    - GKI
+  lmkd:
+  - title: Low Memory Killer Daemon
+    description: Userspace daemon that kills processes by oom_score_adj under memory pressure, using PSI.
+    data:
+    - daemons
+  logcat:
+  - title: logcat
+    description: Reads the logd ring buffers (main, system, crash, events, radio).
+    see:
+    - logd
+  logd:
+  - title: Log daemon
+    description: Native daemon that stores log buffers read by logcat.
+    see:
+    - logcat
+    data:
+    - daemons
+  lpmake:
+  - title: lpmake / lpunpack / lpdump
+    description: AOSP tools to build, extract and inspect super partition images.
+    see:
+    - super
+  Mainline:
+  - title: Project Mainline
+    description: System components updated through Google Play as APEX or APK modules.
+    see:
+    - APEX
+    data:
+    - apex
+  metadata:
+  - title: metadata partition
+    description: Small partition holding encryption metadata and Virtual A/B snapshot state.
+    see:
+    - FBE
+    - VAB
+    data:
+    - partitions
+    - storage
+  Microdroid:
+  - title: Microdroid
+    description: Minimal Android OS that runs payloads inside AVF protected VMs.
+    see:
+    - AVF
+  misc:
+  - title: misc partition
+    description: Holds the bootloader control block and other boot messages.
+    see:
+    - BCB
+    data:
+    - ota
+  NDK:
+  - title: Native Development Kit
+    description: Toolchain and stable C/C++ APIs for app native code.
+    see:
+    - JNI
+    - ABI
+  OAT:
+  - title: OAT / ODEX / VDEX
+    description: ART ahead-of-time compiled code (.oat / .odex ELF) and verified dex (.vdex) produced
+      by dex2oat.
+    see:
+    - ART
+    - DEX
+  OTA:
+  - title: Over-the-Air update
+    description: System update package; A/B OTAs carry a payload.bin applied by update_engine.
+    see:
+    - A/B
+    - payload.bin
+    - update_engine
+    data:
+    - ota
+  payload.bin:
+  - title: OTA payload
+    description: 'update_engine payload: protobuf manifest plus install operations for each partition.'
+    see:
+    - OTA
+    - update_engine
+    data:
+    - ota
+  PBL:
+  - title: Primary Boot Loader
+    description: Qualcomm boot ROM; enters EDL if it cannot load the next stage.
+    see:
+    - EDL
+    - BROM
+  pKVM:
+  - title: Protected KVM
+    description: Hypervisor in arm64 Android kernels that isolates protected VMs from Android itself.
+    see:
+    - AVF
+  Play Integrity:
+  - title: Play Integrity API
+    description: Google attestation of device and app integrity, successor to SafetyNet.
+    see:
+    - key attestation
+  PMS:
+  - title: PackageManagerService
+    description: system_server service behind the "package" binder that installs, parses and tracks apps.
+    see:
+    - system_server
+    data:
+    - system_services
+  PSCI:
+  - title: Power State Coordination Interface
+    description: Arm firmware interface for CPU power and reset.
+  QPR:
+  - title: Quarterly Platform Release
+    description: Quarterly Android feature drop between major versions, such as QPR2.
+    data:
+    - releases
+  ramdisk:
+  - title: ramdisk
+    description: Initial root filesystem with first stage init; generic in init_boot, vendor part in vendor_boot.
+    see:
+    - init_boot
+    - vendor_boot
+    data:
+    - partitions
+  rc:
+  - title: init .rc language
+    description: Android init language of actions, triggers, services and commands in /system/etc/init
+      and friends.
+    see:
+    - init
+    data:
+    - init
+  recovery:
+  - title: Recovery
+    description: Minimal OS for applying updates and factory reset; part of boot or vendor_boot on A/B
+      devices.
+    see:
+    - BCB
+    data:
+    - ota
+  rollback index:
+  - title: Rollback index
+    description: Per-slot version stored in tamper-evident storage so AVB refuses older images.
+    see:
+    - AVB
+    data:
+    - avb
+  RPMB:
+  - title: Replay Protected Memory Block
+    description: Authenticated eMMC / UFS area used by the TEE for rollback indexes and secure storage.
+    see:
+    - TEE
+    - rollback index
+  SAR:
+  - title: System-as-root
+    description: Layout where the system image is mounted at /, standard since Android 10.
+    data:
+    - storage
+  SELinux:
+  - title: Security-Enhanced Linux
+    description: Mandatory access control; Android runs it enforcing with policy split between platform
+      and vendor.
+    see:
+    - sepolicy
+    data:
+    - selinux
+  sepolicy:
+  - title: SELinux policy
+    description: Android SELinux types, domains, attributes and seapp_contexts from system/sepolicy.
+    see:
+    - SELinux
+    data:
+    - selinux
+  servicemanager:
+  - title: servicemanager
+    description: Context manager for /dev/binder, where system_server and native daemons register named
+      services.
+    see:
+    - Binder
+    data:
+    - system_services
+    - daemons
+  slot:
+  - title: Slot
+    description: Suffix _a or _b chosen by boot control for A/B partitions.
+    see:
+    - A/B
+    data:
+    - ota
+    - partitions
+  smali:
+  - title: smali / baksmali
+    description: Assembler and disassembler for dex bytecode; smali is the text form apktool emits.
+    see:
+    - DEX
+  snapshot:
+  - title: Virtual A/B snapshot
+    description: Copy-on-write device (dm-snapshot or dm-user / snapuserd) holding the new image until
+      merge.
+    see:
+    - VAB
+    data:
+    - ota
+  SPL:
+  - title: Security Patch Level
+    description: Date (ro.build.version.security_patch) stating which ASB fixes a build includes.
+    see:
+    - ASB
+    data:
+    - properties
+  StrongBox:
+  - title: StrongBox
+    description: KeyMint backed by a discrete secure element such as Titan M.
+    see:
+    - KeyMint
+    - TEE
+    data:
+    - keystore
+  super:
+  - title: super partition
+    description: Physical partition containing logical dynamic partitions (system, vendor, product...)
+      described by LP metadata.
+    see:
+    - lpmake
+    data:
+    - partitions
+  system_server:
+  - title: system_server
+    description: Java process forked from zygote that hosts most framework binder services.
+    see:
+    - zygote
+    - AMS
+    - PMS
+    data:
+    - system_services
+  TEE:
+  - title: Trusted Execution Environment
+    description: Secure-world OS (Trusty, QSEE, Kinibi, TEEGRIS) running KeyMint, Gatekeeper and other
+      trusted apps.
+    see:
+    - TrustZone
+    - KeyMint
+  Treble:
+  - title: Project Treble
+    description: Android 8 split of framework and vendor with versioned HAL interfaces.
+    see:
+    - VINTF
+    - GSI
+    - VNDK
+  Trusty:
+  - title: Trusty
+    description: Google TEE OS used on Pixel and in AOSP.
+    see:
+    - TEE
+  TrustZone:
+  - title: Arm TrustZone
+    description: Arm hardware isolation between normal world and secure world used by TEEs.
+    see:
+    - TEE
+  ueventd:
+  - title: ueventd
+    description: init in ueventd mode; creates /dev nodes and sets permissions from ueventd.rc.
+    see:
+    - init
+    data:
+    - init
+  UID:
+  - title: Linux user ID
+    description: Android gives each app its own UID (from 10000) as its sandbox; userId * 100000 + appId.
+    see:
+    - AID
+    data:
+    - aids
+  update_engine:
+  - title: update_engine
+    description: Daemon that applies A/B OTA payloads and merges Virtual A/B snapshots.
+    see:
+    - OTA
+    - payload.bin
+    - VAB
+    data:
+    - ota
+    - daemons
+  VAB:
+  - title: Virtual A/B
+    description: A/B updates with one copy of dynamic partitions, writing COW snapshots that merge after
+      reboot.
+    see:
+    - A/B
+    - snapshot
+    data:
+    - ota
+  vbmeta:
+  - title: vbmeta
+    description: AVB signed metadata struct with descriptors (hash, hashtree, chain, kernel cmdline) for
+      partitions.
+    see:
+    - AVB
+    data:
+    - avb
+    - partitions
+  vendor_boot:
+  - title: vendor_boot partition
+    description: Vendor ramdisk, kernel command line and DTB, from boot header v3.
+    see:
+    - boot.img
+    - ramdisk
+    data:
+    - partitions
+  VINTF:
+  - title: Vendor Interface object
+    description: Manifests and compatibility matrices that declare and check HAL versions between framework
+      and vendor.
+    see:
+    - FCM
+    - HAL
+  VNDK:
+  - title: Vendor Native Development Kit
+    description: Set of system libraries vendor code may link against; deprecated from Android 15.
+    see:
+    - Treble
+  vold:
+  - title: Volume daemon
+    description: Native daemon that mounts storage, manages encryption keys and adoptable storage.
+    see:
+    - FBE
+    data:
+    - daemons
+    - storage
+  VTS:
+  - title: Vendor Test Suite
+    description: Tests for HAL and kernel behaviour required with Treble.
+    see:
+    - CTS
+    - Treble
+  Zygisk:
+  - title: Zygisk
+    description: Magisk feature that runs module code inside zygote-spawned app processes.
+    see:
+    - zygote
+  zygote:
+  - title: Zygote
+    description: Preloaded app_process that forks every app and system_server.
+    see:
+    - system_server
+    - ART
+    data:
+    - daemons
