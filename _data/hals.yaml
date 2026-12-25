@@ -1,0 +1,2346 @@
+---
+metadata:
+  description: HAL interfaces (AIDL, HIDL and native) required or allowed by the Android 17 framework compatibility matrices, with versions per FCM level
+  credits:
+  - rickmark
+  sources:
+  - https://github.com/GrapheneOS/platform_hardware_interfaces/tree/ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356/compatibility_matrices
+  source_note: Read from AOSP hardware/interfaces at upstream Google commit ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356 (26Q4-release), the commit beneath the GrapheneOS patches on the 17-qpr2 branch of github.com/GrapheneOS/platform_hardware_interfaces. Target is android-17.0.0_r2 (CP4A.261205.010); this commit was not compared with android.googlesource.com. In fcm, each key is a framework compatibility matrix level and each value is the version range that matrix lists; unversioned means the matrix gives no <version> element. frozen_versions and package_versions come from aidl_api/ and versioned .hal directories in the same tree.
+  collections:
+  - fcm_levels
+  - hals
+fcm_levels:
+  '7':
+    file: compatibility_matrices/compatibility_matrix.7.xml
+    kernel_configs:
+    - kernel_config_t_5.10
+    - kernel_config_t_5.15
+    kernel_versions:
+    - '5.10'
+    - '5.15'
+    hal_package_count: 91
+  '8':
+    file: compatibility_matrices/compatibility_matrix.8.xml
+    kernel_configs:
+    - kernel_config_u_5.15
+    - kernel_config_u_6.1
+    kernel_versions:
+    - '5.15'
+    - '6.1'
+    hal_package_count: 83
+  '202404':
+    file: compatibility_matrices/compatibility_matrix.202404.xml
+    kernel_configs:
+    - kernel_config_v_6.6
+    kernel_versions:
+    - '6.6'
+    hal_package_count: 81
+  '202504':
+    file: compatibility_matrices/compatibility_matrix.202504.xml
+    kernel_configs:
+    - kernel_config_b_6.12
+    kernel_versions:
+    - '6.12'
+    hal_package_count: 86
+  '202604':
+    file: compatibility_matrices/compatibility_matrix.202604.xml
+    kernel_configs:
+    - kernel_config_c_6.18
+    kernel_versions:
+    - '6.18'
+    hal_package_count: 90
+  '202704':
+    file: compatibility_matrices/compatibility_matrix.202704.xml
+    kernel_configs:
+    - kernel_config_c_6.18
+    kernel_versions:
+    - '6.18'
+    hal_package_count: 89
+hals:
+  android.hardware.atrace:
+    hidl:
+      path: atrace
+      package_versions:
+      - '1.0'
+      interfaces:
+        IAtraceDevice:
+          instances:
+          - default
+      fcm:
+        '7': '1.0'
+      in_current_fcm: false
+  android.hardware.audio:
+    hidl:
+      path: audio
+      package_versions:
+      - '2.0'
+      - '4.0'
+      - '5.0'
+      - '6.0'
+      - '7.0'
+      - '7.1'
+      interfaces:
+        IDevicesFactory:
+          instances:
+          - default
+      fcm:
+        '7': 6.0, 7.0-1
+        '8': 6.0, 7.0-1
+      in_current_fcm: false
+  android.hardware.audio.core:
+    aidl:
+      path: audio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      interfaces:
+        IModule:
+          instances:
+          - default
+          - a2dp
+          - bluetooth
+          - hearing_aid
+          - msd
+          - r_submix
+          - stub
+          - usb
+        IConfig:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': 1-2
+        '202504': 1-3
+        '202604': 1-4
+        '202704': 1-5
+      in_current_fcm: true
+  android.hardware.audio.effect:
+    aidl:
+      path: audio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      interfaces:
+        IFactory:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': 1-2
+        '202504': 1-3
+        '202604': 1-4
+        '202704': 1-5
+      in_current_fcm: true
+    hidl:
+      path: audio/effect
+      package_versions:
+      - '2.0'
+      - '4.0'
+      - '5.0'
+      - '6.0'
+      - '7.0'
+      interfaces:
+        IEffectsFactory:
+          instances:
+          - default
+      fcm:
+        '7': 6.0, 7.0
+        '8': 6.0, 7.0
+      in_current_fcm: false
+  android.hardware.audio.sounddose:
+    aidl:
+      path: audio/aidl/sounddose
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      interfaces:
+        ISoundDoseFactory:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': 1-3
+      in_current_fcm: false
+  android.hardware.authsecret:
+    aidl:
+      path: authsecret/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IAuthSecret:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+      updatable_via_apex: true
+    hidl:
+      path: authsecret
+      package_versions:
+      - '1.0'
+      interfaces:
+        IAuthSecret:
+          instances:
+          - default
+      fcm:
+        '7': '1.0'
+      in_current_fcm: false
+  android.hardware.automotive.audiocontrol:
+    aidl:
+      path: automotive/audiocontrol/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      interfaces:
+        IAudioControl:
+          instances:
+          - default
+      fcm:
+        '7': 1-2
+        '8': 2-3
+        '202404': 2-4
+        '202504': 2-5
+        '202604': 2-6
+        '202704': 2-7
+      in_current_fcm: true
+  android.hardware.automotive.can:
+    aidl:
+      path: automotive/can/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        ICanController:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+    hidl:
+      path: automotive/can
+      package_versions:
+      - '1.0'
+      interfaces:
+        ICanBus:
+          regex_instances:
+          - .*
+        ICanController:
+          regex_instances:
+          - .*
+      fcm:
+        '7': '1.0'
+      in_current_fcm: false
+  android.hardware.automotive.evs:
+    aidl:
+      path: automotive/evs/aidl
+      frozen_versions:
+      - 1
+      - 2
+      interfaces:
+        IEvsEnumerator:
+          regex_instances:
+          - '[a-z]+/[0-9]+'
+      fcm:
+        '7': unversioned
+        '8': 1-2
+        '202404': 1-2
+        '202504': 1-2
+        '202604': 1-2
+        '202704': 1-2
+      in_current_fcm: true
+    hidl:
+      path: automotive/evs
+      package_versions:
+      - '1.0'
+      - '1.1'
+      interfaces:
+        IEvsEnumerator:
+          instances:
+          - default
+          regex_instances:
+          - '[a-z]+/[0-9]+'
+      fcm:
+        '7': 1.0-1
+      in_current_fcm: false
+  android.hardware.automotive.ivn:
+    aidl:
+      path: automotive/ivn_android_device/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IIvnAndroidDevice:
+          instances:
+          - default
+      fcm:
+        '8': unversioned
+        '202404': unversioned
+        '202504': unversioned
+        '202604': unversioned
+        '202704': unversioned
+      in_current_fcm: true
+  android.hardware.automotive.occupant_awareness:
+    aidl:
+      path: automotive/occupant_awareness/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IOccupantAwareness:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.automotive.remoteaccess:
+    aidl:
+      path: automotive/remoteaccess
+      frozen_versions:
+      - 1
+      - 2
+      interfaces:
+        IRemoteAccess:
+          instances:
+          - default
+      fcm:
+        '8': unversioned
+        '202404': 1-2
+        '202504': 1-2
+        '202604': 1-2
+        '202704': 1-2
+      in_current_fcm: true
+  android.hardware.automotive.vehicle:
+    aidl:
+      path: automotive/vehicle/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      interfaces:
+        IVehicle:
+          instances:
+          - default
+      fcm:
+        '7': unversioned
+        '8': 1-2
+        '202404': 1-3
+        '202504': 1-4
+        '202604': 1-4
+        '202704': 1-4
+      in_current_fcm: true
+    hidl:
+      path: automotive/vehicle
+      package_versions:
+      - '2.0'
+      interfaces:
+        IVehicle:
+          regex_instances:
+          - .*
+      fcm:
+        '7': '2.0'
+      in_current_fcm: false
+  android.hardware.biometrics.face:
+    aidl:
+      path: biometrics/face/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IFace:
+          instances:
+          - default
+          - virtual
+      fcm:
+        '7': '2'
+        '8': 3-4
+        '202404': 3-4
+        '202504': 3-4
+        '202604': 3-5
+        '202704': 3-5
+      in_current_fcm: true
+      updatable_via_apex: true
+    hidl:
+      path: biometrics/face
+      package_versions:
+      - '1.0'
+      interfaces:
+        IBiometricsFace:
+          instances:
+          - default
+      fcm:
+        '7': '1.0'
+      in_current_fcm: false
+  android.hardware.biometrics.fingerprint:
+    aidl:
+      path: biometrics/fingerprint/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IFingerprint:
+          instances:
+          - default
+          - virtual
+      fcm:
+        '7': '2'
+        '8': '3'
+        '202404': 3-4
+        '202504': 3-5
+        '202604': 3-5
+        '202704': 3-5
+      in_current_fcm: true
+      updatable_via_apex: true
+    hidl:
+      path: biometrics/fingerprint
+      package_versions:
+      - '2.1'
+      - '2.2'
+      - '2.3'
+      interfaces:
+        IBiometricsFingerprint:
+          instances:
+          - default
+      fcm:
+        '7': 2.1-3
+      in_current_fcm: false
+  android.hardware.bluetooth:
+    aidl:
+      path: bluetooth/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IBluetoothHci:
+          instances:
+          - default
+          regex_instances:
+          - hci[1-9][0-9]*
+      fcm:
+        '8': unversioned
+        '202404': unversioned
+        '202504': unversioned
+        '202604': unversioned
+        '202704': unversioned
+      in_current_fcm: true
+    hidl:
+      path: bluetooth
+      package_versions:
+      - '1.0'
+      - '1.1'
+      interfaces:
+        IBluetoothHci:
+          instances:
+          - default
+      fcm:
+        '7': 1.0-1
+        '8': 1.0-1
+      in_current_fcm: false
+  android.hardware.bluetooth.audio:
+    aidl:
+      path: bluetooth/audio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      interfaces:
+        IBluetoothAudioProviderFactory:
+          instances:
+          - default
+      fcm:
+        '7': '2'
+        '8': '3'
+        '202404': 3-4
+        '202504': 3-5
+        '202604': 3-6
+        '202704': 3-7
+      in_current_fcm: true
+  android.hardware.bluetooth.finder:
+    aidl:
+      path: bluetooth/finder/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IBluetoothFinder:
+          instances:
+          - default
+      fcm:
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.bluetooth.gatt:
+    aidl:
+      path: bluetooth/gatt/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IBluetoothGatt:
+          instances:
+          - default
+      fcm:
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.bluetooth.lmp_event:
+    aidl:
+      path: bluetooth/lmp_event/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IBluetoothLmpEvent:
+          instances:
+          - default
+      fcm:
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.bluetooth.ranging:
+    aidl:
+      path: bluetooth/ranging/aidl
+      frozen_versions:
+      - 1
+      - 2
+      interfaces:
+        IBluetoothChannelSounding:
+          instances:
+          - default
+      fcm:
+        '202404': '1'
+        '202504': 1-2
+        '202604': 1-2
+        '202704': 1-2
+      in_current_fcm: true
+  android.hardware.bluetooth.socket:
+    aidl:
+      path: bluetooth/socket/aidl
+      frozen_versions:
+      - 1
+      - 2
+      interfaces:
+        IBluetoothSocket:
+          instances:
+          - default
+          - lpp
+      fcm:
+        '202504': '1'
+        '202604': 1-2
+        '202704': 1-2
+      in_current_fcm: true
+  android.hardware.boot:
+    aidl:
+      path: boot/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IBootControl:
+          instances:
+          - default
+      fcm:
+        '8': unversioned
+        '202404': unversioned
+        '202504': unversioned
+        '202604': unversioned
+        '202704': unversioned
+      in_current_fcm: true
+    hidl:
+      path: boot
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+      interfaces:
+        IBootControl:
+          instances:
+          - default
+      fcm:
+        '7': '1.2'
+      in_current_fcm: false
+  android.hardware.broadcastradio:
+    aidl:
+      path: broadcastradio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      interfaces:
+        IBroadcastRadio:
+          regex_instances:
+          - .*
+      fcm:
+        '8': unversioned
+        '202404': 1-2
+        '202504': 1-3
+        '202604': 1-3
+        '202704': 1-3
+      in_current_fcm: true
+    hidl:
+      path: broadcastradio
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '2.0'
+      interfaces:
+        IBroadcastRadioFactory:
+          instances:
+          - default
+        IBroadcastRadio:
+          regex_instances:
+          - .*
+      fcm:
+        '7': 1.0-1, 2.0
+      in_current_fcm: false
+  android.hardware.camera.provider:
+    aidl:
+      path: camera/provider/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      interfaces:
+        ICameraProvider:
+          regex_instances:
+          - '[^/]+/[0-9]+'
+      fcm:
+        '7': '1'
+        '8': 1-2
+        '202404': 1-3
+        '202504': 1-3
+        '202604': 1-4
+        '202704': 1-4
+      in_current_fcm: true
+      updatable_via_apex: true
+    hidl:
+      path: camera/provider
+      package_versions:
+      - '2.4'
+      - '2.5'
+      - '2.6'
+      - '2.7'
+      interfaces:
+        ICameraProvider:
+          regex_instances:
+          - '[^/]+/[0-9]+'
+      fcm:
+        '7': 2.4-7
+      in_current_fcm: false
+  android.hardware.cas:
+    aidl:
+      path: cas/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IMediaCasService:
+          instances:
+          - default
+      fcm:
+        '8': unversioned
+        '202404': unversioned
+        '202504': unversioned
+        '202604': unversioned
+        '202704': unversioned
+      in_current_fcm: true
+    hidl:
+      path: cas
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+      interfaces:
+        IMediaCasService:
+          instances:
+          - default
+      fcm:
+        '7': 1.1-2
+      in_current_fcm: false
+  android.hardware.confirmationui:
+    aidl:
+      path: confirmationui/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IConfirmationUI:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+    hidl:
+      path: confirmationui
+      package_versions:
+      - '1.0'
+      interfaces:
+        IConfirmationUI:
+          instances:
+          - default
+      fcm:
+        '7': '1.0'
+      in_current_fcm: false
+  android.hardware.contexthub:
+    aidl:
+      path: contexthub/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IContextHub:
+          instances:
+          - default
+      fcm:
+        '7': unversioned
+        '8': '2'
+        '202404': '3'
+        '202504': 3-4
+        '202604': 3-5
+        '202704': 3-5
+      in_current_fcm: true
+  android.hardware.drm:
+    aidl:
+      path: drm/aidl
+      frozen_versions:
+      - 1
+      - 2
+      interfaces:
+        IDrmFactory:
+          regex_instances:
+          - .*
+        IDecryptFactory:
+          regex_instances:
+          - .*
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': 1-2
+        '202704': 1-3
+      in_current_fcm: true
+      updatable_via_apex: true
+    hidl:
+      path: drm
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+      - '1.3'
+      - '1.4'
+      interfaces:
+        ICryptoFactory:
+          regex_instances:
+          - .*
+        IDrmFactory:
+          regex_instances:
+          - .*
+      fcm:
+        '7': 1.3-4
+      in_current_fcm: false
+  android.hardware.dumpstate:
+    aidl:
+      path: dumpstate/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IDumpstateDevice:
+          instances:
+          - default
+      fcm:
+        '7': unversioned
+        '8': unversioned
+        '202404': unversioned
+        '202504': unversioned
+        '202604': unversioned
+        '202704': unversioned
+      in_current_fcm: true
+  android.hardware.gatekeeper:
+    aidl:
+      path: gatekeeper/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IGatekeeper:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+    hidl:
+      path: gatekeeper
+      package_versions:
+      - '1.0'
+      interfaces:
+        IGatekeeper:
+          instances:
+          - default
+      fcm:
+        '7': '1.0'
+      in_current_fcm: false
+  android.hardware.gnss:
+    aidl:
+      path: gnss/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      interfaces:
+        IGnss:
+          instances:
+          - default
+      fcm:
+        '7': '2'
+        '8': 2-3
+        '202404': 2-4
+        '202504': 2-6
+        '202604': 2-7
+        '202704': 2-8
+      in_current_fcm: true
+    hidl:
+      path: gnss
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '2.0'
+      - '2.1'
+      interfaces:
+        IGnss:
+          instances:
+          - default
+      fcm:
+        '7': 2.0-1
+      in_current_fcm: false
+  android.hardware.graphics.allocator:
+    aidl:
+      path: graphics/allocator/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      interfaces:
+        IAllocator:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': 1-2
+        '202404': 1-2
+        '202504': 1-2
+        '202604': 1-3
+        '202704': 1-3
+      in_current_fcm: true
+    hidl:
+      path: graphics/allocator
+      package_versions:
+      - '2.0'
+      - '3.0'
+      - '4.0'
+      interfaces:
+        IAllocator:
+          instances:
+          - default
+      fcm:
+        '7': 2.0, 3.0, 4.0
+      in_current_fcm: false
+  android.hardware.graphics.composer:
+    hidl:
+      path: graphics/composer
+      package_versions:
+      - '2.1'
+      - '2.2'
+      - '2.3'
+      - '2.4'
+      interfaces:
+        IComposer:
+          instances:
+          - default
+      fcm:
+        '7': 2.1-4
+      in_current_fcm: false
+  android.hardware.graphics.composer3:
+    aidl:
+      path: graphics/composer/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IComposer:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '2'
+        '202404': '3'
+        '202504': '4'
+        '202604': 4-5
+        '202704': 4-6
+      in_current_fcm: true
+  android.hardware.graphics.mapper:
+    hidl:
+      path: graphics/mapper
+      package_versions:
+      - '2.0'
+      - '2.1'
+      - '3.0'
+      - '4.0'
+      interfaces:
+        IMapper:
+          instances:
+          - default
+      fcm:
+        '7': 2.1, 3.0, 4.0
+        '8': 2.1, 3.0, 4.0
+      in_current_fcm: false
+  android.hardware.health:
+    aidl:
+      path: health/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IHealth:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': 1-2
+        '202404': '3'
+        '202504': 3-4
+        '202604': 3-5
+        '202704': 3-5
+      in_current_fcm: true
+  android.hardware.health.storage:
+    aidl:
+      path: health/storage/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IStorage:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+      in_current_fcm: false
+  android.hardware.identity:
+    aidl:
+      path: identity/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IIdentityCredentialStore:
+          instances:
+          - default
+      fcm:
+        '7': 1-4
+        '8': 1-5
+        '202404': 1-5
+        '202504': 1-5
+        '202604': 1-5
+        '202704': 1-5
+      in_current_fcm: true
+  android.hardware.input.processor:
+    aidl:
+      path: input/processor/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IInputProcessor:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.ir:
+    aidl:
+      path: ir/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IConsumerIr:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.keymaster:
+    hidl:
+      path: keymaster
+      package_versions:
+      - '3.0'
+      - '4.0'
+      - '4.1'
+      interfaces:
+        IKeymasterDevice:
+          instances:
+          - default
+      fcm:
+        '7': 3.0, 4.0-1
+      in_current_fcm: false
+  android.hardware.light:
+    aidl:
+      path: light/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      interfaces:
+        ILights:
+          instances:
+          - default
+      fcm:
+        '7': 1-2
+        '8': '2'
+        '202404': '2'
+        '202504': '2'
+        '202604': 2-3
+        '202704': 2-3
+      in_current_fcm: true
+  android.hardware.macsec:
+    aidl:
+      path: macsec/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IMacsecPskPlugin:
+          instances:
+          - default
+      fcm:
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.media.c2:
+    aidl:
+      path: media/c2/aidl
+      frozen_versions:
+      - 1
+      - 2
+      interfaces:
+        IComponentStore:
+          regex_instances:
+          - default[0-9]*
+          - vendor[0-9]*_software
+      fcm:
+        '202404': '1'
+        '202504': '1'
+        '202604': 1-2
+        '202704': 1-2
+      in_current_fcm: true
+    hidl:
+      path: media/c2
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+      interfaces:
+        IComponentStore:
+          instances:
+          - software
+          regex_instances:
+          - default[0-9]*
+          - vendor[0-9]*_software
+        IConfigurable:
+          instances:
+          - default
+          - software
+      fcm:
+        '7': 1.0-2, 1.0
+        '8': 1.0-2, 1.0
+      in_current_fcm: false
+  android.hardware.media.omx:
+    hidl:
+      path: media/omx
+      package_versions:
+      - '1.0'
+      interfaces:
+        IOmx:
+          instances:
+          - default
+        IOmxStore:
+          instances:
+          - default
+      fcm:
+        '7': '1.0'
+        '8': '1.0'
+      in_current_fcm: false
+  android.hardware.memtrack:
+    aidl:
+      path: memtrack/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IMemtrack:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.motioncontext:
+    aidl:
+      path: motioncontext/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IMotionContext:
+          instances:
+          - default
+      fcm:
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.net.nlinterceptor:
+    aidl:
+      path: wifi/netlinkinterceptor/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IInterceptor:
+          instances:
+          - default
+      fcm:
+        '7': unversioned
+        '8': unversioned
+        '202404': unversioned
+        '202504': unversioned
+        '202604': unversioned
+        '202704': unversioned
+      in_current_fcm: true
+  android.hardware.neuralnetworks:
+    aidl:
+      path: neuralnetworks/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      interfaces:
+        IDevice:
+          regex_instances:
+          - .*
+      fcm:
+        '7': 1-4
+        '8': 1-4
+        '202404': 1-4
+        '202504': 1-4
+        '202604': 1-4
+      in_current_fcm: true
+      updatable_via_apex: true
+    hidl:
+      path: neuralnetworks
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+      - '1.3'
+      interfaces:
+        IDevice:
+          regex_instances:
+          - .*
+      fcm:
+        '7': 1.0-3
+      in_current_fcm: false
+  android.hardware.nfc:
+    aidl:
+      path: nfc/aidl
+      frozen_versions:
+      - 1
+      - 2
+      interfaces:
+        INfc:
+          instances:
+          - default
+      fcm:
+        '7': unversioned
+        '8': unversioned
+        '202404': unversioned
+        '202504': 1-2
+        '202604': 1-2
+        '202704': 1-2
+      in_current_fcm: true
+      updatable_via_apex: true
+    hidl:
+      path: nfc
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+      interfaces:
+        INfc:
+          instances:
+          - default
+      fcm:
+        '7': '1.2'
+      in_current_fcm: false
+  android.hardware.npu:
+    aidl:
+      path: npu/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IScheduling:
+          instances:
+          - default
+      fcm:
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.oemlock:
+    aidl:
+      path: oemlock/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IOemLock:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+    hidl:
+      path: oemlock
+      package_versions:
+      - '1.0'
+      interfaces:
+        IOemLock:
+          instances:
+          - default
+      fcm:
+        '7': '1.0'
+      in_current_fcm: false
+  android.hardware.power:
+    aidl:
+      path: power/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      interfaces:
+        IPower:
+          instances:
+          - default
+      fcm:
+        '7': 2-3
+        '8': '4'
+        '202404': '5'
+        '202504': 5-6
+        '202604': 5-7
+        '202704': 5-7
+      in_current_fcm: true
+  android.hardware.power.stats:
+    aidl:
+      path: power/stats/aidl
+      frozen_versions:
+      - 1
+      - 2
+      interfaces:
+        IPowerStats:
+          instances:
+          - default
+      fcm:
+        '7': unversioned
+        '8': '2'
+        '202404': '2'
+        '202504': '2'
+        '202604': '2'
+        '202704': '2'
+      in_current_fcm: true
+  android.hardware.radio:
+    hidl:
+      path: radio
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+      - '1.3'
+      - '1.4'
+      - '1.5'
+      - '1.6'
+      interfaces:
+        ISap:
+          instances:
+          - slot1
+          - slot2
+        IRadio:
+          instances:
+          - slot1
+          - slot2
+          - slot3
+      fcm:
+        '7': 1.2, 1.6
+      in_current_fcm: false
+  android.hardware.radio.config:
+    aidl:
+      path: radio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IRadioConfig:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '2'
+        '202404': '3'
+        '202504': 3-4
+        '202604': 3-5
+        '202704': 3-5
+      in_current_fcm: true
+    hidl:
+      path: radio/config
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+      - '1.3'
+      interfaces:
+        IRadioConfig:
+          instances:
+          - default
+      fcm:
+        '7': 1.1, 1.3
+      in_current_fcm: false
+  android.hardware.radio.data:
+    aidl:
+      path: radio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IRadioData:
+          instances:
+          - slot1
+          - slot2
+          - slot3
+      fcm:
+        '7': '1'
+        '8': '2'
+        '202404': '3'
+        '202504': 3-4
+        '202604': 3-5
+        '202704': 3-5
+      in_current_fcm: true
+  android.hardware.radio.ims:
+    aidl:
+      path: radio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      interfaces:
+        IRadioIms:
+          instances:
+          - slot1
+          - slot2
+          - slot3
+      fcm:
+        '8': '1'
+        '202404': '2'
+        '202504': 2-3
+        '202604': 2-4
+        '202704': 2-4
+      in_current_fcm: true
+  android.hardware.radio.ims.media:
+    aidl:
+      path: radio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      interfaces:
+        IImsMedia:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': '2'
+        '202504': 2-3
+        '202604': 2-4
+        '202704': 2-4
+      in_current_fcm: true
+  android.hardware.radio.messaging:
+    aidl:
+      path: radio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IRadioMessaging:
+          instances:
+          - slot1
+          - slot2
+          - slot3
+      fcm:
+        '7': '1'
+        '8': '2'
+        '202404': '3'
+        '202504': 3-4
+        '202604': 3-5
+        '202704': 3-5
+      in_current_fcm: true
+  android.hardware.radio.modem:
+    aidl:
+      path: radio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IRadioModem:
+          instances:
+          - slot1
+          - slot2
+          - slot3
+      fcm:
+        '7': '1'
+        '8': '2'
+        '202404': '3'
+        '202504': 3-4
+        '202604': 3-5
+        '202704': 3-5
+      in_current_fcm: true
+  android.hardware.radio.network:
+    aidl:
+      path: radio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IRadioNetwork:
+          instances:
+          - slot1
+          - slot2
+          - slot3
+      fcm:
+        '7': '1'
+        '8': '2'
+        '202404': '3'
+        '202504': 3-4
+        '202604': 3-5
+        '202704': 3-5
+      in_current_fcm: true
+  android.hardware.radio.sap:
+    aidl:
+      path: radio/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        ISap:
+          instances:
+          - slot1
+          - slot2
+          - slot3
+      fcm:
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.radio.sim:
+    aidl:
+      path: radio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IRadioSim:
+          instances:
+          - slot1
+          - slot2
+          - slot3
+      fcm:
+        '7': '1'
+        '8': '2'
+        '202404': '3'
+        '202504': 3-4
+        '202604': 3-5
+        '202704': 3-5
+      in_current_fcm: true
+  android.hardware.radio.voice:
+    aidl:
+      path: radio/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IRadioVoice:
+          instances:
+          - slot1
+          - slot2
+          - slot3
+      fcm:
+        '7': '1'
+        '8': '2'
+        '202404': '3'
+        '202504': 3-4
+        '202604': 3-5
+        '202704': 3-5
+      in_current_fcm: true
+  android.hardware.rebootescrow:
+    aidl:
+      path: rebootescrow/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IRebootEscrow:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.renderscript:
+    hidl:
+      path: renderscript
+      package_versions:
+      - '1.0'
+      interfaces:
+        IDevice:
+          instances:
+          - default
+      fcm:
+        '7': '1.0'
+        '8': '1.0'
+      in_current_fcm: false
+  android.hardware.secure_element:
+    aidl:
+      path: secure_element/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        ISecureElement:
+          regex_instances:
+          - eSE[1-9][0-9]*
+          - SIM[1-9][0-9]*
+      fcm:
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+    hidl:
+      path: secure_element
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+      interfaces:
+        ISecureElement:
+          regex_instances:
+          - eSE[1-9][0-9]*
+          - SIM[1-9][0-9]*
+      fcm:
+        '7': 1.0-2
+      in_current_fcm: false
+  android.hardware.security.authgraph:
+    aidl:
+      path: security/authgraph/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IAuthGraphKeyExchange:
+          instances:
+          - nonsecure
+      fcm:
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+      updatable_via_apex: true
+  android.hardware.security.keymint:
+    aidl:
+      path: security/keymint/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        IKeyMintDevice:
+          instances:
+          - default
+          - strongbox
+        IRemotelyProvisionedComponent:
+          instances:
+          - default
+          - strongbox
+      fcm:
+        '7': 1-2
+        '8': 1-3
+        '202404': 1-3
+        '202504': 1-4, 1-3
+        '202604': 1-5, 1-3
+        '202704': 1-6, 1-3
+      in_current_fcm: true
+      updatable_via_apex: true
+  android.hardware.security.secretkeeper:
+    aidl:
+      path: security/secretkeeper/aidl
+      frozen_versions:
+      - 1
+      - 2
+      interfaces:
+        ISecretkeeper:
+          instances:
+          - default
+          - nonsecure
+      fcm:
+        '202404': '1'
+        '202504': 1-2
+        '202604': 1-2
+        '202704': 1-2
+      in_current_fcm: true
+  android.hardware.security.secureclock:
+    aidl:
+      path: security/secureclock/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        ISecureClock:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+      updatable_via_apex: true
+  android.hardware.security.see.authmgr:
+    aidl:
+      path: security/see/authmgr/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IAuthMgrAuthorization:
+          instances:
+          - default
+      fcm:
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+      exclusive_to: virtual-machine
+  android.hardware.security.see.devicestate:
+    aidl:
+      path: security/see/devicestate/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IDeviceState:
+          instances:
+          - default
+      fcm:
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+      exclusive_to: virtual-machine
+  android.hardware.security.see.hwcrypto:
+    aidl:
+      path: security/see/hwcrypto/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IHwCryptoKey:
+          instances:
+          - default
+      fcm:
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.security.see.storage:
+    aidl:
+      path: security/see/storage/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        ISecureStorage:
+          instances:
+          - default
+      fcm:
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+      exclusive_to: virtual-machine
+  android.hardware.security.sharedsecret:
+    aidl:
+      path: security/sharedsecret/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        ISharedSecret:
+          instances:
+          - default
+          - strongbox
+          regex_instances:
+          - .*
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+      updatable_via_apex: true
+  android.hardware.security.timestamp:
+    aidl:
+      path: security/timestamp/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        ITimeStamper:
+          instances:
+          - default
+      fcm:
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+      optional: true
+  android.hardware.sensors:
+    aidl:
+      path: sensors/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      interfaces:
+        ISensors:
+          instances:
+          - default
+      fcm:
+        '7': unversioned
+        '8': '2'
+        '202404': '2'
+        '202504': 2-3
+        '202604': 2-3
+        '202704': 2-3
+      in_current_fcm: true
+    hidl:
+      path: sensors
+      package_versions:
+      - '1.0'
+      - '2.0'
+      - '2.1'
+      interfaces:
+        ISensors:
+          instances:
+          - default
+      fcm:
+        '7': 1.0, 2.0-1
+      in_current_fcm: false
+  android.hardware.soundtrigger:
+    hidl:
+      path: soundtrigger
+      package_versions:
+      - '2.0'
+      - '2.1'
+      - '2.2'
+      - '2.3'
+      interfaces:
+        ISoundTriggerHw:
+          instances:
+          - default
+      fcm:
+        '7': '2.3'
+        '8': '2.3'
+      in_current_fcm: false
+  android.hardware.soundtrigger3:
+    aidl:
+      path: soundtrigger/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      interfaces:
+        ISoundTriggerHw:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': 1-2
+        '202504': 1-3
+        '202604': 1-4
+        '202704': 1-5
+      in_current_fcm: true
+  android.hardware.tetheroffload:
+    aidl:
+      path: tetheroffload/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IOffload:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.tetheroffload.config:
+    hidl:
+      path: tetheroffload/config
+      package_versions:
+      - '1.0'
+      interfaces:
+        IOffloadConfig:
+          instances:
+          - default
+      fcm:
+        '7': '1.0'
+        '8': '1.0'
+      in_current_fcm: false
+  android.hardware.tetheroffload.control:
+    hidl:
+      path: tetheroffload/control
+      package_versions:
+      - '1.0'
+      - '1.1'
+      interfaces:
+        IOffloadControl:
+          instances:
+          - default
+      fcm:
+        '7': '1.1'
+        '8': '1.1'
+      in_current_fcm: false
+  android.hardware.thermal:
+    aidl:
+      path: thermal/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      interfaces:
+        IThermal:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': '2'
+        '202504': '3'
+        '202604': '3'
+        '202704': '3'
+      in_current_fcm: true
+    hidl:
+      path: thermal
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '2.0'
+      interfaces:
+        IThermal:
+          instances:
+          - default
+      fcm:
+        '7': '2.0'
+      in_current_fcm: false
+  android.hardware.threadnetwork:
+    aidl:
+      path: threadnetwork/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IThreadChip:
+          regex_instances:
+          - chip[0-9]+
+      fcm:
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+      updatable_via_apex: true
+  android.hardware.tv.cec:
+    hidl:
+      path: tv/cec
+      package_versions:
+      - '1.0'
+      - '1.1'
+      interfaces:
+        IHdmiCec:
+          instances:
+          - default
+      fcm:
+        '7': 1.0-1
+      in_current_fcm: false
+  android.hardware.tv.hdmi.cec:
+    aidl:
+      path: tv/hdmi/cec/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IHdmiCec:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.tv.hdmi.connection:
+    aidl:
+      path: tv/hdmi/connection/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IHdmiConnection:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.tv.hdmi.earc:
+    aidl:
+      path: tv/hdmi/earc/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IEArc:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.tv.input:
+    aidl:
+      path: tv/input/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      interfaces:
+        ITvInput:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': 1-2
+        '202504': 1-3
+        '202604': 1-3
+        '202704': 1-4
+      in_current_fcm: true
+    hidl:
+      path: tv/input
+      package_versions:
+      - '1.0'
+      interfaces:
+        ITvInput:
+          instances:
+          - default
+      fcm:
+        '7': '1.0'
+      in_current_fcm: false
+  android.hardware.tv.mediaquality:
+    aidl:
+      path: tv/mediaquality/aidl
+      frozen_versions:
+      - 1
+      - 2
+      interfaces:
+        IMediaQuality:
+          instances:
+          - default
+      fcm:
+        '202504': '1'
+        '202604': 1-2
+        '202704': 1-3
+      in_current_fcm: true
+      optional: true
+  android.hardware.tv.tuner:
+    aidl:
+      path: tv/tuner/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      interfaces:
+        ITuner:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': 1-2
+        '202404': 1-2
+        '202504': 1-3
+        '202604': 1-3
+        '202704': 1-3
+      in_current_fcm: true
+    hidl:
+      path: tv/tuner
+      package_versions:
+      - '1.0'
+      - '1.1'
+      interfaces:
+        ITuner:
+          instances:
+          - default
+      fcm:
+        '7': 1.0-1
+      in_current_fcm: false
+  android.hardware.usb:
+    aidl:
+      path: usb/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      interfaces:
+        IUsb:
+          instances:
+          - default
+      fcm:
+        '7': unversioned
+        '8': 1-2
+        '202404': 1-3
+        '202504': 1-3
+        '202604': 1-4
+        '202704': 1-4
+      in_current_fcm: true
+    hidl:
+      path: usb
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+      - '1.3'
+      interfaces:
+        IUsb:
+          instances:
+          - default
+      fcm:
+        '7': 1.0-3
+      in_current_fcm: false
+  android.hardware.usb.gadget:
+    aidl:
+      path: usb/gadget/aidl
+      frozen_versions:
+      - 1
+      - 2
+      interfaces:
+        IUsbGadget:
+          instances:
+          - default
+      fcm:
+        '8': unversioned
+        '202404': unversioned
+        '202504': unversioned
+        '202604': 1-2
+        '202704': 1-2
+      in_current_fcm: true
+    hidl:
+      path: usb/gadget
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+      interfaces:
+        IUsbGadget:
+          instances:
+          - default
+      fcm:
+        '7': 1.0-2
+      in_current_fcm: false
+  android.hardware.uwb:
+    aidl:
+      path: uwb/aidl
+      frozen_versions:
+      - 1
+      interfaces:
+        IUwb:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': '1'
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+      updatable_via_apex: true
+  android.hardware.vibrator:
+    aidl:
+      path: vibrator/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      interfaces:
+        IVibrator:
+          instances:
+          - default
+        IVibratorManager:
+          instances:
+          - default
+      fcm:
+        '7': 1-2
+        '8': 1-2
+        '202404': 1-2
+        '202504': 1-3
+        '202604': 1-4
+        '202704': 1-5
+      in_current_fcm: true
+  android.hardware.virtualization.capabilities:
+    aidl:
+      interfaces:
+        IVmCapabilitiesService:
+          instances:
+          - default
+          - noop
+      fcm:
+        '202504': '1'
+        '202604': '1'
+        '202704': '1'
+      in_current_fcm: true
+  android.hardware.weaver:
+    aidl:
+      path: weaver/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      interfaces:
+        IWeaver:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '2'
+        '202404': '2'
+        '202504': '2'
+        '202604': 2-3
+        '202704': 2-3
+      in_current_fcm: true
+    hidl:
+      path: weaver
+      package_versions:
+      - '1.0'
+      interfaces:
+        IWeaver:
+          instances:
+          - default
+      fcm:
+        '7': '1.0'
+      in_current_fcm: false
+  android.hardware.wifi:
+    aidl:
+      path: wifi/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      interfaces:
+        IWifi:
+          instances:
+          - default
+      fcm:
+        '8': '1'
+        '202404': 1-2
+        '202504': 2-3
+        '202604': 2-4
+        '202704': 2-4
+      in_current_fcm: true
+      updatable_via_apex: true
+    hidl:
+      path: wifi
+      package_versions:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+      - '1.3'
+      - '1.4'
+      - '1.5'
+      - '1.6'
+      interfaces:
+        IWifi:
+          instances:
+          - default
+      fcm:
+        '7': 1.3-6
+      in_current_fcm: false
+  android.hardware.wifi.hostapd:
+    aidl:
+      path: wifi/hostapd/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      interfaces:
+        IHostapd:
+          instances:
+          - default
+      fcm:
+        '7': '1'
+        '8': '1'
+        '202404': 1-2
+        '202504': 2-3
+        '202604': 2-3
+        '202704': 3-4
+      in_current_fcm: true
+  android.hardware.wifi.supplicant:
+    aidl:
+      path: wifi/supplicant/aidl
+      frozen_versions:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      interfaces:
+        ISupplicant:
+          instances:
+          - default
+      fcm:
+        '7': unversioned
+        '8': '2'
+        '202404': 2-3
+        '202504': 3-4
+        '202604': 4-5
+        '202704': 5-6
+      in_current_fcm: true
+  mapper:
+    native:
+      regex_instances:
+      - .*
+      fcm:
+        '8': '5.0'
+        '202404': '5.0'
+        '202504': '5.0'
+        '202604': '5.0'
+        '202704': '5.0'
+      in_current_fcm: true
