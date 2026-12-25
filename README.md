@@ -4,17 +4,17 @@ Look up an Android product by model, device identifier or marketing name, or map
 
 ## December 21, 2026 snapshot
 
-| JSON array | Records | Source |
+| Collection | Records | Source |
 | --- | ---: | --- |
-| [devices](data/devices.json) | 55,155 | [Google Play supported devices](https://storage.googleapis.com/play_public/supported_devices.csv) |
-| [releases](data/releases.json) | 38 | [AOSP versions, API and CTS levels](https://source.android.com/docs/setup/reference/build-numbers) |
-| [builds](data/builds.json) | 1,041 | AOSP build IDs, source tags, versions, devices and patch levels |
-| [honeycomb](data/honeycomb.json) | 12 | AOSP Honeycomb tags |
-| [codenames](data/codenames.json) | 56 | AOSP device names and identifiers |
+| [devices](_data/devices.yaml) `devices` | 55,155 | [Google Play supported devices](https://storage.googleapis.com/play_public/supported_devices.csv) |
+| [devices](_data/devices.yaml) `codenames` | 56 | AOSP device names and identifiers |
+| [releases](_data/releases.yaml) `releases` | 38 | [AOSP versions, API and CTS levels](https://source.android.com/docs/setup/reference/build-numbers) |
+| [releases](_data/releases.yaml) `builds` | 1,041 | AOSP build IDs, source tags, versions, devices and patch levels |
+| [releases](_data/releases.yaml) `honeycomb_builds` | 12 | AOSP Honeycomb tags |
 
-Google Play lists individual variants. Match the whole tuple of brand, name, device and model to distinguish them. Empty strings preserve missing source values. A model can map to several devices. API levels remain strings to preserve minor versions and historical NDK labels. Patch dates describe builds and do not establish the patch level of any particular handset.
+Google Play lists individual variants. Match the whole tuple of brand, name, device and model to distinguish them. Empty strings preserve missing source values. A model can map to several devices. API levels and other identifiers stay quoted strings, to preserve minor versions and historical NDK labels. Patch dates describe builds and do not establish the patch level of any particular handset.
 
-For example, run `jq '.[] | select(.device == "panther")' data/devices.json` or `jq '.[] | select(.build == "DRC92")' data/builds.json`.
+For example, run `yq '.devices[] | select(.device == "panther")' _data/devices.yaml` or `yq '.builds[] | select(.build == "DRC92")' _data/releases.yaml`.
 
 ## Platform reference
 
@@ -33,6 +33,6 @@ For example, run `yq '.metadata.collections' _data/*.yaml` to list what each fil
 
 ## Updating
 
-Run `python3 refresh.py` with Python 3.10 or newer, then `python3 -m unittest` (install `pyyaml` to check the YAML files). For offline reproduction supply the original UTF-16 CSV and AOSP HTML as positional arguments. Check [source checksums](data/sources.json), review upstream changes and update the counts before committing.
+Install PyYAML (`pip install pyyaml`), run `python3 refresh.py` with Python 3.10 or newer, then `python3 -m unittest`. The script rewrites `_data/devices.yaml` and `_data/releases.yaml`. For offline reproduction supply the original UTF-16 CSV and AOSP HTML as positional arguments. Compare the `source_sha256` checksums in each file's metadata, review upstream changes and update the counts before committing.
 
 Android documentation tables adapted from the Android Open Source Project, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Columns were renamed, HTML removed and whitespace normalized. Google Play device identifiers are attributed separately above.

@@ -1,0 +1,1107 @@
+---
+metadata:
+  description: Android releases with API and CTS levels, AOSP build IDs with their source tags, and Honeycomb builds, from the AOSP build numbers page
+  credits:
+  - rickmark
+  sources:
+  - https://source.android.com/docs/setup/reference/build-numbers?hl=en
+  source_sha256:
+    https://source.android.com/docs/setup/reference/build-numbers?hl=en: 2ae53529d5107f809c53715b96e80c315fd6ef588122bd6834f5f859e636ab07
+  collections:
+  - releases
+  - builds
+  - honeycomb_builds
+releases:
+- {codename: Android17 QPR2, version: '17', api: API level 37.2, cts: '17.2', quarter: 26Q4}
+- {codename: Android17, version: '17', api: API level 37, cts: '17', quarter: 26Q2}
+- {codename: Android16 QPR2, version: '16', api: API level 36.1, cts: '16.1', quarter: 25Q4}
+- {codename: Android16, version: '16', api: API level 36, cts: '16', quarter: 25Q2}
+- {codename: Android15, version: '15', api: API level 35, cts: '15', quarter: 24Q3}
+- {codename: Android14, version: '14', api: API level 34, cts: '14', quarter: '-'}
+- {codename: Android13, version: '13', api: API level 33, cts: '13', quarter: '-'}
+- {codename: Android12L, version: '12', api: API level 32, cts: '12.1', quarter: '-'}
+- {codename: Android12, version: '12', api: API level 31, cts: '12', quarter: '-'}
+- {codename: Android11, version: '11', api: API level 30, cts: '11', quarter: '-'}
+- {codename: Android10, version: '10', api: API level 29, cts: '10', quarter: '-'}
+- {codename: Pie, version: '9', api: API level 28, cts: '9', quarter: '-'}
+- {codename: Oreo, version: 8.1.0, api: API level 27, cts: '8.1', quarter: '-'}
+- {codename: Oreo, version: 8.0.0, api: API level 26, cts: '8.0', quarter: '-'}
+- {codename: Nougat, version: '7.1', api: API level 25, cts: '7.1', quarter: '-'}
+- {codename: Nougat, version: '7.0', api: API level 24, cts: '7.0', quarter: '-'}
+- {codename: Marshmallow, version: '6.0', api: API level 23, cts: '6.0', quarter: '-'}
+- {codename: Lollipop, version: '5.1', api: API level 22, cts: '-', quarter: '-'}
+- {codename: Lollipop, version: '5.0', api: API level 21, cts: '-', quarter: '-'}
+- {codename: KitKat, version: 4.4 - 4.4.4, api: API level 19, cts: '-', quarter: '-'}
+- {codename: Jelly Bean, version: 4.3.x, api: API level 18, cts: '-', quarter: '-'}
+- {codename: Jelly Bean, version: 4.2.x, api: API level 17, cts: '-', quarter: '-'}
+- {codename: Jelly Bean, version: 4.1.x, api: API level 16, cts: '-', quarter: '-'}
+- {codename: Ice Cream Sandwich, version: 4.0.3 - 4.0.4, api: 'API level 15, NDK 8', cts: '-', quarter: '-'}
+- {codename: Ice Cream Sandwich, version: 4.0.1 - 4.0.2, api: 'API level 14, NDK 7', cts: '-', quarter: '-'}
+- {codename: Honeycomb, version: 3.2.x, api: API level 13, cts: '-', quarter: '-'}
+- {codename: Honeycomb, version: '3.1', api: 'API level 12, NDK 6', cts: '-', quarter: '-'}
+- {codename: Honeycomb, version: '3.0', api: API level 11, cts: '-', quarter: '-'}
+- {codename: Gingerbread, version: 2.3.3 - 2.3.7, api: API level 10, cts: '-', quarter: '-'}
+- {codename: Gingerbread, version: 2.3 - 2.3.2, api: 'API level 9, NDK 5', cts: '-', quarter: '-'}
+- {codename: Froyo, version: 2.2.x, api: 'API level 8, NDK 4', cts: '-', quarter: '-'}
+- {codename: Eclair, version: '2.1', api: 'API level 7, NDK 3', cts: '-', quarter: '-'}
+- {codename: Eclair, version: 2.0.1, api: API level 6, cts: '-', quarter: '-'}
+- {codename: Eclair, version: '2.0', api: API level 5, cts: '-', quarter: '-'}
+- {codename: Donut, version: '1.6', api: 'API level 4, NDK 2', cts: '-', quarter: '-'}
+- {codename: Cupcake, version: '1.5', api: 'API level 3, NDK 1', cts: '-', quarter: '-'}
+- {codename: (no codename), version: '1.1', api: API level 2, cts: '-', quarter: '-'}
+- {codename: (no codename), version: '1.0', api: API level 1, cts: '-', quarter: '-'}
+builds:
+- {build: CP4A.261205.010, tag: android-17.0.0_r2, version: Android17, devices: '', patch: '2026-12-05'}
+- {build: '16267537', tag: android-security-17.0.0_r3, version: Android17, devices: '', patch: '2026-05-05'}
+- {build: '16023576', tag: android-security-17.0.0_r2, version: Android17, devices: '', patch: '2026-05-05'}
+- {build: '15848949', tag: android-security-17.0.0_r1, version: Android17, devices: '', patch: '2026-05-05'}
+- {build: CP2A.260605.016, tag: android-17.0.0_r1, version: Android17, devices: '', patch: '2026-06-05'}
+- {build: BP4A.251205.006, tag: android-16.0.0_r4, version: Android16, devices: '', patch: '2025-12-05'}
+- {build: BP3A.250905.014, tag: android-16.0.0_r3, version: Android16, devices: '', patch: '2025-09-05'}
+- {build: '16267539', tag: android-security-16.0.0_r10, version: Android16, devices: '', patch: '2025-08-05'}
+- {build: '16023563', tag: android-security-16.0.0_r9, version: Android16, devices: '', patch: '2025-08-05'}
+- {build: '15849737', tag: android-security-16.0.0_r8, version: Android16, devices: '', patch: '2025-08-05'}
+- {build: '15180164', tag: android-security-16.0.0_r7, version: Android16, devices: '', patch: '2025-08-05'}
+- {build: '14982922', tag: android-security-16.0.0_r6, version: Android16, devices: '', patch: '2025-08-05'}
+- {build: '14841870', tag: android-security-16.0.0_r5, version: Android16, devices: '', patch: '2025-08-05'}
+- {build: '14733871', tag: android-security-16.0.0_r4, version: Android16, devices: '', patch: '2025-08-05'}
+- {build: '14367590', tag: android-security-16.0.0_r3, version: Android16, devices: '', patch: '2025-08-05'}
+- {build: '14094968', tag: android-security-16.0.0_r2, version: Android16, devices: '', patch: '2025-08-05'}
+- {build: '13943552', tag: android-security-16.0.0_r1, version: Android16, devices: '', patch: '2025-08-05'}
+- {build: BP2A.250605.031.A3, tag: android-16.0.0_r2, version: Android16, devices: '', patch: '2025-06-05'}
+- {build: BP2A.250605.031.A2, tag: android-16.0.0_r1, version: Android16, devices: '', patch: '2025-06-05'}
+- {build: BP1A.250505.005.D1, tag: android-15.0.0_r36, version: Android15, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL', patch: '2025-05-05'}
+- {build: BP1A.250505.005.C1, tag: android-15.0.0_r35, version: Android15, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL', patch: '2025-05-05'}
+- {build: BP1A.250505.005.B1, tag: android-15.0.0_r34, version: Android15, devices: 'Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel Fold', patch: '2025-05-05'}
+- {build: BP1A.250505.005.A1, tag: android-15.0.0_r33, version: Android15, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL', patch: '2025-05-05'}
+- {build: BP1A.250505.005, tag: android-15.0.0_r32, version: Android15, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL, Pixel Tablet', patch: '2025-05-05'}
+- {build: BD4A.250505.003, tag: android-15.0.0_r31, version: Android15, devices: Pixel 9a, patch: '2025-05-05'}
+- {build: BP1A.250405.007.D1, tag: android-15.0.0_r30, version: Android15, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL', patch: '2025-04-05'}
+- {build: BP1A.250405.007.C1, tag: android-15.0.0_r29, version: Android15, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL', patch: '2025-04-05'}
+- {build: BP1A.250405.007.B1, tag: android-15.0.0_r28, version: Android15, devices: 'Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8a, Pixel 8 Pro, Pixel Fold', patch: '2025-04-05'}
+- {build: BP1A.250405.007.A1, tag: android-15.0.0_r27, version: Android15, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL', patch: '2025-04-05'}
+- {build: BP1A.250405.007, tag: android-15.0.0_r26, version: Android15, devices: 'Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL, Pixel Tablet', patch: '2025-04-05'}
+- {build: BD4A.250405.003, tag: android-15.0.0_r25, version: Android15, devices: Pixel 9a, patch: '2025-02-05'}
+- {build: BD4A.240925.111, tag: android-15.0.0_r24, version: Android15, devices: Pixel 9a, patch: '2025-01-05'}
+- {build: BP1A.250305.020.T2, tag: android-15.0.0_r23, version: Android15, devices: Pixel Tablet, patch: '2025-03-05'}
+- {build: BP1A.250305.020.A2, tag: android-15.0.0_r22, version: Android15, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL', patch: '2025-03-05'}
+- {build: BP1A.250305.020, tag: android-15.0.0_r21, version: Android15, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL', patch: '2025-03-05'}
+- {build: BP1A.250305.019, tag: android-15.0.0_r20, version: Android15, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel Fold', patch: '2025-03-05'}
+- {build: AP4A.250205.002.C1, tag: android-15.0.0_r17, version: Android15, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL', patch: '2025-02-05'}
+- {build: AP4A.250205.002.B2, tag: android-15.0.0_r16, version: Android15, devices: 'Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL, Pixel Fold', patch: '2025-02-05'}
+- {build: AP4A.250205.002.A1, tag: android-15.0.0_r15, version: Android15, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a', patch: '2025-02-05'}
+- {build: AP4A.250205.002, tag: android-15.0.0_r14, version: Android15, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL, Pixel Fold, Pixel Tablet', patch: '2025-02-05'}
+- {build: AP4A.250105.002.C1, tag: android-15.0.0_r13, version: Android15, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL', patch: '2025-01-05'}
+- {build: AP4A.250105.002.B1, tag: android-15.0.0_r12, version: Android15, devices: 'Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8a, Pixel 8 Pro, Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL, Pixel Fold', patch: '2025-01-05'}
+- {build: AP4A.250105.002.A1, tag: android-15.0.0_r11, version: Android15, devices: 'Pixel 6, Pixel 6a, Pixel 6 Pro', patch: '2025-01-05'}
+- {build: AP4A.250105.002, tag: android-15.0.0_r10, version: Android15, devices: 'Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8a, Pixel 8 Pro, Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL, Pixel Fold, Pixel Tablet', patch: '2025-01-05'}
+- {build: AP4A.241205.013.C1, tag: android-15.0.0_r9, version: Android15, devices: 'Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL, Pixel Fold', patch: '2024-12-05'}
+- {build: AP4A.241205.013.B1, tag: android-15.0.0_r8, version: Android15, devices: 'Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL, Pixel Fold', patch: '2024-12-05'}
+- {build: AP4A.241205.013.A2, tag: android-15.0.0_r7, version: Android15, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a', patch: '2024-12-05'}
+- {build: AP4A.241205.013, tag: android-15.0.0_r6, version: Android15, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL, Pixel Fold, Pixel Tablet', patch: '2024-12-05'}
+- {build: AP3A.241105.008, tag: android-15.0.0_r5, version: Android15, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL', patch: '2024-11-05'}
+- {build: AP3A.241105.007, tag: android-15.0.0_r4, version: Android15, devices: 'Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8a, Pixel 8 Pro, Pixel Fold, Pixel Tablet', patch: '2024-11-05'}
+- {build: AP3A.241005.015.A2, tag: android-15.0.0_r3, version: Android15, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL, Pixel Fold', patch: '2024-10-05'}
+- {build: AP3A.241005.015, tag: android-15.0.0_r2, version: Android15, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL, Pixel Fold, Pixel Tablet', patch: '2024-10-05'}
+- {build: AP3A.240905.015.A2, tag: android-15.0.0_r1, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '16267093', tag: android-security-15.0.0_r19, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '16023279', tag: android-security-15.0.0_r18, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '15848676', tag: android-security-15.0.0_r17, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '15180162', tag: android-security-15.0.0_r16, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '14982919', tag: android-security-15.0.0_r15, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '14841869', tag: android-security-15.0.0_r14, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '14723107', tag: android-security-15.0.0_r13, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '14367589', tag: android-security-15.0.0_r12, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '14094965', tag: android-security-15.0.0_r11, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '13793697', tag: android-security-15.0.0_r10, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '13338164', tag: android-security-15.0.0_r9, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '13206049', tag: android-security-15.0.0_r8, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '13129382', tag: android-security-15.0.0_r7, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '12895207', tag: android-security-15.0.0_r6, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '12787471', tag: android-security-15.0.0_r5, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '12617838', tag: android-security-15.0.0_r4, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '12496839', tag: android-security-15.0.0_r3, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '12392826', tag: android-security-15.0.0_r2, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: '12319019', tag: android-security-15.0.0_r1, version: Android15, devices: '', patch: '2024-09-05'}
+- {build: AP2A.240805.005.S4, tag: android-14.0.0_r75, version: Android14, devices: Pixel 5a (5G), patch: '2024-08-05'}
+- {build: AD1A.240905.004, tag: android-14.0.0_r74, version: Android14, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro Fold, Pixel 9 Pro XL', patch: '2024-09-05'}
+- {build: AP2A.240905.003.F1, tag: android-14.0.0_r73, version: Android14, devices: 'Pixel 6, Pixel 6a, Pixel 6 Pro', patch: '2024-09-05'}
+- {build: AP2A.240905.003.E1, tag: android-14.0.0_r72, version: Android14, devices: Pixel 8a, patch: '2024-09-05'}
+- {build: AP2A.240905.003.D1, tag: android-14.0.0_r71, version: Android14, devices: 'Pixel 8, Pixel 8 Pro', patch: '2024-09-05'}
+- {build: AP2A.240905.003.C1, tag: android-14.0.0_r70, version: Android14, devices: Pixel 8a, patch: '2024-09-05'}
+- {build: AP2A.240905.003.B1, tag: android-14.0.0_r69, version: Android14, devices: 'Pixel 8, Pixel 8 Pro', patch: '2024-09-05'}
+- {build: AP2A.240905.003.A1, tag: android-14.0.0_r68, version: Android14, devices: Pixel 8a, patch: '2024-09-05'}
+- {build: AP2A.240905.003, tag: android-14.0.0_r67, version: Android14, devices: 'Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8 Pro, Pixel Fold, Pixel Tablet', patch: '2024-09-05'}
+- {build: AD1A.240530.047, tag: android-14.0.0_r66, version: Android14, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL, Pixel 9 Pro Fold', patch: '2024-08-05'}
+- {build: AD1A.240530.030.B1, tag: android-14.0.0_r65, version: Android14, devices: Pixel 9, patch: '2024-07-05'}
+- {build: AD1A.240530.030.A2, tag: android-14.0.0_r64, version: Android14, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL', patch: '2024-07-05'}
+- {build: AD1A.240530.030.A1, tag: android-14.0.0_r63, version: Android14, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL, Pixel 9 Pro Fold', patch: '2024-07-05'}
+- {build: AD1A.240530.030, tag: android-14.0.0_r62, version: Android14, devices: 'Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL, Pixel 9 Pro Fold', patch: '2024-07-05'}
+- {build: AP2A.240805.005.F1, tag: android-14.0.0_r61, version: Android14, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a', patch: '2024-08-05'}
+- {build: AP2A.240805.005.E1, tag: android-14.0.0_r60, version: Android14, devices: Pixel 8a, patch: '2024-08-05'}
+- {build: AP2A.240805.005.D1, tag: android-14.0.0_r59, version: Android14, devices: 'Pixel 8, Pixel 8 Pro', patch: '2024-08-05'}
+- {build: AP2A.240805.005.C1, tag: android-14.0.0_r58, version: Android14, devices: Pixel 8a, patch: '2024-08-05'}
+- {build: AP2A.240805.005.B1, tag: android-14.0.0_r57, version: Android14, devices: 'Pixel 8, Pixel 8 Pro', patch: '2024-08-05'}
+- {build: AP2A.240805.005.A1, tag: android-14.0.0_r56, version: Android14, devices: Pixel 8a, patch: '2024-08-05'}
+- {build: AP2A.240805.005, tag: android-14.0.0_r55, version: Android14, devices: 'Pixel 5a (5G), Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro, Pixel Fold, Pixel Tablet', patch: '2024-08-05'}
+- {build: AP2A.240705.005.A1, tag: android-14.0.0_r54, version: Android14, devices: 'Pixel 8, Pixel 8a, Pixel 8 Pro', patch: '2024-07-05'}
+- {build: AP2A.240705.005, tag: android-14.0.0_r53, version: Android14, devices: 'Pixel 8, Pixel 8a, Pixel 8 Pro', patch: '2024-07-05'}
+- {build: AP2A.240705.004, tag: android-14.0.0_r52, version: Android14, devices: 'Pixel 5a (5G), Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel Fold, Pixel Tablet', patch: '2024-07-05'}
+- {build: AP2A.240605.024.A1, tag: android-14.0.0_r51, version: Android14, devices: 'Pixel 8, Pixel 8 Pro, Pixel 8a', patch: '2024-06-05'}
+- {build: AP2A.240605.024, tag: android-14.0.0_r50, version: Android14, devices: 'Pixel 5a (5G), Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Tablet, Pixel Fold, Pixel 8, Pixel 8 Pro, Pixel 8a', patch: '2024-06-05'}
+- {build: UD2A.240505.001.W1, tag: android-14.0.0_r45, version: Android14, devices: Pixel 8a, patch: '2024-05-05'}
+- {build: UD2A.240505.001.D1, tag: android-14.0.0_r44, version: Android14, devices: Pixel 8a, patch: '2024-05-05'}
+- {build: UD2A.240505.001.B1, tag: android-14.0.0_r43, version: Android14, devices: Pixel 8a, patch: '2024-05-05'}
+- {build: UD2A.240505.001.A1, tag: android-14.0.0_r42, version: Android14, devices: Pixel 8a, patch: '2024-05-05'}
+- {build: UD2A.240505.001, tag: android-14.0.0_r41, version: Android14, devices: Pixel 8a, patch: '2024-05-05'}
+- {build: UD2A.231203.057.A1, tag: android-14.0.0_r40, version: Android14, devices: Pixel 8a, patch: '2024-03-05'}
+- {build: UD2A.231203.057, tag: android-14.0.0_r39, version: Android14, devices: Pixel 8a, patch: '2024-03-05'}
+- {build: UD2A.231203.054, tag: android-14.0.0_r38, version: Android14, devices: Pixel 8a, patch: '2024-03-05'}
+- {build: AP1A.240505.005.B1, tag: android-14.0.0_r37, version: Android14, devices: 'Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8 Pro, Pixel Fold', patch: '2024-05-05'}
+- {build: AP1A.240505.005.A1, tag: android-14.0.0_r36, version: Android14, devices: 'Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8 Pro, Pixel Fold', patch: '2024-05-05'}
+- {build: AP1A.240505.005, tag: android-14.0.0_r35, version: Android14, devices: 'Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8 Pro, Pixel Fold', patch: '2024-05-05'}
+- {build: AP1A.240505.004, tag: android-14.0.0_r34, version: Android14, devices: 'Pixel 5a (5G), Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8 Pro, Pixel Fold, Pixel Tablet', patch: '2024-05-05'}
+- {build: AP1A.240405.002.B1, tag: android-14.0.0_r33, version: Android14, devices: 'Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro', patch: '2024-04-05'}
+- {build: AP1A.240405.002.A2, tag: android-14.0.0_r32, version: Android14, devices: Pixel Fold, patch: '2024-04-05'}
+- {build: AP1A.240405.002.A1, tag: android-14.0.0_r31, version: Android14, devices: Pixel Fold, patch: '2024-04-05'}
+- {build: AP1A.240405.002, tag: android-14.0.0_r30, version: Android14, devices: 'Pixel 5a (5G), Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8 Pro, Pixel Tablet', patch: '2024-04-05'}
+- {build: AP1A.240305.019.A1, tag: android-14.0.0_r29, version: Android14, devices: 'Pixel 5a (5G), Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8 Pro, Pixel Fold, Pixel Tablet', patch: '2024-03-05'}
+- {build: UP1A.231105.001.B2, tag: android-14.0.0_r28, version: Android14, devices: 'Pixel 4a (5G), Pixel 5', patch: '2023-11-05'}
+- {build: UQ1A.240205.004.B1, tag: android-14.0.0_r27, version: Android14, devices: 'Pixel 8, Pixel 8 Pro', patch: '2024-02-05'}
+- {build: UQ1A.240205.004.A1, tag: android-14.0.0_r26, version: Android14, devices: 'Pixel 8, Pixel 8 Pro', patch: '2024-02-05'}
+- {build: UQ1A.240205.004, tag: android-14.0.0_r25, version: Android14, devices: 'Pixel 8, Pixel 8 Pro', patch: '2024-02-05'}
+- {build: UQ1A.240205.002.B1, tag: android-14.0.0_r24, version: Android14, devices: 'Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Fold', patch: '2024-02-05'}
+- {build: UQ1A.240205.002.A1, tag: android-14.0.0_r23, version: Android14, devices: 'Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Fold', patch: '2024-02-05'}
+- {build: UQ1A.240205.002, tag: android-14.0.0_r22, version: Android14, devices: 'Pixel 5a (5G), Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Fold, Pixel Tablet', patch: '2024-02-05'}
+- {build: UQ1A.240105.004.A1, tag: android-14.0.0_r21, version: Android14, devices: 'Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8 Pro, Pixel Fold', patch: '2024-01-05'}
+- {build: UQ1A.240105.004, tag: android-14.0.0_r20, version: Android14, devices: 'Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel 8, Pixel 8 Pro, Pixel Fold', patch: '2024-01-05'}
+- {build: UQ1A.240105.002, tag: android-14.0.0_r19, version: Android14, devices: 'Pixel 5a (5G), Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel Tablet', patch: '2024-01-05'}
+- {build: UQ1A.231205.015.A1, tag: android-14.0.0_r18, version: Android14, devices: 'Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro, Pixel Fold, Pixel Tablet', patch: '2023-12-05'}
+- {build: UQ1A.231205.015, tag: android-14.0.0_r17, version: Android14, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel 8, Pixel 8 Pro, Pixel Fold, Pixel Tablet', patch: '2023-12-05'}
+- {build: UQ1A.231205.014, tag: android-14.0.0_r16, version: Android14, devices: Pixel 5a, patch: '2023-12-05'}
+- {build: UP1A.231105.003.A1, tag: android-14.0.0_r15, version: Android14, devices: 'Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel Fold', patch: '2023-11-01'}
+- {build: UP1A.231105.003, tag: android-14.0.0_r14, version: Android14, devices: 'Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 7, Pixel 7a, Pixel 7 Pro, Pixel Fold, Pixel Tablet', patch: '2023-11-01'}
+- {build: UP1A.231105.001, tag: android-14.0.0_r13, version: Android14, devices: 'Pixel 4a (5G), Pixel 5, Pixel 5a (5G)', patch: '2023-11-05'}
+- {build: UD1A.231105.004, tag: android-14.0.0_r12, version: Android14, devices: 'Pixel 8, Pixel 8 Pro', patch: '2023-11-05'}
+- {build: UD1A.230803.041, tag: android-14.0.0_r11, version: Android14, devices: 'Pixel 8, Pixel 8 Pro', patch: '2023-10-05'}
+- {build: UD1A.230803.022.D1, tag: android-14.0.0_r10, version: Android14, devices: Pixel 8, patch: '2023-09-05'}
+- {build: UD1A.230803.022.C1, tag: android-14.0.0_r9, version: Android14, devices: Pixel 8, patch: '2023-09-05'}
+- {build: UD1A.230803.022.B2, tag: android-14.0.0_r8, version: Android14, devices: Pixel 8, patch: '2023-09-05'}
+- {build: UD1A.230803.022.B1, tag: android-14.0.0_r7, version: Android14, devices: Pixel 8 Pro, patch: '2023-09-05'}
+- {build: UD1A.230803.022.A5, tag: android-14.0.0_r6, version: Android14, devices: Pixel 8, patch: '2023-09-05'}
+- {build: UD1A.230803.022.A4, tag: android-14.0.0_r5, version: Android14, devices: Pixel 8 Pro, patch: '2023-09-05'}
+- {build: UD1A.230803.022.A3, tag: android-14.0.0_r4, version: Android14, devices: Pixel 8 Pro, patch: '2023-09-05'}
+- {build: UD1A.230803.022, tag: android-14.0.0_r3, version: Android14, devices: Pixel 8 Pro, patch: '2023-09-05'}
+- {build: UP1A.231005.007.A1, tag: android-14.0.0_r2, version: Android14, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Fold', patch: '2023-10-05'}
+- {build: UP1A.231005.007, tag: android-14.0.0_r1, version: Android14, devices: 'Pixel 4a (5G), Pixel 5, Pixel 5a (5G), Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Fold, Pixel Tablet', patch: '2023-10-05'}
+- {build: '16266967', tag: android-security-14.0.0_r31, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '16023603', tag: android-security-14.0.0_r30, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '15848572', tag: android-security-14.0.0_r29, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '15180161', tag: android-security-14.0.0_r28, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '14982915', tag: android-security-14.0.0_r27, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '14841868', tag: android-security-14.0.0_r26, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '14723106', tag: android-security-14.0.0_r25, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '14367588', tag: android-security-14.0.0_r24, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '14094963', tag: android-security-14.0.0_r23, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '13793696', tag: android-security-14.0.0_r22, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '13336552', tag: android-security-14.0.0_r21, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '13218413', tag: android-security-14.0.0_r20, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '13039521', tag: android-security-14.0.0_r19, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '12895206', tag: android-security-14.0.0_r18, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '12787469', tag: android-security-14.0.0_r17, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '12617837', tag: android-security-14.0.0_r16, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '12496787', tag: android-security-14.0.0_r15, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '12392824', tag: android-security-14.0.0_r14, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '12199513', tag: android-security-14.0.0_r13, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '12123283', tag: android-security-14.0.0_r12, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '11933031', tag: android-security-14.0.0_r11, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '11818036', tag: android-security-14.0.0_r10, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '11698591', tag: android-security-14.0.0_r9, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '11584912', tag: android-security-14.0.0_r8, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '11422633', tag: android-security-14.0.0_r7, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '11299696', tag: android-security-14.0.0_r6, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '11228181', tag: android-security-14.0.0_r5, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '11083643', tag: android-security-14.0.0_r4, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '10993244', tag: android-security-14.0.0_r3, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '10844938', tag: android-security-14.0.0_r2, version: Android14, devices: '', patch: '2023-10-05'}
+- {build: '10640587', tag: android-security-14.0.0_r1, version: Android14, devices: '', patch: '2023-08-05'}
+- {build: TQ3A.230805.001.S2, tag: android-13.0.0_r84, version: Android13, devices: Pixel 4a, patch: '2023-08-05'}
+- {build: TQ3A.230805.001.S1, tag: android-13.0.0_r83, version: Android13, devices: Pixel 4a, patch: '2023-08-05'}
+- {build: TQ3C.230901.001.B1, tag: android-13.0.0_r82, version: Android13, devices: Pixel Fold, patch: '2023-09-01'}
+- {build: TQ3C.230901.001.A2, tag: android-13.0.0_r81, version: Android13, devices: Pixel Fold, patch: '2023-09-01'}
+- {build: TQ3C.230901.001.A1, tag: android-13.0.0_r80, version: Android13, devices: Pixel Fold, patch: '2023-09-01'}
+- {build: TQ3A.230901.001.C3, tag: android-13.0.0_r79, version: Android13, devices: Pixel 7a, patch: '2023-09-01'}
+- {build: TQ3A.230901.001.C2, tag: android-13.0.0_r78, version: Android13, devices: 'Pixel 4a (5G), Pixel 5, Pixel 5a (5G), Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 7, Pixel 7 Pro', patch: '2023-09-01'}
+- {build: TQ3A.230901.001.C1, tag: android-13.0.0_r77, version: Android13, devices: 'Pixel 6, Pixel 6a, Pixel 6 Pro', patch: '2023-09-01'}
+- {build: TQ3A.230901.001.B1, tag: android-13.0.0_r76, version: Android13, devices: Pixel Tablet, patch: '2023-09-01'}
+- {build: TQ3C.230805.001.B2, tag: android-13.0.0_r74, version: Android13, devices: Pixel Fold, patch: '2023-08-05'}
+- {build: TQ3C.230805.001.A4, tag: android-13.0.0_r73, version: Android13, devices: Pixel Fold, patch: '2023-08-05'}
+- {build: TQ3C.230805.001.A3, tag: android-13.0.0_r72, version: Android13, devices: Pixel Fold, patch: '2023-08-05'}
+- {build: TQ3A.230805.001.B1, tag: android-13.0.0_r71, version: Android13, devices: Pixel Tablet, patch: '2023-08-05'}
+- {build: TQ3A.230805.001.A3, tag: android-13.0.0_r70, version: Android13, devices: Pixel 7a, patch: '2023-08-05'}
+- {build: TQ3A.230805.001.A2, tag: android-13.0.0_r69, version: Android13, devices: 'Pixel 4a (5G), Pixel 4a, Pixel 5, Pixel 5a (5G), Pixel 6 Pro, Pixel 6, Pixel 6a, Pixel 7 Pro, Pixel 7', patch: '2023-08-05'}
+- {build: TQ3A.230805.001.A1, tag: android-13.0.0_r68, version: Android13, devices: 'Pixel 6 Pro, Pixel 6, Pixel 6a', patch: '2023-08-05'}
+- {build: TQ3A.230805.001, tag: android-13.0.0_r67, version: Android13, devices: 'Pixel 4a (5G), Pixel 4a, Pixel 5, Pixel 5a (5G), Pixel 6 Pro, Pixel 6, Pixel 6a, Pixel 7 Pro, Pixel 7, Pixel 7a', patch: '2023-08-05'}
+- {build: TQ3C.230705.001.C2, tag: android-13.0.0_r66, version: Android13, devices: Pixel Fold, patch: '2023-07-05'}
+- {build: TQ3C.230705.001.C1, tag: android-13.0.0_r65, version: Android13, devices: Pixel Fold, patch: '2023-07-05'}
+- {build: TQ3C.230705.001.B1, tag: android-13.0.0_r64, version: Android13, devices: Pixel Fold, patch: '2023-07-05'}
+- {build: TQ3A.230705.001.B4, tag: android-13.0.0_r63, version: Android13, devices: Pixel Tablet, patch: '2023-07-05'}
+- {build: TQ3A.230705.001.A1, tag: android-13.0.0_r62, version: Android13, devices: 'Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 7, Pixel 7 Pro', patch: '2023-07-05'}
+- {build: TQ3A.230705.001, tag: android-13.0.0_r61, version: Android13, devices: 'Pixel 4a, Pixel 4a (5G), Pixel 5, Pixel 5a (5G), Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 7, Pixel 7 Pro', patch: '2023-07-05'}
+- {build: TQ3C.230605.010.D1, tag: android-13.0.0_r60, version: Android13, devices: Pixel Fold, patch: '2023-06-05'}
+- {build: TQ3C.230605.010.C2, tag: android-13.0.0_r59, version: Android13, devices: Pixel Fold, patch: '2023-06-05'}
+- {build: TQ3C.230605.010.C1, tag: android-13.0.0_r58, version: Android13, devices: Pixel Fold, patch: '2023-06-05'}
+- {build: TD3A.230203.070.A1, tag: android-13.0.0_r57, version: Android13, devices: Pixel Fold, patch: '2023-04-05'}
+- {build: TQ3A.230605.009.A1, tag: android-13.0.0_r56, version: Android13, devices: Pixel Tablet, patch: '2023-06-05'}
+- {build: TD2A.230203.028, tag: android-13.0.0_r55, version: Android13, devices: Pixel Tablet, patch: '2023-03-05'}
+- {build: TQ3A.230605.012.A1, tag: android-13.0.0_r54, version: Android13, devices: 'Pixel 7, Pixel 7 Pro, Pixel 7a', patch: '2023-06-05'}
+- {build: TQ3A.230605.010.A1, tag: android-13.0.0_r53, version: Android13, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a', patch: '2023-06-05'}
+- {build: TQ3A.230605.012, tag: android-13.0.0_r52, version: Android13, devices: 'Pixel 7, Pixel 7 Pro, Pixel 7a', patch: '2023-06-05'}
+- {build: TQ3A.230605.011, tag: android-13.0.0_r51, version: Android13, devices: 'Pixel 4a, Pixel 4a (5G), Pixel 5, Pixel 5a', patch: '2023-06-05'}
+- {build: TQ3A.230605.010, tag: android-13.0.0_r50, version: Android13, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a', patch: '2023-06-05'}
+- {build: TQ2B.230505.005.A1, tag: android-13.0.0_r49, version: Android13, devices: Pixel 7a, patch: '2023-05-05'}
+- {build: TD4A.221205.042.B1, tag: android-13.0.0_r48, version: Android13, devices: Pixel 7a, patch: '2023-03-05'}
+- {build: TD4A.221205.042.A1, tag: android-13.0.0_r47, version: Android13, devices: Pixel 7a, patch: '2023-03-05'}
+- {build: TD4A.221205.042, tag: android-13.0.0_r46, version: Android13, devices: Pixel 7a, patch: '2023-03-05'}
+- {build: TQ2A.230505.002.G1, tag: android-13.0.0_r45, version: Android13, devices: 'Pixel 6, Pixel 6a, Pixel 6 Pro', patch: '2023-05-05'}
+- {build: TQ2A.230505.002.A1, tag: android-13.0.0_r44, version: Android13, devices: 'Pixel 4a (5G), Pixel 5, Pixel 5a (5G)', patch: '2023-05-05'}
+- {build: TQ2A.230505.002, tag: android-13.0.0_r43, version: Android13, devices: 'Pixel 4a, Pixel 4a (5G), Pixel 5, Pixel 5a (5G), Pixel 6, Pixel 6a, Pixel 6 Pro, Pixel 7, Pixel 7 Pro', patch: '2023-05-05'}
+- {build: TQ2A.230405.003.G1, tag: android-13.0.0_r42, version: Android13, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a', patch: '2023-04-05'}
+- {build: TQ2A.230405.003.E1, tag: android-13.0.0_r41, version: Android13, devices: 'Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro', patch: '2023-04-05'}
+- {build: TQ2A.230405.003.B2, tag: android-13.0.0_r40, version: Android13, devices: 'Pixel 4a, Pixel 4a (5G), Pixel 5, Pixel 5a', patch: '2023-04-05'}
+- {build: TQ2A.230405.003.A2, tag: android-13.0.0_r39, version: Android13, devices: 'Pixel 4a (5G), Pixel 5, Pixel 5a', patch: '2023-04-05'}
+- {build: TQ2A.230405.003, tag: android-13.0.0_r38, version: Android13, devices: 'Pixel 4a, Pixel 4a (5G), Pixel 5, Pixel 5a', patch: '2023-04-05'}
+- {build: TQ2A.230305.008.F1, tag: android-13.0.0_r37, version: Android13, devices: 'Pixel 6, Pixel 6a, Pixel 6 Pro', patch: '2023-03-05'}
+- {build: TQ2A.230305.008.E1, tag: android-13.0.0_r36, version: Android13, devices: 'Pixel 6, Pixel 6a, Pixel 6 Pro', patch: '2023-03-05'}
+- {build: TQ2A.230305.008.C1, tag: android-13.0.0_r35, version: Android13, devices: 'Pixel 4a, Pixel 4a (5G), Pixel 5, Pixel 5a (5G), Pixel 7 Pro', patch: '2023-03-05'}
+- {build: TQ2A.230305.008.A3, tag: android-13.0.0_r34, version: Android13, devices: 'Pixel 4a (5G), Pixel 5, Pixel 5a (5G), Pixel 7 Pro', patch: '2023-03-05'}
+- {build: TQ2A.230305.008.A1, tag: android-13.0.0_r33, version: Android13, devices: Pixel 7, patch: '2023-03-05'}
+- {build: TQ2A.230305.008, tag: android-13.0.0_r32, version: Android13, devices: Pixel 7, patch: '2023-03-05'}
+- {build: TP1A.221005.002.B2, tag: android-13.0.0_r31, version: Android13, devices: 'Pixel 4, Pixel 4 XL', patch: '2022-10-05'}
+- {build: TQ1A.230205.002, tag: android-13.0.0_r30, version: Android13, devices: 'Pixel 4a, Pixel 4a (5G), Pixel 5, Pixel 5a, Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro', patch: '2023-02-05'}
+- {build: TQ1A.230205.001.D2, tag: android-13.0.0_r29, version: Android13, devices: 'Pixel 4a (5G), Pixel 5, Pixel 5a, Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro', patch: '2023-02-05'}
+- {build: TQ1A.230205.001.B2, tag: android-13.0.0_r28, version: Android13, devices: Pixel 4a, patch: '2023-02-05'}
+- {build: TQ1A.230205.001.A2, tag: android-13.0.0_r27, version: Android13, devices: 'Pixel 7, Pixel 7 Pro', patch: '2023-02-05'}
+- {build: TQ1A.230105.002.A1, tag: android-13.0.0_r24, version: Android13, devices: Pixel 7 Pro, patch: '2023-01-05'}
+- {build: TQ1A.230105.002, tag: android-13.0.0_r23, version: Android13, devices: 'Pixel 6, Pixel 6 Pro, Pixel 7 Pro', patch: '2023-01-05'}
+- {build: TQ1A.230105.001.B1, tag: android-13.0.0_r22, version: Android13, devices: Pixel 4a, patch: '2023-01-05'}
+- {build: TQ1A.230105.001.A3, tag: android-13.0.0_r21, version: Android13, devices: Pixel 7, patch: '2023-01-05'}
+- {build: TQ1A.230105.001.A2, tag: android-13.0.0_r20, version: Android13, devices: 'Pixel 6a, Pixel 7', patch: '2023-01-05'}
+- {build: TQ1A.230105.001, tag: android-13.0.0_r19, version: Android13, devices: 'Pixel 4a, Pixel 4a (5G), Pixel 5, Pixel 5a (5G)', patch: '2023-01-05'}
+- {build: TQ1A.221205.012, tag: android-13.0.0_r18, version: Android13, devices: 'Pixel 6a, Pixel 7, Pixel 7 Pro', patch: '2022-12-05'}
+- {build: TQ1A.221205.011.B1, tag: android-13.0.0_r17, version: Android13, devices: Pixel 4a, patch: '2022-12-05'}
+- {build: TQ1A.221205.011, tag: android-13.0.0_r16, version: Android13, devices: 'Pixel 4a, Pixel 4a (5G), Pixel 5, Pixel 5a (5G), Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro', patch: '2022-12-05'}
+- {build: TD1A.221105.001.A1, tag: android-13.0.0_r15, version: Android13, devices: 'Pixel 7, Pixel 7 Pro', patch: '2022-11-05'}
+- {build: TD1A.221105.003, tag: android-13.0.0_r14, version: Android13, devices: 'Pixel 7, Pixel 7 Pro', patch: '2022-11-05'}
+- {build: TD1A.221105.001, tag: android-13.0.0_r13, version: Android13, devices: 'Pixel 7, Pixel 7 Pro', patch: '2022-11-05'}
+- {build: TP1A.221105.002, tag: android-13.0.0_r12, version: Android13, devices: 'Pixel 4a, Pixel 4a (5G), Pixel 5, Pixel 5a (5G), Pixel 6, Pixel 6a, Pixel 6 Pro', patch: '2022-11-05'}
+- {build: TD1A.220804.031, tag: android-13.0.0_r11, version: Android13, devices: 'Pixel 7, Pixel 7 Pro', patch: '2022-10-05'}
+- {build: TD1A.220804.009.A5, tag: android-13.0.0_r10, version: Android13, devices: 'Pixel 7, Pixel 7 Pro', patch: '2022-09-05'}
+- {build: TD1A.220804.009.A2, tag: android-13.0.0_r9, version: Android13, devices: 'Pixel 7, Pixel 7 Pro', patch: '2022-09-05'}
+- {build: TP1A.221005.003, tag: android-13.0.0_r8, version: Android13, devices: Pixel 6a, patch: '2022-10-05'}
+- {build: TP1A.221005.002, tag: android-13.0.0_r7, version: Android13, devices: 'Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5, Pixel 5a (5G), Pixel 6, Pixel 6 Pro', patch: '2022-10-05'}
+- {build: TP1A.220905.004.A2, tag: android-13.0.0_r6, version: Android13, devices: Pixel 6a, patch: '2022-09-05'}
+- {build: TP1A.220905.004.A1, tag: android-13.0.0_r5, version: Android13, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-09-05'}
+- {build: TP1A.220905.004, tag: android-13.0.0_r4, version: Android13, devices: 'Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5, Pixel 5a (5G), Pixel 6, Pixel 6 Pro', patch: '2022-09-05'}
+- {build: TP1A.220624.021.A1, tag: android-13.0.0_r3, version: Android13, devices: Pixel 6a, patch: '2022-08-05'}
+- {build: TP1A.220624.021, tag: android-13.0.0_r2, version: Android13, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-08-05'}
+- {build: TP1A.220624.014, tag: android-13.0.0_r1, version: Android13, devices: 'Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5, Pixel 5a (5G)', patch: '2022-08-05'}
+- {build: '14367587', tag: android-security-13.0.0_r33, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '14094961', tag: android-security-13.0.0_r32, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '13793695', tag: android-security-13.0.0_r31, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '13336551', tag: android-security-13.0.0_r30, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '13218412', tag: android-security-13.0.0_r29, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '13020589', tag: android-security-13.0.0_r28, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '12895205', tag: android-security-13.0.0_r27, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '12787467', tag: android-security-13.0.0_r26, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '12617836', tag: android-security-13.0.0_r25, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '12496786', tag: android-security-13.0.0_r24, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '12392823', tag: android-security-13.0.0_r23, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '12199512', tag: android-security-13.0.0_r22, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '12072401', tag: android-security-13.0.0_r21, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '11933030', tag: android-security-13.0.0_r20, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '11818035', tag: android-security-13.0.0_r19, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '11698590', tag: android-security-13.0.0_r18, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '11584911', tag: android-security-13.0.0_r17, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '11422632', tag: android-security-13.0.0_r16, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '11299695', tag: android-security-13.0.0_r15, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '11228180', tag: android-security-13.0.0_r14, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '11084765', tag: android-security-13.0.0_r13, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '10993242', tag: android-security-13.0.0_r12, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '10843705', tag: android-security-13.0.0_r11, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '10763433', tag: android-security-13.0.0_r10, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '10609151', tag: android-security-13.0.0_r9, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '10286630', tag: android-security-13.0.0_r8, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '10187392', tag: android-security-13.0.0_r7, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '10026668', tag: android-security-13.0.0_r6, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '9873343', tag: android-security-13.0.0_r5, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '9682190', tag: android-security-13.0.0_r4, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '9575282', tag: android-security-13.0.0_r3, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '9402439', tag: android-security-13.0.0_r2, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: TP1A.220624.014, tag: android-security-13.0.0_r1, version: Android13, devices: '', patch: '2022-08-05'}
+- {build: '12937443', tag: android-security-12.1.0_r7, version: Android12L, devices: '', patch: '2022-03-05'}
+- {build: '12787466', tag: android-security-12.1.0_r6, version: Android12L, devices: '', patch: '2022-03-05'}
+- {build: '12617834', tag: android-security-12.1.0_r5, version: Android12L, devices: '', patch: '2022-03-05'}
+- {build: '12496785', tag: android-security-12.1.0_r4, version: Android12L, devices: '', patch: '2022-03-05'}
+- {build: '12357514', tag: android-security-12.1.0_r3, version: Android12L, devices: '', patch: '2022-03-05'}
+- {build: '12228897', tag: android-security-12.1.0_r2, version: Android12L, devices: '', patch: '2022-03-05'}
+- {build: '12072400', tag: android-security-12.1.0_r1, version: Android12L, devices: '', patch: '2022-03-05'}
+- {build: SP2A.220505.008, tag: android-12.1.0_r27, version: Android12L, devices: 'Pixel 3a, Pixel 3a XL', patch: '2022-05-05'}
+- {build: SD2A.220601.004.B2, tag: android-12.1.0_r26, version: Android12, devices: Pixel 6a, patch: '2022-06-01'}
+- {build: SD2A.220601.003.B1, tag: android-12.1.0_r25, version: Android12, devices: Pixel 6a, patch: '2022-06-01'}
+- {build: SD2A.220601.002.B1, tag: android-12.1.0_r24, version: Android12L, devices: Pixel 6a, patch: '2022-06-01'}
+- {build: SD2A.220601.001.B1, tag: android-12.1.0_r23, version: Android12, devices: Pixel 6a, patch: '2022-06-01'}
+- {build: SQ3A.220705.004, tag: android-12.1.0_r22, version: Android12L, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-07-05'}
+- {build: SQ3A.220705.001.B2, tag: android-12.1.0_r21, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-07-05'}
+- {build: SQ3A.220705.004.A1, tag: android-12.1.0_r20, version: Android12L, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-07-05'}
+- {build: SQ3A.220705.003.A3, tag: android-12.1.0_r19, version: Android12L, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-07-05'}
+- {build: SD2A.220601.003, tag: android-12.1.0_r18, version: Android12L, devices: Pixel 6a, patch: '2022-06-01'}
+- {build: SD2A.220601.002, tag: android-12.1.0_r17, version: Android12L, devices: Pixel 6a, patch: '2022-06-01'}
+- {build: SD2A.220123.051.A3, tag: android-12.1.0_r16, version: Android12L, devices: Pixel 6a, patch: '2022-04-05'}
+- {build: SD2A.220123.051.A2, tag: android-12.1.0_r15, version: Android12L, devices: Pixel 6a, patch: '2022-04-05'}
+- {build: SD2A.220123.050.A1, tag: android-12.1.0_r14, version: Android12L, devices: Pixel 6a, patch: '2022-04-05'}
+- {build: SD2A.220601.004, tag: android-12.1.0_r13, version: Android12L, devices: Pixel 6a, patch: '2022-06-01'}
+- {build: SD2A.220601.001.A1, tag: android-12.1.0_r12, version: Android12L, devices: Pixel 6a, patch: '2022-06-01'}
+- {build: SQ3A.220705.003.A1, tag: android-12.1.0_r11, version: Android12L, devices: 'Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5, Pixel 5a (5G), Pixel 6, Pixel 6 Pro', patch: '2022-07-05'}
+- {build: SQ3A.220705.003, tag: android-12.1.0_r10, version: Android12L, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-07-05'}
+- {build: SQ3A.220705.001.B1, tag: android-12.1.0_r9, version: Android12L, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-07-05'}
+- {build: SQ3A.220605.009.B1, tag: android-12.1.0_r8, version: Android12L, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-06-05'}
+- {build: SQ3A.220605.009.A1, tag: android-12.1.0_r7, version: Android12L, devices: 'Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5, Pixel 5a (5G), Pixel 6, Pixel 6 Pro', patch: '2022-06-05'}
+- {build: SP2A.220505.006, tag: android-12.1.0_r6, version: Android12L, devices: 'Pixel 3a, Pixel 3a XL', patch: '2022-05-05'}
+- {build: SP2A.220505.002, tag: android-12.1.0_r5, version: Android12L, devices: 'Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5, Pixel 5a (5G), Pixel 6, Pixel 6 Pro', patch: '2022-05-05'}
+- {build: SP2A.220405.004, tag: android-12.1.0_r4, version: Android12L, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-04-05'}
+- {build: SP2A.220405.003, tag: android-12.1.0_r3, version: Android12L, devices: 'Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5, Pixel 5a (5G)', patch: '2022-04-05'}
+- {build: SP2A.220305.013.A3, tag: android-12.1.0_r2, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-03-05'}
+- {build: SP2A.220305.012, tag: android-12.1.0_r1, version: Android12L, devices: 'Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5, Pixel 5a (5G)', patch: '2022-03-05'}
+- {build: '12895203', tag: android-security-12.0.0_r69, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '12787465', tag: android-security-12.0.0_r68, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '12617830', tag: android-security-12.0.0_r67, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '12496784', tag: android-security-12.0.0_r66, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '12392822', tag: android-security-12.0.0_r65, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '12228898', tag: android-security-12.0.0_r64, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '12072399', tag: android-security-12.0.0_r63, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '11933028', tag: android-security-12.0.0_r62, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '11818033', tag: android-security-12.0.0_r61, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '11698588', tag: android-security-12.0.0_r60, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '11584909', tag: android-security-12.0.0_r59, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '11422630', tag: android-security-12.0.0_r58, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '11299693', tag: android-security-12.0.0_r57, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '11228178', tag: android-security-12.0.0_r56, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '11083641', tag: android-security-12.0.0_r55, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '10993239', tag: android-security-12.0.0_r54, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '10843702', tag: android-security-12.0.0_r53, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '10763434', tag: android-security-12.0.0_r52, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '10609149', tag: android-security-12.0.0_r51, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '10286622', tag: android-security-12.0.0_r50, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '10187388', tag: android-security-12.0.0_r49, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '10026669', tag: android-security-12.0.0_r48, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '9873344', tag: android-security-12.0.0_r47, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '9587746', tag: android-security-12.0.0_r46, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '9575279', tag: android-security-12.0.0_r45, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '9395439', tag: android-security-12.0.0_r44, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '9364904', tag: android-security-12.0.0_r43, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '9269288', tag: android-security-12.0.0_r42, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '9095088', tag: android-security-12.0.0_r41, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '9039305', tag: android-security-12.0.0_r40, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '8894229', tag: android-security-12.0.0_r39, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '8712618', tag: android-security-12.0.0_r38, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '8693658', tag: android-security-12.0.0_r37, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '8528210', tag: android-security-12.0.0_r36, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '8283927', tag: android-security-12.0.0_r35, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: '8257479', tag: android-security-12.0.0_r34, version: Android12, devices: '', patch: '2021-10-05'}
+- {build: SP1A.210812.016.C2, tag: android-12.0.0_r34, version: Android12, devices: 'Pixel 3, Pixel 3 XL', patch: '2021-10-05'}
+- {build: SP1A.210812.016.B2, tag: android-12.0.0_r33, version: Android12, devices: 'Pixel 3, Pixel 3 XL', patch: '2021-10-05'}
+- {build: SQ1D.220205.004, tag: android-12.0.0_r32, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-02-05'}
+- {build: SP1A.210812.016.C1, tag: android-12.0.0_r31, version: Android12, devices: 'Pixel 3, Pixel 3 XL', patch: '2021-10-05'}
+- {build: SP1A.210812.016.B1, tag: android-12.0.0_r30, version: Android12, devices: 'Pixel 3, Pixel 3 XL', patch: '2021-10-05'}
+- {build: SQ1D.220205.003, tag: android-12.0.0_r29, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-02-05'}
+- {build: SQ1A.220205.002, tag: android-12.0.0_r28, version: Android12, devices: 'Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4 XL, Pixel 4a, Pixel 4a (5G), Pixel 5, Pixel 5a (5G)', patch: '2022-02-05'}
+- {build: SQ1D.220105.007, tag: android-12.0.0_r27, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2022-01-05'}
+- {build: SQ1A.220105.002, tag: android-12.0.0_r26, version: Android12, devices: 'Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5, Pixel 5a (5G)', patch: '2022-01-05'}
+- {build: SP1A.210812.016.A2, tag: android-12.0.0_r25, version: Android12, devices: 'Pixel 3, Pixel 3 XL', patch: '2021-10-05'}
+- {build: SQ1D.211205.016.A5, tag: android-12.0.0_r21, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2021-12-05'}
+- {build: SQ1D.211205.016.A4, tag: android-12.0.0_r20, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2021-12-05'}
+- {build: SQ1D.211205.017, tag: android-12.0.0_r19, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2021-12-05'}
+- {build: SQ1D.211205.016.A1, tag: android-12.0.0_r18, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2021-12-05'}
+- {build: SQ1A.211205.008, tag: android-12.0.0_r16, version: Android12, devices: 'Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5, Pixel 5a (5G)', patch: '2021-12-05'}
+- {build: SD1A.210817.037.A1, tag: android-12.0.0_r15, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2021-11-05'}
+- {build: SD1A.210817.037, tag: android-12.0.0_r14, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2021-11-05'}
+- {build: SD1A.210817.036.A8, tag: android-12.0.0_r13, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2021-11-05'}
+- {build: SD1A.210817.036, tag: android-12.0.0_r12, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2021-11-05'}
+- {build: SP1A.211105.004, tag: android-12.0.0_r11, version: Android12, devices: 'Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5', patch: '2021-11-05'}
+- {build: SP1A.211105.003, tag: android-12.0.0_r10, version: Android12, devices: 'Pixel 4a (5G), Pixel 5, Pixel 5a (5G)', patch: '2021-11-05'}
+- {build: SP1A.211105.002.A1, tag: android-12.0.0_r9, version: Android12, devices: 'Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5, Pixel 5a (5G)', patch: '2021-11-05'}
+- {build: SP1A.211105.002, tag: android-12.0.0_r8, version: Android12, devices: 'Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4a, Pixel 4 XL', patch: '2021-11-05'}
+- {build: SD1A.210817.019.C4, tag: android-12.0.0_r7, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2021-10-05'}
+- {build: SD1A.210817.019.C2, tag: android-12.0.0_r6, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2021-10-05'}
+- {build: SD1A.210817.019.B1, tag: android-12.0.0_r5, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2021-10-05'}
+- {build: SD1A.210817.015.A4, tag: android-12.0.0_r4, version: Android12, devices: 'Pixel 6, Pixel 6 Pro', patch: '2021-10-05'}
+- {build: SP1A.210812.016.A1, tag: android-12.0.0_r3, version: Android12, devices: 'Pixel 3, Pixel 3 XL, Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4 XL, Pixel 4a, Pixel 4a (5G), Pixel 5， Pixel 5a (5G)', patch: '2021-10-05'}
+- {build: SP1A.210812.015, tag: android-12.0.0_r1, version: Android12, devices: 'Pixel 3, Pixel 3 XL, Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4 XL, Pixel 4a, Pixel 4a (5G), Pixel 5， Pixel 5a (5G)', patch: '2021-10-05'}
+- {build: '11228177', tag: android-security-11.0.0_r76, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '11083640', tag: android-security-11.0.0_r75, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '10993236', tag: android-security-11.0.0_r74, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '10843701', tag: android-security-11.0.0_r73, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '10763435', tag: android-security-11.0.0_r72, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '10609148', tag: android-security-11.0.0_r71, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '10286620', tag: android-security-11.0.0_r70, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '10115417', tag: android-security-11.0.0_r69, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '9892680', tag: android-security-11.0.0_r68, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '9873342', tag: android-security-11.0.0_r67, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '9682389', tag: android-security-11.0.0_r66, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '9575278', tag: android-security-11.0.0_r65, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '9383110', tag: android-security-11.0.0_r64, version: Android10, devices: '', patch: '2020-09-05'}
+- {build: '9371401', tag: android-security-11.0.0_r63, version: Android10, devices: '', patch: '2020-09-05'}
+- {build: '9269287', tag: android-security-11.0.0_r62, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '9081070', tag: android-security-11.0.0_r61, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '9033583', tag: android-security-11.0.0_r60, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '8894231', tag: android-security-11.0.0_r59, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '8712617', tag: android-security-11.0.0_r58, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '8600450', tag: android-security-11.0.0_r57, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '8528208', tag: android-security-11.0.0_r56, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '8287685', tag: android-security-11.0.0_r55, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '8257481', tag: android-security-11.0.0_r54, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '8157300', tag: android-security-11.0.0_r53, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '8042688', tag: android-security-11.0.0_r52, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '8001874', tag: android-security-11.0.0_r51, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '7804787', tag: android-security-11.0.0_r50, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: '7786871', tag: android-security-11.0.0_r49, version: Android11, devices: '', patch: '2020-09-05'}
+- {build: RD2A.211001.002, tag: android-11.0.0_r48, version: Android11, devices: Pixel 5a (5G), patch: '2021-10-01'}
+- {build: RD2A.211001.001, tag: android-11.0.0_r47, version: Android11, devices: Pixel 5a (5G), patch: '2021-10-01'}
+- {build: RQ3A.211001.001, tag: android-11.0.0_r46, version: Android11, devices: 'Pixel 3, Pixel 3 XL, Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4 XL, Pixel 4a, Pixel 4a (5G), Pixel 5', patch: '2021-10-01'}
+- {build: RD2A.210905.003, tag: android-11.0.0_r45, version: Android11, devices: Pixel 5a (5G), patch: '2021-09-05'}
+- {build: RD2A.210905.002, tag: android-11.0.0_r44, version: Android11, devices: Pixel 5a (5G), patch: '2021-09-05'}
+- {build: RQ3A.210905.001, tag: android-11.0.0_r43, version: Android11, devices: 'Pixel 3, Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5', patch: '2021-09-05'}
+- {build: RD2A.210605.007, tag: android-11.0.0_r42, version: Android11, devices: Pixel 5a (5G), patch: '2021-06-05'}
+- {build: RD2A.210605.006, tag: android-11.0.0_r41, version: Android11, devices: Pixel 5a (5G), patch: '2021-06-05'}
+- {build: RQ3A.210805.001.A1, tag: android-11.0.0_r40, version: Android11, devices: 'Pixel 3, Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5', patch: '2021-08-05'}
+- {build: RQ3A.210705.001, tag: android-11.0.0_r39, version: Android11, devices: 'Pixel 3, Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5', patch: '2021-07-05'}
+- {build: RQ3A.210605.005, tag: android-11.0.0_r38, version: Android11, devices: 'Pixel 3, Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 4, Pixel 4 XL, Pixel 4a, Pixel 4a (5G), Pixel 5', patch: '2021-06-05'}
+- {build: RQ2A.210505.003, tag: android-11.0.0_r37, version: Android11, devices: 'Pixel 4a (5G), Pixel 5', patch: '2021-05-05'}
+- {build: RQ2A.210505.002, tag: android-11.0.0_r36, version: Android11, devices: 'Pixel 3, Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 4, Pixel 4a, Pixel 4 XL', patch: '2021-05-05'}
+- {build: RQ2A.210405.006, tag: android-11.0.0_r35, version: Android11, devices: 'Pixel 3, Pixel 3 XL', patch: '2021-04-05'}
+- {build: RQ2A.210405.005, tag: android-11.0.0_r34, version: Android11, devices: 'Pixel 3, Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5', patch: '2021-04-05'}
+- {build: RQ2A.210305.007, tag: android-11.0.0_r33, version: Android11, devices: 'Pixel 4a, Pixel 4a (5G), Pixel 5', patch: '2021-03-05'}
+- {build: RQ2A.210305.006, tag: android-11.0.0_r32, version: Android11, devices: 'Pixel 3, Pixel 3 XL, Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4 XL, Pixel 4a, Pixel 4a (5G), Pixel 5', patch: '2021-03-05'}
+- {build: RQ1D.210205.004, tag: android-11.0.0_r31, version: Android11, devices: 'Pixel 3, Pixel 3 XL, Pixel 4a (5G), Pixel 5', patch: '2021-02-05'}
+- {build: RQ1C.210205.006, tag: android-11.0.0_r30, version: Android11, devices: 'Pixel 4a (5G), Pixel 5', patch: '2021-02-05'}
+- {build: RQ1A.210205.004, tag: android-11.0.0_r29, version: Android11, devices: 'Pixel 3, Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 4, Pixel 4a, Pixel 4a (5G), Pixel 4 XL, Pixel 5', patch: '2021-02-05'}
+- {build: RQ1D.210105.003, tag: android-11.0.0_r28, version: Android11, devices: 'Pixel 3, Pixel 3 XL, Pixel 4a (5G), Pixel 5', patch: '2021-01-05'}
+- {build: RQ1A.210105.003, tag: android-11.0.0_r27, version: Android11, devices: 'Pixel 3, Pixel 3 XL, Pixel 4, Pixel 4a (5G), Pixel 4 XL, Pixel 5', patch: '2021-01-05'}
+- {build: RQ1A.210105.002, tag: android-11.0.0_r26, version: Android11, devices: 'Pixel 3a, Pixel 3a XL, Pixel 4a', patch: '2021-01-05'}
+- {build: RP1A.201005.004.A1, tag: android-11.0.0_r25, version: Android11, devices: 'Pixel 2, Pixel 2 XL', patch: '2020-10-05'}
+- {build: RQ1D.201205.012.A1, tag: android-11.0.0_r24, version: Android11, devices: 'Pixel 5, Pixel 4a (5G)', patch: '2020-12-05'}
+- {build: RQ1A.201205.003.A1, tag: android-11.0.0_r23, version: Android11, devices: 'Pixel 3, Pixel 3 XL', patch: '2020-12-05'}
+- {build: RQ1A.201205.011, tag: android-11.0.0_r22, version: Android11, devices: 'Pixel 5, Pixel 4a (5G)', patch: '2020-12-05'}
+- {build: RQ1A.201205.008.A1, tag: android-11.0.0_r21, version: Android11, devices: 'Pixel 4, Pixel 4 XL', patch: '2020-12-05'}
+- {build: RQ1A.201205.010, tag: android-11.0.0_r20, version: Android11, devices: 'Pixel 5, Pixel 4a (5G)', patch: '2020-12-05'}
+- {build: RQ1A.201205.008, tag: android-11.0.0_r19, version: Android11, devices: 'Pixel 4a, Pixel 4, Pixel 4 XL', patch: '2020-12-05'}
+- {build: RQ1A.201205.003, tag: android-11.0.0_r18, version: Android11, devices: 'Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 3', patch: '2020-12-05'}
+- {build: RP1A.201105.002, tag: android-11.0.0_r17, version: Android11, devices: 'Pixel 3, Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 4, Pixel 4a, Pixel 4 XL', patch: '2020-11-05'}
+- {build: RD1B.201105.010, tag: android-11.0.0_r16, version: Android11, devices: 'Pixel 4a (5G), Pixel 5', patch: '2020-11-05'}
+- {build: RD1A.201105.003.C1, tag: android-11.0.0_r15, version: Android11, devices: 'Pixel 4a (5G), Pixel 5', patch: '2020-11-05'}
+- {build: RD1A.201105.003.B1, tag: android-11.0.0_r14, version: Android11, devices: 'Pixel 4a (5G), Pixel 5', patch: '2020-11-05'}
+- {build: RD1A.201105.003.A1, tag: android-11.0.0_r13, version: Android11, devices: 'Pixel 4a (5G), Pixel 5', patch: '2020-11-05'}
+- {build: RD1A.201105.003, tag: android-11.0.0_r12, version: Android11, devices: 'Pixel 4a (5G), Pixel 5', patch: '2020-11-05'}
+- {build: RD1A.200810.022.A4, tag: android-11.0.0_r11, version: Android11, devices: 'Pixel 4a (5G), Pixel 5', patch: '2020-10-05'}
+- {build: RD1A.200810.021.B3, tag: android-11.0.0_r10, version: Android11, devices: 'Pixel 4a (5G), Pixel 5', patch: '2020-10-05'}
+- {build: RD1A.200810.020.A1, tag: android-11.0.0_r9, version: Android11, devices: Pixel 5, patch: '2020-10-05'}
+- {build: RD1A.200810.021.A1, tag: android-11.0.0_r8, version: Android11, devices: 'Pixel 4a (5G), Pixel 5', patch: '2020-10-05'}
+- {build: RD1A.200810.020, tag: android-11.0.0_r7, version: Android11, devices: 'Pixel 4a (5G), Pixel 5', patch: '2020-10-05'}
+- {build: RP1A.201005.006, tag: android-11.0.0_r5, version: Android11, devices: Pixel 4a, patch: '2020-10-05'}
+- {build: RP1A.201005.004, tag: android-11.0.0_r4, version: Android11, devices: 'Pixel 2, Pixel 2 XL, Pixel 3, Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 4, Pixel 4 XL', patch: '2020-10-05'}
+- {build: RP1A.200720.011, tag: android-11.0.0_r3, version: Android11, devices: Pixel 4a, patch: '2020-09-05'}
+- {build: RP1A.200720.010, tag: android-11.0.0_r2, version: Android11, devices: Pixel 4a, patch: '2020-09-05'}
+- {build: RP1A.200720.009, tag: android-11.0.0_r1, version: Android11, devices: 'Pixel 2, Pixel 2 XL, Pixel 3, Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 4, Pixel 4 XL', patch: '2020-09-05'}
+- {build: '9383109', tag: android-security-10.0.0_r75, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '9371400', tag: android-security-10.0.0_r74, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '9269285', tag: android-security-10.0.0_r73, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '9081069', tag: android-security-10.0.0_r72, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '8979058', tag: android-security-10.0.0_r71, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '8894228', tag: android-security-10.0.0_r70, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '8712615', tag: android-security-10.0.0_r69, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '8600452', tag: android-security-10.0.0_r68, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '8528209', tag: android-security-10.0.0_r67, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '8287684', tag: android-security-10.0.0_r66, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '8257478', tag: android-security-10.0.0_r65, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '8157299', tag: android-security-10.0.0_r64, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '8042689', tag: android-security-10.0.0_r63, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '7964643', tag: android-security-10.0.0_r62, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '7804786', tag: android-security-10.0.0_r61, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '7786870', tag: android-security-10.0.0_r60, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '7678332', tag: android-security-10.0.0_r59, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '7507835', tag: android-security-10.0.0_r58, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '7483358', tag: android-security-10.0.0_r57, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '7427955', tag: android-security-10.0.0_r56, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '7269719', tag: android-security-10.0.0_r55, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '7250004', tag: android-security-10.0.0_r54, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '7127522', tag: android-security-10.0.0_r53, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '7070703', tag: android-security-10.0.0_r52, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '7023426', tag: android-security-10.0.0_r51, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '6969601', tag: android-security-10.0.0_r50, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '6893682', tag: android-security-10.0.0_r49, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '6878114', tag: android-security-10.0.0_r48, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '6780337', tag: android-10.0.0_r47, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: '6777444', tag: android-10.0.0_r46, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: QD4A.200805.003, tag: android-10.0.0_r45, version: Android10, devices: Pixel 4a, patch: '2020-08-05'}
+- {build: QD4A.200805.001, tag: android-10.0.0_r44, version: Android10, devices: Pixel 4a, patch: '2020-08-05'}
+- {build: QD4A.200317.027, tag: android-10.0.0_r43, version: Android10, devices: Pixel 4a, patch: '2020-05-05'}
+- {build: QD4A.200317.024.A1, tag: android-10.0.0_r42, version: Android10, devices: Pixel 4a, patch: '2020-05-05'}
+- {build: QQ3A.200805.001, tag: android-10.0.0_r41, version: Android10, devices: 'Pixel 2, Pixel 2 XL, Pixel 3, Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 4, Pixel 4 XL', patch: '2020-08-05'}
+- {build: QQ3A.200705.002, tag: android-10.0.0_r40, version: Android10, devices: 'Pixel 2, Pixel 2 XL, Pixel 3, Pixel 3a, Pixel 3a XL, Pixel 3 XL, Pixel 4, Pixel 4 XL', patch: '2020-07-05'}
+- {build: QQ3A.200605.002.A1, tag: android-10.0.0_r39, version: Android10, devices: 'Pixel 2, Pixel 2 XL, Pixel 3, Pixel 3 XL, Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4 XL', patch: '2020-06-05'}
+- {build: QQ3A.200605.002, tag: android-10.0.0_r38, version: Android10, devices: 'Pixel 3a, Pixel 3a XL', patch: '2020-06-05'}
+- {build: QQ3A.200605.001, tag: android-10.0.0_r37, version: Android10, devices: 'Pixel 2, Pixel 2 XL, Pixel 3, Pixel 3 XL, Pixel 4, Pixel 4 XL', patch: '2020-06-05'}
+- {build: QQ2A.200501.001.B3, tag: android-10.0.0_r36, version: Android10, devices: 'Pixel 2, Pixel 2 XL', patch: '2020-05-05'}
+- {build: QQ2A.200501.001.B2, tag: android-10.0.0_r35, version: Android10, devices: 'Pixel 3, Pixel 3 XL, Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4 XL', patch: '2020-05-05'}
+- {build: QQ2A.200501.001.A3, tag: android-10.0.0_r34, version: Android10, devices: 'Pixel 2, Pixel 2 XL, Pixel 3, Pixel 3 XL, Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4 XL', patch: '2020-05-05'}
+- {build: QQ2A.200405.005, tag: android-10.0.0_r33, version: Android10, devices: 'Pixel 2, Pixel 2 XL, Pixel 3, Pixel 3 XL, Pixel 3a, Pixel 3a XL, Pixel 4, Pixel 4 XL', patch: '2020-04-05'}
+- {build: QQ2A.200305.004.A1, tag: android-10.0.0_r32, version: Android10, devices: 'Pixel 4, Pixel 4 XL', patch: '2020-03-05'}
+- {build: QQ2A.200305.003, tag: android-10.0.0_r31, version: Android10, devices: 'Pixel 4, Pixel 4 XL', patch: '2020-03-05'}
+- {build: QQ2A.200305.002, tag: android-10.0.0_r30, version: Android10, devices: 'Pixel 2, Pixel 2 XL, Pixel 3, Pixel 3 XL, Pixel 3a, Pixel 3a XL', patch: '2020-03-05'}
+- {build: QQ1D.200205.002, tag: android-10.0.0_r29, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2020-02-05'}
+- {build: QQ1C.200205.002, tag: android-10.0.0_r28, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2020-02-05'}
+- {build: QQ1B.200205.002, tag: android-10.0.0_r27, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2020-02-05'}
+- {build: QQ1A.200205.002, tag: android-10.0.0_r26, version: Android10, devices: 'Pixel 3a XL, Pixel 3a, Pixel 3 XL, Pixel 3, Pixel 2 XL, Pixel 2', patch: '2020-02-05'}
+- {build: QQ1D.200105.002, tag: android-10.0.0_r25, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2020-01-01'}
+- {build: QQ1C.200105.004, tag: android-10.0.0_r24, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2020-01-01'}
+- {build: QQ1B.200105.004, tag: android-10.0.0_r23, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2020-01-01'}
+- {build: QQ1A.200105.003, tag: android-10.0.0_r22, version: Android10, devices: 'Pixel 3 XL, Pixel 3', patch: '2020-01-01'}
+- {build: QQ1A.200105.002, tag: android-10.0.0_r21, version: Android10, devices: 'Pixel 3a XL, Pixel 3a, Pixel 3 XL, Pixel 3, Pixel 2 XL, Pixel 2', patch: '2020-01-01'}
+- {build: QQ1C.191205.016.A1, tag: android-10.0.0_r20, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2019-12-05'}
+- {build: QQ1B.191205.012.A1, tag: android-10.0.0_r19, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2019-12-05'}
+- {build: QQ1B.191205.011, tag: android-10.0.0_r18, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2019-12-05'}
+- {build: QP1A.191005.007.A3, tag: android-10.0.0_r17, version: Android10, devices: 'Pixel XL, Pixel', patch: '2019-10-06'}
+- {build: QQ1A.191205.011, tag: android-10.0.0_r16, version: Android10, devices: 'Pixel 3a XL, Pixel 3a', patch: '2019-12-05'}
+- {build: QQ1A.191205.008, tag: android-10.0.0_r15, version: Android10, devices: 'Pixel 3 XL, Pixel 3, Pixel 2 XL, Pixel 2', patch: '2019-12-05'}
+- {build: QD1A.190821.014.C2, tag: android-10.0.0_r14, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2019-11-05'}
+- {build: QD1A.190821.014, tag: android-10.0.0_r13, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2019-11-05'}
+- {build: QD1A.190821.007.A3, tag: android-10.0.0_r12, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2019-11-05'}
+- {build: QP1A.191105.004, tag: android-10.0.0_r11, version: Android10, devices: 'Pixel 2 XL, Pixel 2', patch: '2019-11-05'}
+- {build: QP1A.191105.003, tag: android-10.0.0_r10, version: Android10, devices: 'Pixel 3a XL, Pixel 3a, Pixel 3 XL, Pixel 3', patch: '2019-11-05'}
+- {build: QD1A.190821.011.C4, tag: android-10.0.0_r9, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2019-10-05'}
+- {build: QD1A.190821.011, tag: android-10.0.0_r8, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2019-10-05'}
+- {build: QD1A.190821.007, tag: android-10.0.0_r7, version: Android10, devices: 'Pixel 4 XL, Pixel 4', patch: '2019-10-05'}
+- {build: '5933585', tag: android-10.0.0_r6, version: Android10, devices: '', patch: '2019-09-05'}
+- {build: QP1A.191005.007.A1, tag: android-10.0.0_r5, version: Android10, devices: 'Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2019-10-06'}
+- {build: QP1A.191005.007, tag: android-10.0.0_r4, version: Android10, devices: 'Pixel 3a XL, Pixel 3a, Pixel 3 XL, Pixel 3', patch: '2019-10-05'}
+- {build: QP1A.190711.020.C3, tag: android-10.0.0_r3, version: Android10, devices: 'Pixel 3a XL, Pixel 3a, Pixel 3 XL, Pixel 3', patch: '2019-09-05'}
+- {build: QP1A.190711.020, tag: android-10.0.0_r2, version: Android10, devices: 'Pixel 3a XL, Pixel 3a, Pixel 3 XL, Pixel 3, Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2019-09-05'}
+- {build: QP1A.190711.019, tag: android-10.0.0_r1, version: Android10, devices: 'Pixel 3a XL, Pixel 3a, Pixel 3 XL, Pixel 3, Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2019-09-05'}
+- {build: '7925397', tag: android-security-9.0.0_r76, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '7804785', tag: android-security-9.0.0_r75, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '7786868', tag: android-security-9.0.0_r74, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '7678331', tag: android-security-9.0.0_r73, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '7507834', tag: android-security-9.0.0_r72, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '7449186', tag: android-security-9.0.0_r71, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '7427956', tag: android-security-9.0.0_r70, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '7269718', tag: android-security-9.0.0_r69, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '7249336', tag: android-security-9.0.0_r68, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '7127521', tag: android-security-9.0.0_r67, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '7070702', tag: android-security-9.0.0_r66, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '7023409', tag: android-security-9.0.0_r65, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6969600', tag: android-security-9.0.0_r64, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6893678', tag: android-security-9.0.0_r63, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6826377', tag: android-security-9.0.0_r62, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6780336', tag: android-9.0.0_r61, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6644287', tag: android-9.0.0_r60, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6559974', tag: android-9.0.0_r59, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6495666', tag: android-9.0.0_r58, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6454888', tag: android-9.0.0_r57, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6440158', tag: android-9.0.0_r56, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6197209', tag: android-9.0.0_r55, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6127072', tag: android-9.0.0_r54, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6107734', tag: android-9.0.0_r53, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '6037698', tag: android-9.0.0_r52, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '5948683', tag: android-9.0.0_r51, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '5887210', tag: android-9.0.0_r50, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '5794013', tag: android-9.0.0_r49, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: '5748468', tag: android-9.0.0_r48, version: Pie, devices: '', patch: '2018-08-05'}
+- {build: PQ3B.190801.002, tag: android-9.0.0_r47, version: Pie, devices: 'Pixel 3a XL, Pixel 3a', patch: '2019-08-01'}
+- {build: PQ3A.190801.002, tag: android-9.0.0_r46, version: Pie, devices: 'Pixel 3 XL, Pixel 3, Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2019-08-01'}
+- {build: PQ3B.190705.003, tag: android-9.0.0_r45, version: Pie, devices: 'Pixel 3a XL, Pixel 3a', patch: '2019-07-05'}
+- {build: PQ3A.190705.003, tag: android-9.0.0_r44, version: Pie, devices: 'Pixel 3 XL, Pixel 3', patch: '2019-07-05'}
+- {build: PQ3A.190705.001, tag: android-9.0.0_r43, version: Pie, devices: 'Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2019-07-05'}
+- {build: PQ3B.190605.006, tag: android-9.0.0_r42, version: Pie, devices: 'Pixel 3a XL, Pixel 3a', patch: '2019-06-05'}
+- {build: PQ3A.190605.004.A1, tag: android-9.0.0_r41, version: Pie, devices: 'Pixel 3 XL, Pixel 3', patch: '2019-06-05'}
+- {build: PQ3A.190605.003, tag: android-9.0.0_r40, version: Pie, devices: 'Pixel 3 XL, Pixel 3, Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2019-06-05'}
+- {build: PD2A.190115.032, tag: android-9.0.0_r39, version: Pie, devices: 'Pixel 3a XL, Pixel 3a', patch: '2019-03-05'}
+- {build: PD2A.190115.029, tag: android-9.0.0_r38, version: Pie, devices: 'Pixel 3a XL, Pixel 3a', patch: '2019-03-05'}
+- {build: PQ3A.190505.002, tag: android-9.0.0_r37, version: Pie, devices: 'Pixel 3 XL, Pixel 3', patch: '2019-05-05'}
+- {build: PQ3A.190505.001, tag: android-9.0.0_r36, version: Pie, devices: 'Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2019-05-05'}
+- {build: PQ2A.190405.003, tag: android-9.0.0_r35, version: Pie, devices: 'Pixel 3 XL, Pixel 3, Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2019-04-05'}
+- {build: PQ2A.190305.002, tag: android-9.0.0_r34, version: Pie, devices: 'Pixel 3 XL, Pixel 3, Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2019-03-05'}
+- {build: PQ2A.190205.003, tag: android-9.0.0_r33, version: Pie, devices: 'Pixel XL, Pixel', patch: '2019-02-05'}
+- {build: PQ2A.190205.002, tag: android-9.0.0_r32, version: Pie, devices: 'Pixel 2 XL, Pixel 2', patch: '2019-02-05'}
+- {build: PQ2A.190205.001, tag: android-9.0.0_r31, version: Pie, devices: 'Pixel 3 XL, Pixel 3', patch: '2019-02-05'}
+- {build: PQ1A.190105.004, tag: android-9.0.0_r30, version: Pie, devices: 'Pixel 3 XL, Pixel 3, Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2019-01-05'}
+- {build: PQ1A.181205.006.A1, tag: android-9.0.0_r22, version: Pie, devices: 'Pixel 3 XL, Pixel 3', patch: '2018-12-05'}
+- {build: PQ1A.181205.006, tag: android-9.0.0_r21, version: Pie, devices: 'Pixel 3 XL, Pixel 3', patch: '2018-12-05'}
+- {build: PQ1A.181205.002.A1, tag: android-9.0.0_r20, version: Pie, devices: 'Pixel XL, Pixel', patch: '2018-12-05'}
+- {build: PQ1A.181205.002, tag: android-9.0.0_r19, version: Pie, devices: 'Pixel 2 XL, Pixel 2', patch: '2018-12-05'}
+- {build: PPR2.181005.003.A1, tag: android-9.0.0_r18, version: Pie, devices: 'Pixel XL, Pixel', patch: '2018-11-01'}
+- {build: PPR1.181005.003.A1, tag: android-9.0.0_r17, version: Pie, devices: 'Pixel XL, Pixel', patch: '2018-11-01'}
+- {build: PQ1A.181105.017.A1, tag: android-9.0.0_r16, version: Pie, devices: 'Pixel 3 XL, Pixel 3, Pixel 2 XL, Pixel 2', patch: '2018-11-05'}
+- {build: PD1A.180720.031, tag: android-9.0.0_r12, version: Pie, devices: 'Pixel 3 XL, Pixel 3', patch: '2018-09-05'}
+- {build: PD1A.180720.030, tag: android-9.0.0_r11, version: Pie, devices: 'Pixel 3 XL, Pixel 3', patch: '2018-09-05'}
+- {build: PPR2.181005.003, tag: android-9.0.0_r10, version: Pie, devices: 'Pixel XL, Pixel, Pixel 2 XL, Pixel 2', patch: '2018-10-05'}
+- {build: PPR1.181005.003, tag: android-9.0.0_r9, version: Pie, devices: 'Pixel XL, Pixel', patch: '2018-10-05'}
+- {build: PPR2.180905.006.A1, tag: android-9.0.0_r8, version: Pie, devices: 'Pixel XL, Pixel', patch: '2018-09-05'}
+- {build: PPR2.180905.006, tag: android-9.0.0_r7, version: Pie, devices: 'Pixel XL, Pixel', patch: '2018-09-05'}
+- {build: PPR2.180905.005, tag: android-9.0.0_r6, version: Pie, devices: 'Pixel 2 XL, Pixel 2', patch: '2018-09-05'}
+- {build: PPR1.180905.003, tag: android-9.0.0_r5, version: Pie, devices: 'Pixel XL, Pixel', patch: '2018-09-05'}
+- {build: PPR1.180610.011, tag: android-9.0.0_r3, version: Pie, devices: 'Pixel 2 XL, Pixel 2', patch: '2018-08-05'}
+- {build: PPR1.180610.010, tag: android-9.0.0_r2, version: Pie, devices: 'Pixel XL, Pixel', patch: '2018-08-05'}
+- {build: PPR1.180610.009, tag: android-9.0.0_r1, version: Pie, devices: 'Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2018-08-05'}
+- {build: '7678330', tag: android-security-8.1.0_r93, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '7507833', tag: android-security-8.1.0_r92, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '7449185', tag: android-security-8.1.0_r91, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '7427957', tag: android-security-8.1.0_r90, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '7269716', tag: android-security-8.1.0_r89, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '7249334', tag: android-security-8.1.0_r88, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '7127520', tag: android-security-8.1.0_r87, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '7070700', tag: android-security-8.1.0_r86, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '7023408', tag: android-security-8.1.0_r85, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6969599', tag: android-security-8.1.0_r84, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6893677', tag: android-security-8.1.0_r83, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6826376', tag: android-security-8.1.0_r82, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6780335', tag: android-8.1.0_r81, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6644286', tag: android-8.1.0_r80, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6560352', tag: android-8.1.0_r79, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6495665', tag: android-8.1.0_r78, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6454887', tag: android-8.1.0_r77, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6440157', tag: android-8.1.0_r76, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6197208', tag: android-8.1.0_r75, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6127071', tag: android-8.1.0_r74, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6107733', tag: android-8.1.0_r73, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '6037697', tag: android-8.1.0_r72, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '5948682', tag: android-8.1.0_r71, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '5887208', tag: android-8.1.0_r70, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '5794017', tag: android-8.1.0_r69, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: '5725752', tag: android-8.1.0_r68, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: OPM8.190605.005, tag: android-8.1.0_r67, version: Oreo, devices: Pixel C, patch: '2019-06-05'}
+- {build: '5650812', tag: android-8.1.0_r66, version: Oreo, devices: '', patch: '2017-12-05'}
+- {build: OPM8.190605.003, tag: android-8.1.0_r65, version: Oreo, devices: Pixel C, patch: '2019-06-05'}
+- {build: OPM8.190505.001, tag: android-8.1.0_r64, version: Oreo, devices: Pixel C, patch: '2019-05-05'}
+- {build: OPM8.190405.001, tag: android-8.1.0_r63, version: Oreo, devices: Pixel C, patch: '2019-04-05'}
+- {build: OPM8.190305.001, tag: android-8.1.0_r62, version: Oreo, devices: Pixel C, patch: '2019-03-05'}
+- {build: OPM8.190205.001, tag: android-8.1.0_r61, version: Oreo, devices: Pixel C, patch: '2019-02-05'}
+- {build: OPM8.190105.002, tag: android-8.1.0_r60, version: Oreo, devices: Pixel C, patch: '2019-01-05'}
+- {build: OPM8.181205.001, tag: android-8.1.0_r53, version: Oreo, devices: Pixel C, patch: '2018-12-05'}
+- {build: OPM7.181205.001, tag: android-8.1.0_r52, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2018-12-05'}
+- {build: OPM8.181105.002, tag: android-8.1.0_r51, version: Oreo, devices: Pixel C, patch: '2018-11-05'}
+- {build: OPM7.181105.004, tag: android-8.1.0_r50, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2018-11-05'}
+- {build: OPM8.181005.003, tag: android-8.1.0_r48, version: Oreo, devices: Pixel C, patch: '2018-10-05'}
+- {build: OPM7.181005.003, tag: android-8.1.0_r47, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2018-10-05'}
+- {build: OPM6.171019.030.K1, tag: android-8.1.0_r46, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2018-09-05'}
+- {build: OPM4.171019.021.Z1, tag: android-8.1.0_r45, version: Oreo, devices: Pixel C, patch: '2018-09-05'}
+- {build: OPM6.171019.030.H1, tag: android-8.1.0_r43, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2018-08-05'}
+- {build: OPM4.171019.021.Y1, tag: android-8.1.0_r42, version: Oreo, devices: Pixel C, patch: '2018-08-05'}
+- {build: OPM6.171019.030.E1, tag: android-8.1.0_r41, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2018-07-05'}
+- {build: OPM4.171019.021.R1, tag: android-8.1.0_r40, version: Oreo, devices: Pixel 2 XL, patch: '2018-07-05'}
+- {build: OPM4.171019.021.Q1, tag: android-8.1.0_r39, version: Oreo, devices: Pixel 2, patch: '2018-07-05'}
+- {build: OPM4.171019.021.P1, tag: android-8.1.0_r38, version: Oreo, devices: 'Pixel, Pixel XL', patch: '2018-07-05'}
+- {build: OPM4.171019.021.N1, tag: android-8.1.0_r37, version: Oreo, devices: Pixel C, patch: '2018-07-05'}
+- {build: OPM2.171026.006.H1, tag: android-8.1.0_r36, version: Oreo, devices: Pixel 2 XL, patch: '2018-07-05'}
+- {build: OPM2.171026.006.G1, tag: android-8.1.0_r35, version: Oreo, devices: Pixel 2, patch: '2018-07-05'}
+- {build: OPM6.171019.030.B1, tag: android-8.1.0_r33, version: Oreo, devices: 'Nexus 6P, Nexus 5X', patch: '2018-06-05'}
+- {build: OPM4.171019.021.E1, tag: android-8.1.0_r32, version: Oreo, devices: 'Pixel 2 XL, Pixel 2', patch: '2018-06-05'}
+- {build: OPM4.171019.021.D1, tag: android-8.1.0_r31, version: Oreo, devices: 'Pixel XL, Pixel', patch: '2018-06-05'}
+- {build: OPM2.171026.006.C1, tag: android-8.1.0_r30, version: Oreo, devices: 'Pixel 2 XL, Pixel 2', patch: '2018-06-05'}
+- {build: OPM4.171019.016.C1, tag: android-8.1.0_r29, version: Oreo, devices: Pixel C, patch: '2018-05-05'}
+- {build: OPM4.171019.016.B1, tag: android-8.1.0_r28, version: Oreo, devices: 'Pixel XL, Pixel, Pixel 2 XL, Pixel 2', patch: '2018-05-05'}
+- {build: OPM4.171019.016.A1, tag: android-8.1.0_r27, version: Oreo, devices: Nexus 5X, patch: '2018-05-05'}
+- {build: OPM2.171019.029.B1, tag: android-8.1.0_r26, version: Oreo, devices: 'Pixel 2 XL, Pixel 2', patch: '2018-05-05'}
+- {build: OPM2.171019.029.A1, tag: android-8.1.0_r25, version: Oreo, devices: Nexus 6P, patch: '2018-05-05'}
+- {build: OPM4.171019.015.A1, tag: android-8.1.0_r23, version: Oreo, devices: 'Pixel 2 XL, Pixel 2', patch: '2018-04-01'}
+- {build: OPM5.171019.019, tag: android-8.1.0_r22, version: Oreo, devices: Nexus 6P, patch: '2018-04-01'}
+- {build: OPM3.171019.019, tag: android-8.1.0_r21, version: Oreo, devices: Nexus 6P, patch: '2018-04-01'}
+- {build: OPM2.171019.029, tag: android-8.1.0_r20, version: Oreo, devices: 'Pixel 2 XL, Pixel 2, Pixel XL, Pixel, Nexus 5X', patch: '2018-04-05'}
+- {build: OPM1.171019.026, tag: android-8.1.0_r19, version: Oreo, devices: Pixel C, patch: '2018-04-05'}
+- {build: OPM5.171019.017, tag: android-8.1.0_r18, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2018-03-05'}
+- {build: OPM3.171019.016, tag: android-8.1.0_r17, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2018-03-05'}
+- {build: OPM1.171019.022.A1, tag: android-8.1.0_r16, version: Oreo, devices: Pixel C, patch: '2018-03-05'}
+- {build: OPM1.171019.021, tag: android-8.1.0_r15, version: Oreo, devices: 'Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2018-03-05'}
+- {build: OPM5.171019.015, tag: android-8.1.0_r14, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2018-02-05'}
+- {build: OPM3.171019.014, tag: android-8.1.0_r13, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2018-02-05'}
+- {build: OPM1.171019.019, tag: android-8.1.0_r12, version: Oreo, devices: Pixel 2, patch: '2018-02-05'}
+- {build: OPM1.171019.018, tag: android-8.1.0_r11, version: Oreo, devices: Pixel 2 XL, patch: '2018-02-05'}
+- {build: OPM1.171019.016, tag: android-8.1.0_r10, version: Oreo, devices: 'Pixel, Pixel XL, Pixel C', patch: '2018-02-05'}
+- {build: OPM5.171019.014, tag: android-8.1.0_r9, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2018-01-05'}
+- {build: OPM2.171019.016, tag: android-8.1.0_r8, version: Oreo, devices: Pixel 2, patch: '2018-01-05'}
+- {build: OPM3.171019.013, tag: android-8.1.0_r7, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2018-01-05'}
+- {build: OPM1.171019.015, tag: android-8.1.0_r6, version: Oreo, devices: Pixel C, patch: '2018-01-05'}
+- {build: OPM1.171019.014, tag: android-8.1.0_r5, version: Oreo, devices: 'Pixel 2 XL, Pixel 2, Pixel XL, Pixel', patch: '2018-01-05'}
+- {build: OPM1.171019.013, tag: android-8.1.0_r4, version: Oreo, devices: 'Pixel 2 XL, Pixel 2', patch: '2018-01-05'}
+- {build: OPM1.171019.012, tag: android-8.1.0_r3, version: Oreo, devices: 'Pixel XL, Pixel', patch: '2018-01-05'}
+- {build: OPM2.171019.012, tag: android-8.1.0_r2, version: Oreo, devices: 'Pixel 2 XL, Pixel 2', patch: '2017-12-05'}
+- {build: OPM1.171019.011, tag: android-8.1.0_r1, version: Oreo, devices: 'Pixel 2 XL, Pixel 2, Pixel XL, Pixel, Pixel C, Nexus 6P, Nexus 5X', patch: '2017-12-05'}
+- {build: '6969596', tag: android-security-8.0.0_r54, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '6893676', tag: android-security-8.0.0_r53, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '6826375', tag: android-security-8.0.0_r52, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '6780349', tag: android-8.0.0_r51, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '6644283', tag: android-8.0.0_r50, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '6560351', tag: android-8.0.0_r49, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '6495664', tag: android-8.0.0_r48, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '6454886', tag: android-8.0.0_r47, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '6349210', tag: android-8.0.0_r46, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '6197207', tag: android-8.0.0_r45, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '6127070', tag: android-8.0.0_r44, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '6107732', tag: android-8.0.0_r43, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '6037696', tag: android-8.0.0_r42, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '5948681', tag: android-8.0.0_r41, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '5887206', tag: android-8.0.0_r40, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '5796467', tag: android-8.0.0_r39, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '5729099', tag: android-8.0.0_r38, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: '5650811', tag: android-8.0.0_r37, version: Oreo, devices: '', patch: '2017-10-01'}
+- {build: OPR5.170623.014, tag: android-8.0.0_r36, version: Oreo, devices: Nexus 6P, patch: '2017-12-01'}
+- {build: OPR4.170623.020, tag: android-8.0.0_r35, version: Oreo, devices: Nexus 5X, patch: '2017-12-01'}
+- {build: OPD3.170816.023, tag: android-8.0.0_r34, version: Oreo, devices: 'Pixel 2 XL, Pixel 2', patch: '2017-11-05'}
+- {build: OPD1.170816.025, tag: android-8.0.0_r33, version: Oreo, devices: 'Pixel 2 XL, Pixel 2', patch: '2017-11-05'}
+- {build: OPR6.170623.023, tag: android-8.0.0_r32, version: Oreo, devices: Nexus 5X, patch: '2017-11-05'}
+- {build: OPR5.170623.011, tag: android-8.0.0_r31, version: Oreo, devices: Nexus 6P, patch: '2017-11-05'}
+- {build: OPR3.170623.013, tag: android-8.0.0_r30, version: Oreo, devices: 'Pixel XL, Pixel', patch: '2017-11-05'}
+- {build: OPR2.170623.027, tag: android-8.0.0_r29, version: Oreo, devices: Nexus Player, patch: '2017-11-05'}
+- {build: OPR1.170623.032, tag: android-8.0.0_r28, version: Oreo, devices: 'Pixel XL, Pixel, Pixel C', patch: '2017-11-05'}
+- {build: OPD3.170816.016, tag: android-8.0.0_r27, version: Oreo, devices: Pixel 2, patch: '2017-11-05'}
+- {build: OPD2.170816.015, tag: android-8.0.0_r26, version: Oreo, devices: Pixel 2, patch: '2017-11-05'}
+- {build: OPD1.170816.018, tag: android-8.0.0_r25, version: Oreo, devices: Pixel 2, patch: '2017-11-05'}
+- {build: OPD3.170816.012, tag: android-8.0.0_r24, version: Oreo, devices: 'Pixel 2 XL, Pixel 2', patch: '2017-09-05'}
+- {build: OPD1.170816.012, tag: android-8.0.0_r23, version: Oreo, devices: 'Pixel 2 XL, Pixel 2', patch: '2017-09-05'}
+- {build: OPD1.170816.011, tag: android-8.0.0_r22, version: Oreo, devices: 'Pixel 2 XL, Pixel 2', patch: '2017-09-05'}
+- {build: OPD1.170816.010, tag: android-8.0.0_r21, version: Oreo, devices: 'Pixel 2 XL, Pixel 2', patch: '2017-09-05'}
+- {build: OPR5.170623.007, tag: android-8.0.0_r17, version: Oreo, devices: Nexus 6P, patch: '2017-10-05'}
+- {build: OPR4.170623.009, tag: android-8.0.0_r16, version: Oreo, devices: Nexus 5X, patch: '2017-10-05'}
+- {build: OPR3.170623.008, tag: android-8.0.0_r15, version: Oreo, devices: 'Pixel XL, Pixel', patch: '2017-10-05'}
+- {build: OPR1.170623.027, tag: android-8.0.0_r13, version: Oreo, devices: 'Pixel XL, Pixel, Pixel C', patch: '2017-10-05'}
+- {build: OPR6.170623.021, tag: android-8.0.0_r12, version: Oreo, devices: Nexus Player, patch: '2017-09-05'}
+- {build: OPR6.170623.019, tag: android-8.0.0_r11, version: Oreo, devices: Nexus 6P, patch: '2017-09-05'}
+- {build: OPR4.170623.006, tag: android-8.0.0_r10, version: Oreo, devices: Nexus 5X, patch: '2017-09-05'}
+- {build: OPR3.170623.007, tag: android-8.0.0_r9, version: Oreo, devices: 'Pixel XL, Pixel', patch: '2017-09-05'}
+- {build: OPR1.170623.026, tag: android-8.0.0_r7, version: Oreo, devices: 'Pixel XL, Pixel, Pixel C', patch: '2017-09-05'}
+- {build: OPR6.170623.013, tag: android-8.0.0_r4, version: Oreo, devices: 'Nexus 5X, Nexus 6P', patch: '2017-08-05'}
+- {build: OPR6.170623.012, tag: android-8.0.0_r3, version: Oreo, devices: 'Pixel XL, Pixel', patch: '2017-08-05'}
+- {build: OPR6.170623.011, tag: android-8.0.0_r2, version: Oreo, devices: 'Pixel XL, Pixel', patch: '2017-08-05'}
+- {build: OPR6.170623.010, tag: android-8.0.0_r1, version: Oreo, devices: Pixel C, patch: '2017-08-05'}
+- {build: '5787804', tag: android-7.1.2_r39, version: Nougat, devices: '', patch: '2017-10-01'}
+- {build: '5725750', tag: android-7.1.2_r38, version: Nougat, devices: '', patch: '2017-10-01'}
+- {build: '5650810', tag: android-7.1.2_r37, version: Nougat, devices: '', patch: '2017-10-01'}
+- {build: N2G48H, tag: android-7.1.2_r36, version: Nougat, devices: '', patch: '2017-10-05'}
+- {build: NZH54D, tag: android-7.1.2_r33, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-08-05'}
+- {build: NKG47S, tag: android-7.1.2_r32, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-08-05'}
+- {build: NHG47Q, tag: android-7.1.2_r30, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-08-05'}
+- {build: NJH47F, tag: android-7.1.2_r29, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-08-05'}
+- {build: N2G48C, tag: android-7.1.2_r28, version: Nougat, devices: 'Nexus 5X, Nexus 6P, Nexus Player, Pixel C', patch: '2017-08-05'}
+- {build: NZH54B, tag: android-7.1.2_r27, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-07-05'}
+- {build: NKG47M, tag: android-7.1.2_r25, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-07-05'}
+- {build: NJH47D, tag: android-7.1.2_r24, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-07-05'}
+- {build: NHG47O, tag: android-7.1.2_r23, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-07-05'}
+- {build: N2G48B, tag: android-7.1.2_r19, version: Nougat, devices: 'Nexus 6P, Nexus Player, Pixel C', patch: '2017-07-05'}
+- {build: N2G47Z, tag: android-7.1.2_r18, version: Nougat, devices: Nexus 5X, patch: '2017-07-05'}
+- {build: NJH47B, tag: android-7.1.2_r17, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-06-05'}
+- {build: NJH34C, tag: android-7.1.2_r16, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-06-05'}
+- {build: NKG47L, tag: android-7.1.2_r15, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-06-05'}
+- {build: NHG47N, tag: android-7.1.2_r14, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-06-05'}
+- {build: N2G47X, tag: android-7.1.2_r13, version: Nougat, devices: Nexus Player, patch: '2017-06-05'}
+- {build: N2G47W, tag: android-7.1.2_r12, version: Nougat, devices: 'Nexus 5X, Nexus 6P, Pixel C', patch: '2017-06-05'}
+- {build: NHG47L, tag: android-7.1.2_r11, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-05-05'}
+- {build: N2G47T, tag: android-7.1.2_r10, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-05-05'}
+- {build: N2G47R, tag: android-7.1.2_r9, version: Nougat, devices: Nexus Player, patch: '2017-05-05'}
+- {build: N2G47O, tag: android-7.1.2_r8, version: Nougat, devices: 'Nexus 5X, Nexus 6P, Pixel XL, Pixel, Pixel C', patch: '2017-05-05'}
+- {build: NHG47K, tag: android-7.1.2_r6, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-04-05'}
+- {build: N2G47J, tag: android-7.1.2_r5, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-04-05'}
+- {build: N2G47H, tag: android-7.1.2_r4, version: Nougat, devices: 'Nexus 6P, Nexus Player', patch: '2017-04-05'}
+- {build: N2G47F, tag: android-7.1.2_r3, version: Nougat, devices: Nexus 5X, patch: '2017-04-05'}
+- {build: N2G47E, tag: android-7.1.2_r2, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-04-05'}
+- {build: N2G47D, tag: android-7.1.2_r1, version: Nougat, devices: Pixel C, patch: '2017-04-05'}
+- {build: '5787798', tag: android-7.1.1_r61, version: Nougat, devices: '', patch: '2017-10-01'}
+- {build: '5725749', tag: android-7.1.1_r60, version: Nougat, devices: '', patch: '2017-10-01'}
+- {build: '5650809', tag: android-7.1.1_r59, version: Nougat, devices: '', patch: '2017-10-01'}
+- {build: N9F27M, tag: android-7.1.1_r58, version: Nougat, devices: Nexus 9 (volantis), patch: '2017-10-05'}
+- {build: NGI77B, tag: android-7.1.1_r57, version: Nougat, devices: Nexus 6, patch: '2017-10-05'}
+- {build: N8I11F, tag: android-7.1.1_r56, version: Nougat, devices: Nexus 6, patch: '2017-10-05'}
+- {build: N6F27M, tag: android-7.1.1_r55, version: Nougat, devices: Nexus 6, patch: '2017-10-05'}
+- {build: N4F27P, tag: android-7.1.1_r54, version: Nougat, devices: Nexus 9 (volantisg), patch: '2017-10-05'}
+- {build: N9F27L, tag: android-7.1.1_r53, version: Nougat, devices: Nexus 9, patch: '2017-09-05'}
+- {build: NGI55D, tag: android-7.1.1_r52, version: Nougat, devices: Nexus 6, patch: '2017-09-05'}
+- {build: N4F27O, tag: android-7.1.1_r51, version: Nougat, devices: Nexus 9 (volantisg), patch: '2017-09-05'}
+- {build: N8I11B, tag: android-7.1.1_r50, version: Nougat, devices: Nexus 6, patch: '2017-08-05'}
+- {build: N9F27H, tag: android-7.1.1_r49, version: Nougat, devices: Nexus 9 (volantis), patch: '2017-08-05'}
+- {build: N6F27I, tag: android-7.1.1_r48, version: Nougat, devices: Nexus 6, patch: '2017-08-05'}
+- {build: N4F27K, tag: android-7.1.1_r47, version: Nougat, devices: Nexus 9 (volantisg), patch: '2017-08-05'}
+- {build: N9F27F, tag: android-7.1.1_r46, version: Nougat, devices: Nexus 9 (volantis), patch: '2017-07-05'}
+- {build: N6F27H, tag: android-7.1.1_r45, version: Nougat, devices: Nexus 6, patch: '2017-07-05'}
+- {build: N4F27I, tag: android-7.1.1_r44, version: Nougat, devices: Nexus 9 (volantisg), patch: '2017-07-05'}
+- {build: N9F27C, tag: android-7.1.1_r43, version: Nougat, devices: Nexus 9 (volantis), patch: '2017-06-05'}
+- {build: N6F27E, tag: android-7.1.1_r42, version: Nougat, devices: Nexus 6, patch: '2017-06-05'}
+- {build: N4F27E, tag: android-7.1.1_r41, version: Nougat, devices: Nexus 9 (volantisg), patch: '2017-06-05'}
+- {build: N6F27C, tag: android-7.1.1_r40, version: Nougat, devices: Nexus 6, patch: '2017-05-05'}
+- {build: N4F27B, tag: android-7.1.1_r39, version: Nougat, devices: Nexus 9 (volantis/volantisg), patch: '2017-05-05'}
+- {build: N6F26Y, tag: android-7.1.1_r38, version: Nougat, devices: Nexus 6, patch: '2017-04-01'}
+- {build: NOF27D, tag: android-7.1.1_r35, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-04-01'}
+- {build: N4F26X, tag: android-7.1.1_r33, version: Nougat, devices: Nexus 9 (volantis/volantisg), patch: '2017-04-01'}
+- {build: N4F26U, tag: android-7.1.1_r31, version: Nougat, devices: 'Nexus 5X, Nexus 6P', patch: '2017-04-01'}
+- {build: N6F26U, tag: android-7.1.1_r28, version: Nougat, devices: Nexus 6, patch: '2017-03-05'}
+- {build: NUF26N, tag: android-7.1.1_r27, version: Nougat, devices: Nexus 6P, patch: '2017-03-05'}
+- {build: NOF27C, tag: android-7.1.1_r26, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-03-05'}
+- {build: NOF27B, tag: android-7.1.1_r25, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-03-05'}
+- {build: N4F26T, tag: android-7.1.1_r24, version: Nougat, devices: 'Nexus 5X, Nexus 6P, Nexus 9 (volantis/volantisg), Pixel C', patch: '2017-03-05'}
+- {build: NMF27D, tag: android-7.1.1_r23, version: Nougat, devices: Nexus Player, patch: '2017-03-05'}
+- {build: NMF26X, tag: android-7.1.1_r22, version: Nougat, devices: Nexus Player, patch: '2017-02-05'}
+- {build: NOF26W, tag: android-7.1.1_r21, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-02-05'}
+- {build: NOF26V, tag: android-7.1.1_r20, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-02-05'}
+- {build: N6F26R, tag: android-7.1.1_r17, version: Nougat, devices: Nexus 6, patch: '2017-02-05'}
+- {build: NUF26K, tag: android-7.1.1_r16, version: Nougat, devices: Nexus 6P, patch: '2017-02-05'}
+- {build: N4F26Q, tag: android-7.1.1_r15, version: Nougat, devices: Nexus 9 (volantis/volantisg), patch: '2017-02-05'}
+- {build: N4F26O, tag: android-7.1.1_r14, version: Nougat, devices: 'Nexus 5X, Nexus 6P, Pixel C', patch: '2017-02-05'}
+- {build: N6F26Q, tag: android-7.1.1_r13, version: Nougat, devices: Nexus 6, patch: '2017-01-05'}
+- {build: N4F26M, tag: android-7.1.1_r12, version: Nougat, devices: Nexus 9 (volantis), patch: '2017-01-01'}
+- {build: N4F26J, tag: android-7.1.1_r11, version: Nougat, devices: 'Nexus 5X, Nexus 6P', patch: '2017-01-05'}
+- {build: N4F26I, tag: android-7.1.1_r10, version: Nougat, devices: 'Nexus 5X, Nexus 6P, Pixel C', patch: '2017-01-05'}
+- {build: NMF26V, tag: android-7.1.1_r9, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-01-05'}
+- {build: NMF26U, tag: android-7.1.1_r8, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2017-01-05'}
+- {build: NMF26R, tag: android-7.1.1_r7, version: Nougat, devices: Nexus Player, patch: '2017-01-05'}
+- {build: NMF26Q, tag: android-7.1.1_r6, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2016-12-05'}
+- {build: NMF26O, tag: android-7.1.1_r4, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2016-12-05'}
+- {build: NMF26J, tag: android-7.1.1_r3, version: Nougat, devices: Nexus Player, patch: '2016-12-05'}
+- {build: NMF26H, tag: android-7.1.1_r2, version: Nougat, devices: Pixel C, patch: '2016-12-05'}
+- {build: NMF26F, tag: android-7.1.1_r1, version: Nougat, devices: 'Nexus 5X, Nexus 6P, Nexus 9 (volantis/volantisg)', patch: '2016-12-05'}
+- {build: NDE63X, tag: android-7.1.0_r7, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2016-11-05'}
+- {build: NDE63V, tag: android-7.1.0_r6, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2016-11-05'}
+- {build: NDE63U, tag: android-7.1.0_r5, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2016-11-05'}
+- {build: NDE63P, tag: android-7.1.0_r4, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2016-10-05'}
+- {build: NDE63L, tag: android-7.1.0_r2, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2016-10-05'}
+- {build: NDE63H, tag: android-7.1.0_r1, version: Nougat, devices: 'Pixel XL, Pixel', patch: '2016-10-05'}
+- {build: NBD92Y, tag: android-7.0.0_r36, version: Nougat, devices: '', patch: '2019-03-01'}
+- {build: NBD92Q, tag: android-7.0.0_r35, version: Nougat, devices: '', patch: '2017-11-01'}
+- {build: NBD92N, tag: android-7.0.0_r34, version: Nougat, devices: '', patch: '2017-10-01'}
+- {build: NBD92G, tag: android-7.0.0_r33, version: Nougat, devices: Nexus 6, patch: '2017-04-01'}
+- {build: NBD92F, tag: android-7.0.0_r32, version: Nougat, devices: Nexus 6, patch: '2017-04-01'}
+- {build: NBD92E, tag: android-7.0.0_r31, version: Nougat, devices: Nexus 6, patch: '2017-03-05'}
+- {build: NBD92D, tag: android-7.0.0_r30, version: Nougat, devices: Nexus 6, patch: '2017-03-05'}
+- {build: NBD91Z, tag: android-7.0.0_r29, version: Nougat, devices: Nexus 6, patch: '2017-02-05'}
+- {build: NBD91Y, tag: android-7.0.0_r28, version: Nougat, devices: Nexus 6, patch: '2017-02-05'}
+- {build: NBD91X, tag: android-7.0.0_r27, version: Nougat, devices: Nexus 6, patch: '2017-01-05'}
+- {build: NBD91U, tag: android-7.0.0_r24, version: Nougat, devices: Nexus 6, patch: '2016-12-05'}
+- {build: N5D91L, tag: android-7.0.0_r21, version: Nougat, devices: Nexus 5X, patch: '2016-11-05'}
+- {build: NBD91P, tag: android-7.0.0_r19, version: Nougat, devices: Nexus 6, patch: '2016-11-05'}
+- {build: NRD91K, tag: android-7.0.0_r17, version: Nougat, devices: Nexus 6P, patch: '2016-11-05'}
+- {build: NRD91N, tag: android-7.0.0_r15, version: Nougat, devices: 'Nexus 5X, Pixel C, Nexus Player, Nexus 9 (volantis/volantisg)', patch: '2016-11-05'}
+- {build: NBD90Z, tag: android-7.0.0_r14, version: Nougat, devices: Nexus 6, patch: '2016-10-05'}
+- {build: NBD90X, tag: android-7.0.0_r13, version: Nougat, devices: Nexus 6P, patch: '2016-10-05'}
+- {build: NBD90W, tag: android-7.0.0_r12, version: Nougat, devices: Nexus 5X, patch: '2016-10-05'}
+- {build: NRD91D, tag: android-7.0.0_r7, version: Nougat, devices: 'Pixel C, Nexus Player, Nexus 9 (Wi-Fi)', patch: '2016-10-05'}
+- {build: NRD90U, tag: android-7.0.0_r6, version: Nougat, devices: Nexus 6P, patch: '2016-09-06'}
+- {build: NRD90T, tag: android-7.0.0_r5, version: Nougat, devices: Nexus 6P, patch: '2016-09-06'}
+- {build: NRD90S, tag: android-7.0.0_r4, version: Nougat, devices: Nexus 5X, patch: '2016-09-06'}
+- {build: NRD90R, tag: android-7.0.0_r3, version: Nougat, devices: 'Nexus 5X, Nexus 9 (volantis), Nexus Player, Pixel C', patch: '2016-09-06'}
+- {build: NRD90M, tag: android-7.0.0_r1, version: Nougat, devices: 'Nexus 5X, Nexus 9 (volantis), Nexus Player, Pixel C', patch: '2016-08-05'}
+- {build: MOI10E, tag: android-6.0.1_r81, version: Marshmallow, devices: '', patch: '2017-10-01'}
+- {build: MOB31Z, tag: android-6.0.1_r80, version: Marshmallow, devices: '', patch: '2017-07-01'}
+- {build: MOB31T, tag: android-6.0.1_r79, version: Marshmallow, devices: Nexus 6, patch: '2017-02-01'}
+- {build: MOB31S, tag: android-6.0.1_r78, version: Marshmallow, devices: Nexus 6, patch: '2017-01-05'}
+- {build: M4B30Z, tag: android-6.0.1_r77, version: Marshmallow, devices: Nexus 5, patch: '2016-10-05'}
+- {build: MOB31K, tag: android-6.0.1_r74, version: Marshmallow, devices: Nexus 6, patch: '2016-11-05'}
+- {build: MMB31C, tag: android-6.0.1_r73, version: Marshmallow, devices: Nexus 6, patch: '2016-11-05'}
+- {build: M4B30X, tag: android-6.0.1_r72, version: Marshmallow, devices: Nexus 5, patch: '2016-10-05'}
+- {build: MOB31H, tag: android-6.0.1_r70, version: Marshmallow, devices: Nexus 6, patch: '2016-10-05'}
+- {build: MMB30Y, tag: android-6.0.1_r69, version: Marshmallow, devices: Nexus 6, patch: '2016-10-05'}
+- {build: MTC20K, tag: android-6.0.1_r67, version: Marshmallow, devices: Nexus 5X, patch: '2016-09-06'}
+- {build: MOB31E, tag: android-6.0.1_r66, version: Marshmallow, devices: 'Nexus 5, Nexus 6, Nexus 9 (volantis)', patch: '2016-09-06'}
+- {build: MMB30W, tag: android-6.0.1_r65, version: Marshmallow, devices: Nexus 6, patch: '2016-09-06'}
+- {build: MXC89L, tag: android-6.0.1_r63, version: Marshmallow, devices: Pixel C, patch: '2016-08-05'}
+- {build: MTC20F, tag: android-6.0.1_r62, version: Marshmallow, devices: 'Nexus 5X, Nexus 6P', patch: '2016-08-05'}
+- {build: MOB30Y, tag: android-6.0.1_r60, version: Marshmallow, devices: Nexus 5, patch: '2016-08-05'}
+- {build: MOB30X, tag: android-6.0.1_r59, version: Marshmallow, devices: Nexus 7 (flo/deb), patch: '2016-08-05'}
+- {build: MOB30W, tag: android-6.0.1_r58, version: Marshmallow, devices: 'Nexus 6, Nexus 9 (volantis/volantisg), Nexus Player', patch: '2016-08-05'}
+- {build: MMB30S, tag: android-6.0.1_r57, version: Marshmallow, devices: Nexus 7 (deb), patch: '2016-08-05'}
+- {build: MMB30R, tag: android-6.0.1_r56, version: Marshmallow, devices: Nexus 6, patch: '2016-08-05'}
+- {build: MXC89K, tag: android-6.0.1_r55, version: Marshmallow, devices: Pixel C, patch: '2016-07-05'}
+- {build: MTC19Z, tag: android-6.0.1_r54, version: Marshmallow, devices: Nexus 5X, patch: '2016-07-05'}
+- {build: MTC19X, tag: android-6.0.1_r53, version: Marshmallow, devices: Nexus 6P, patch: '2016-07-05'}
+- {build: MOB30P, tag: android-6.0.1_r50, version: Marshmallow, devices: 'Nexus 5, Nexus 7 (flo/deb), Nexus 9 (volantis/volantisg), Nexus Player', patch: '2016-07-05'}
+- {build: MOB30O, tag: android-6.0.1_r49, version: Marshmallow, devices: Nexus 6, patch: '2016-07-05'}
+- {build: MMB30M, tag: android-6.0.1_r48, version: Marshmallow, devices: Nexus 7 (deb), patch: '2016-07-05'}
+- {build: MMB30K, tag: android-6.0.1_r47, version: Marshmallow, devices: Nexus 6, patch: '2016-07-05'}
+- {build: MOB30M, tag: android-6.0.1_r46, version: Marshmallow, devices: 'Nexus 5, Nexus 6, Nexus 7 (flo/deb), Nexus 9 (volantis/volantisg), Nexus Player', patch: '2016-06-01'}
+- {build: MTC19V, tag: android-6.0.1_r45, version: Marshmallow, devices: 'Nexus 5X, Nexus 6P', patch: '2016-06-01'}
+- {build: MOB30J, tag: android-6.0.1_r43, version: Marshmallow, devices: Nexus 7 (flo/deb), patch: '2016-05-01'}
+- {build: MOB30I, tag: android-6.0.1_r42, version: Marshmallow, devices: Nexus 6, patch: '2016-05-01'}
+- {build: MOB30H, tag: android-6.0.1_r41, version: Marshmallow, devices: Nexus 5, patch: '2016-05-01'}
+- {build: MOB30G, tag: android-6.0.1_r40, version: Marshmallow, devices: 'Nexus 9 (volantis/volantisg), Nexus Player', patch: '2016-05-01'}
+- {build: MXC89H, tag: android-6.0.1_r33, version: Marshmallow, devices: Pixel C, patch: '2016-06-01'}
+- {build: MXC89F, tag: android-6.0.1_r32, version: Marshmallow, devices: Pixel C, patch: '2016-05-01'}
+- {build: MMB30J, tag: android-6.0.1_r28, version: Marshmallow, devices: 'Nexus 6, Nexus 7 (deb)', patch: '2016-06-01'}
+- {build: MTC19T, tag: android-6.0.1_r25, version: Marshmallow, devices: 'Nexus 5X, Nexus 6P', patch: '2016-05-01'}
+- {build: M5C14J, tag: android-6.0.1_r31, version: Marshmallow, devices: Pixel C, patch: '2016-04-01'}
+- {build: MOB30D, tag: android-6.0.1_r30, version: Marshmallow, devices: 'Nexus 5, Nexus 6, Nexus 7 (flo/deb), Nexus 9 (volantis/volantisg), Nexus Player', patch: '2016-04-02'}
+- {build: MHC19Q, tag: android-6.0.1_r24, version: Marshmallow, devices: 'Nexus 5X, Nexus 6P', patch: '2016-04-02'}
+- {build: MHC19J, tag: android-6.0.1_r22, version: Marshmallow, devices: Nexus 5X, patch: '2016-03-01'}
+- {build: MHC19I, tag: android-6.0.1_r21, version: Marshmallow, devices: Nexus 6P, patch: '2016-03-01'}
+- {build: MMB29X, tag: android-6.0.1_r20, version: Marshmallow, devices: 'Nexus 5, Nexus 6, Nexus 7 (deb), Nexus 9 (volantisg)', patch: '2016-04-02'}
+- {build: MXC14G, tag: android-6.0.1_r18, version: Marshmallow, devices: Pixel C, patch: '2016-03-01'}
+- {build: MMB29V, tag: android-6.0.1_r17, version: Marshmallow, devices: 'Nexus 5, Nexus 5X, Nexus 6, Nexus 6P, Nexus 7 (flo/deb), Nexus 9 (volantis/volantisg)', patch: '2016-03-01'}
+- {build: MXB48T, tag: android-6.0.1_r16, version: Marshmallow, devices: Pixel C, patch: '2016-02-01'}
+- {build: MMB29U, tag: android-6.0.1_r13, version: Marshmallow, devices: Nexus Player, patch: '2016-02-01'}
+- {build: MMB29R, tag: android-6.0.1_r12, version: Marshmallow, devices: Nexus 9 (volantis/volantisg), patch: '2016-02-01'}
+- {build: MMB29Q, tag: android-6.0.1_r11, version: Marshmallow, devices: 'Nexus 5, Nexus 5X, Nexus 6, Nexus 6P, Nexus 7 (flo/deb)', patch: '2016-02-01'}
+- {build: MMB29T, tag: android-6.0.1_r10, version: Marshmallow, devices: Nexus Player, patch: '2016-01-01'}
+- {build: MMB29S, tag: android-6.0.1_r9, version: Marshmallow, devices: 'Nexus 5, Nexus 6, Nexus 9 (volantis/volantisg)', patch: '2016-01-01'}
+- {build: MMB29P, tag: android-6.0.1_r8, version: Marshmallow, devices: 'Nexus 5X, Nexus 6P', patch: '2016-01-01'}
+- {build: MMB29O, tag: android-6.0.1_r7, version: Marshmallow, devices: Nexus 7 (flo/deb), patch: '2016-01-01'}
+- {build: MXB48K, tag: android-6.0.1_r5, version: Marshmallow, devices: Pixel C, patch: '2015-12-01'}
+- {build: MXB48J, tag: android-6.0.1_r4, version: Marshmallow, devices: Pixel C, patch: '2015-12-01'}
+- {build: MMB29M, tag: android-6.0.1_r3, version: Marshmallow, devices: 'Nexus 6P, Nexus Player', patch: '2015-12-01'}
+- {build: MMB29K, tag: android-6.0.1_r1, version: Marshmallow, devices: 'Nexus 5, Nexus 5X, Nexus 6, Nexus 7 (flo/deb), Nexus 9 (volantis/volantisg)', patch: '2015-12-01'}
+- {build: MMB29N, tag: android-6.0.0_r41, version: Marshmallow, devices: Nexus 6P, patch: '2015-11-01'}
+- {build: MDB08M, tag: android-6.0.0_r26, version: Marshmallow, devices: 'Nexus 5X, Nexus 6P', patch: '2015-11-01'}
+- {build: MDB08L, tag: android-6.0.0_r25, version: Marshmallow, devices: 'Nexus 5X, Nexus 6P', patch: '2015-11-01'}
+- {build: MDB08K, tag: android-6.0.0_r24, version: Marshmallow, devices: Nexus 6P, patch: '2015-10-01'}
+- {build: MDB08I, tag: android-6.0.0_r23, version: Marshmallow, devices: Nexus 5X, patch: '2015-10-01'}
+- {build: MDA89E, tag: android-6.0.0_r12, version: Marshmallow, devices: Nexus 5X, patch: '2015-10-01'}
+- {build: MDA89D, tag: android-6.0.0_r11, version: Marshmallow, devices: Nexus 6P, patch: '2015-10-01'}
+- {build: MRA59B, tag: android-6.0.0_r7, version: Marshmallow, devices: Nexus 7 (deb), patch: '2015-12-01'}
+- {build: MRA58X, tag: android-6.0.0_r6, version: Marshmallow, devices: Nexus 6, patch: '2015-11-01'}
+- {build: MRA58V, tag: android-6.0.0_r5, version: Marshmallow, devices: Nexus 7 (flo/deb), patch: '2015-11-01'}
+- {build: MRA58U, tag: android-6.0.0_r4, version: Marshmallow, devices: Nexus 7 (flo), patch: '2015-10-01'}
+- {build: MRA58N, tag: android-6.0.0_r2, version: Marshmallow, devices: 'Nexus 5, Nexus 6, Nexus 7 (flo/deb), Nexus 9 (volantis/volantisg), Nexus Player', patch: '2015-11-01'}
+- {build: MRA58K, tag: android-6.0.0_r1, version: Marshmallow, devices: 'Nexus 5, Nexus 6, Nexus 7 (flo/deb), Nexus 9 (volantis/volantisg), Nexus Player', patch: '2015-10-01'}
+- {build: LMY49M, tag: android-5.1.1_r38, version: Lollipop, devices: Nexus 10, patch: '2016-07-05'}
+- {build: LMY49J, tag: android-5.1.1_r37, version: Lollipop, devices: Nexus 10, patch: '2016-04-01'}
+- {build: LMY49I, tag: android-5.1.1_r36, version: Lollipop, devices: Nexus 10, patch: '2016-03-01'}
+- {build: LMY49H, tag: android-5.1.1_r35, version: Lollipop, devices: Nexus 10, patch: '2016-03-01'}
+- {build: LMY49G, tag: android-5.1.1_r34, version: Lollipop, devices: Nexus 10, patch: '2016-02-01'}
+- {build: LMY49F, tag: android-5.1.1_r33, version: Lollipop, devices: 'Nexus 9 (volantisg), Nexus 10', patch: '2016-01-01'}
+- {build: LMY48Z, tag: android-5.1.1_r30, version: Lollipop, devices: 'Nexus 6, Nexus 7 (deb), Nexus 9 (volantisg), Nexus 10', patch: '2015-12-01'}
+- {build: LYZ28N, tag: android-5.1.1_r28, version: Lollipop, devices: Nexus 6 (for T-Mobile only), patch: '2015-11-01'}
+- {build: LMY48Y, tag: android-5.1.1_r26, version: Lollipop, devices: Nexus 6, patch: '2015-11-01'}
+- {build: LMY48X, tag: android-5.1.1_r25, version: Lollipop, devices: 'Nexus 6, Nexus 7 (deb), Nexus 9 (volantisg), Nexus 10', patch: '2015-11-01'}
+- {build: LMY48W, tag: android-5.1.1_r24, version: Lollipop, devices: Nexus 6, patch: ''}
+- {build: LVY48H, tag: android-5.1.1_r23, version: Lollipop, devices: Nexus 6 (for Google Fi only), patch: ''}
+- {build: LYZ28M, tag: android-5.1.1_r22, version: Lollipop, devices: Nexus 6 (for T-Mobile only), patch: ''}
+- {build: LMY48U, tag: android-5.1.1_r20, version: Lollipop, devices: Nexus 7 (deb), patch: ''}
+- {build: LMY48T, tag: android-5.1.1_r19, version: Lollipop, devices: 'Nexus 4, Nexus 6, Nexus 9 (volantis/volantisg), Nexus 10', patch: ''}
+- {build: LVY48F, tag: android-5.1.1_r18, version: Lollipop, devices: Nexus 6 (for Google Fi only), patch: ''}
+- {build: LYZ28K, tag: android-5.1.1_r17, version: Lollipop, devices: Nexus 6 (for T-Mobile only), patch: ''}
+- {build: LMY48P, tag: android-5.1.1_r16, version: Lollipop, devices: Nexus 7 (deb), patch: ''}
+- {build: LMY48N, tag: android-5.1.1_r15, version: Lollipop, devices: Nexus Player, patch: ''}
+- {build: LMY48M, tag: android-5.1.1_r14, version: Lollipop, devices: 'Nexus 4, Nexus 5, Nexus 6, Nexus 7 (flo), Nexus 9 (volantis/volantisg), Nexus 10', patch: ''}
+- {build: LVY48E, tag: android-5.1.1_r13, version: Lollipop, devices: Nexus 6 (for Google Fi only), patch: ''}
+- {build: LYZ28J, tag: android-5.1.1_r12, version: Lollipop, devices: Nexus 6 (for T-Mobile only), patch: ''}
+- {build: LMY48J, tag: android-5.1.1_r10, version: Lollipop, devices: Nexus Player, patch: ''}
+- {build: LMY48I, tag: android-5.1.1_r9, version: Lollipop, devices: 'Nexus 4, Nexus 5, Nexus 6, Nexus 7 (flo), Nexus 9 (volantis/volantisg), Nexus 10', patch: ''}
+- {build: LVY48C, tag: android-5.1.1_r8, version: Lollipop, devices: Nexus 6 (for Google Fi only), patch: ''}
+- {build: LMY48G, tag: android-5.1.1_r6, version: Lollipop, devices: Nexus 7 (flo), patch: ''}
+- {build: LYZ28E, tag: android-5.1.1_r5, version: Lollipop, devices: Nexus 6 (for T-Mobile only), patch: ''}
+- {build: LMY47Z, tag: android-5.1.1_r4, version: Lollipop, devices: Nexus 6 (all carriers except T-Mobile US), patch: ''}
+- {build: LMY48B, tag: android-5.1.1_r3, version: Lollipop, devices: Nexus 5, patch: ''}
+- {build: LMY47X, tag: android-5.1.1_r2, version: Lollipop, devices: Nexus 9 (volantis), patch: ''}
+- {build: LMY47V, tag: android-5.1.1_r1, version: Lollipop, devices: 'Nexus 7 (flo/grouper), Nexus 10, Nexus Player', patch: ''}
+- {build: LMY47O, tag: android-5.1.0_r5, version: Lollipop, devices: 'Nexus 4, Nexus 7 (flo/deb)', patch: ''}
+- {build: LMY47M, tag: android-5.1.0_r4, version: Lollipop, devices: Nexus 6 (for T-Mobile only), patch: ''}
+- {build: LMY47I, tag: android-5.1.0_r3, version: Lollipop, devices: 'Nexus 5, Nexus 6', patch: ''}
+- {build: LMY47E, tag: android-5.1.0_r2, version: Lollipop, devices: Nexus 6, patch: ''}
+- {build: LMY47D, tag: android-5.1.0_r1, version: Lollipop, devices: 'Nexus 5, Nexus 6, Nexus 7 (grouper/tilapia), Nexus 10, Nexus Player', patch: ''}
+- {build: LRX22L, tag: android-5.0.2_r3, version: Lollipop, devices: Nexus 9 (volantis/volantisg), patch: ''}
+- {build: LRX22G, tag: android-5.0.2_r1, version: Lollipop, devices: 'Nexus 7 (flo/deb/grouper/tilapia), Nexus 10', patch: ''}
+- {build: LRX22C, tag: android-5.0.1_r1, version: Lollipop, devices: 'Nexus 4, Nexus 5, Nexus 6 (shamu), Nexus 7 (flo), Nexus 9 (volantis/volantisg), Nexus 10', patch: ''}
+- {build: LRX21V, tag: android-5.0.0_r7.0.1, version: Lollipop, devices: Nexus Player (fugu), patch: ''}
+- {build: LRX21T, tag: android-5.0.0_r6.0.1, version: Lollipop, devices: Nexus 4, patch: ''}
+- {build: LRX21R, tag: android-5.0.0_r5.1.0.1, version: Lollipop, devices: Nexus 9 (volantis), patch: ''}
+- {build: LRX21Q, tag: android-5.0.0_r5.0.1, version: Lollipop, devices: Nexus 9 (volantis), patch: ''}
+- {build: LRX21P, tag: android-5.0.0_r4.0.1, version: Lollipop, devices: 'Nexus 7 (flo/grouper), Nexus 10', patch: ''}
+- {build: LRX21O, tag: android-5.0.0_r3.0.1, version: Lollipop, devices: 'Nexus 5 (hammerhead), Nexus 6 (shamu)', patch: ''}
+- {build: LRX21M, tag: android-5.0.0_r2.0.1, version: Lollipop, devices: Nexus Player (fugu), patch: ''}
+- {build: LRX21L, tag: android-5.0.0_r1.0.1, version: Lollipop, devices: Nexus 9 (volantis), patch: ''}
+- {build: KTU84Q, tag: android-4.4.4_r2, version: KitKat, devices: 'Nexus 5 (hammerhead) (for 2Degrees/NZ, Telstra/AUS and India only)', patch: ''}
+- {build: KTU84P, tag: android-4.4.4_r1, version: KitKat, devices: 'Nexus 5, Nexus 7 (flo/deb/grouper/tilapia), Nexus 4, Nexus 10', patch: ''}
+- {build: KTU84M, tag: android-4.4.3_r1.1, version: KitKat, devices: Nexus 5 (hammerhead), patch: ''}
+- {build: KTU84L, tag: android-4.4.3_r1, version: KitKat, devices: 'Nexus 7 (flo/deb/grouper/tilapia), Nexus 4, Nexus 10', patch: ''}
+- {build: KVT49L, tag: android-4.4.2_r2, version: KitKat, devices: Nexus 7 (deb Verizon), patch: ''}
+- {build: KOT49H, tag: android-4.4.2_r1, version: KitKat, devices: 'Nexus 5, Nexus 7 (flo/deb/grouper/tilapia), Nexus 4, Nexus 10', patch: ''}
+- {build: KOT49E, tag: android-4.4.1_r1, version: KitKat, devices: 'Nexus 5, Nexus 7 (flo/deb/grouper/tilapia), Nexus 4, Nexus 10', patch: ''}
+- {build: KRT16S, tag: android-4.4_r1.2, version: KitKat, devices: 'Nexus 7 (flo/deb/grouper/tilapia), Nexus 4, Nexus 10', patch: ''}
+- {build: KRT16M, tag: android-4.4_r1, version: KitKat, devices: Nexus 5 (hammerhead), patch: ''}
+- {build: JLS36I, tag: android-4.3.1_r1, version: Jelly Bean, devices: Nexus 7 (deb), patch: ''}
+- {build: JLS36C, tag: android-4.3_r3, version: Jelly Bean, devices: Nexus 7 (deb), patch: ''}
+- {build: JSS15R, tag: android-4.3_r2.3, version: Jelly Bean, devices: Nexus 7 (flo), patch: ''}
+- {build: JSS15Q, tag: android-4.3_r2.2, version: Jelly Bean, devices: Nexus 7 (flo), patch: ''}
+- {build: JSS15J, tag: android-4.3_r2.1, version: Jelly Bean, devices: Nexus 7 (flo/deb), patch: ''}
+- {build: JSR78D, tag: android-4.3_r2, version: Jelly Bean, devices: Nexus 7 (deb), patch: ''}
+- {build: JWR66Y, tag: android-4.3_r1.1, version: Jelly Bean, devices: 'Galaxy Nexus, Nexus 7 (grouper/tilapia), Nexus 4, Nexus 10', patch: ''}
+- {build: JWR66V, tag: android-4.3_r1, version: Jelly Bean, devices: 'Galaxy Nexus, Nexus 7 (grouper/tilapia), Nexus 4, Nexus 10', patch: ''}
+- {build: JWR66N, tag: android-4.3_r0.9.1, version: Jelly Bean, devices: 'Galaxy Nexus, Nexus 7 (grouper/tilapia/flo), Nexus 4, Nexus 10', patch: ''}
+- {build: JWR66L, tag: android-4.3_r0.9, version: Jelly Bean, devices: Nexus 7, patch: ''}
+- {build: JDQ39E, tag: android-4.2.2_r1.2, version: Jelly Bean, devices: Nexus 4, patch: ''}
+- {build: JDQ39B, tag: android-4.2.2_r1.1, version: Jelly Bean, devices: Nexus 7, patch: ''}
+- {build: JDQ39, tag: android-4.2.2_r1, version: Jelly Bean, devices: 'Galaxy Nexus, Nexus 7, Nexus 4, Nexus 10', patch: ''}
+- {build: JOP40G, tag: android-4.2.1_r1.2, version: Jelly Bean, devices: Nexus 4, patch: ''}
+- {build: JOP40F, tag: android-4.2.1_r1.1, version: Jelly Bean, devices: Nexus 10, patch: ''}
+- {build: JOP40D, tag: android-4.2.1_r1, version: Jelly Bean, devices: 'Galaxy Nexus, Nexus 7, Nexus 4, Nexus 10', patch: ''}
+- {build: JOP40C, tag: android-4.2_r1, version: Jelly Bean, devices: 'Galaxy Nexus, Nexus 7, Nexus 4, Nexus 10', patch: ''}
+- {build: JZO54M, tag: android-4.1.2_r2.1, version: Jelly Bean, devices: '', patch: ''}
+- {build: JZO54L, tag: android-4.1.2_r2, version: Jelly Bean, devices: '', patch: ''}
+- {build: JZO54K, tag: android-4.1.2_r1, version: Jelly Bean, devices: 'Nexus S, Galaxy Nexus, Nexus 7', patch: ''}
+- {build: JRO03S, tag: android-4.1.1_r6.1, version: Jelly Bean, devices: Nexus 7, patch: ''}
+- {build: JRO03R, tag: android-4.1.1_r6, version: Jelly Bean, devices: Nexus S 4G, patch: ''}
+- {build: JRO03O, tag: android-4.1.1_r5, version: Jelly Bean, devices: Galaxy Nexus, patch: ''}
+- {build: JRO03L, tag: android-4.1.1_r4, version: Jelly Bean, devices: Nexus S, patch: ''}
+- {build: JRO03H, tag: android-4.1.1_r3, version: Jelly Bean, devices: '', patch: ''}
+- {build: JRO03E, tag: android-4.1.1_r2, version: Jelly Bean, devices: Nexus S, patch: ''}
+- {build: JRO03D, tag: android-4.1.1_r1.1, version: Jelly Bean, devices: Nexus 7, patch: ''}
+- {build: JRO03C, tag: android-4.1.1_r1, version: Jelly Bean, devices: Galaxy Nexus, patch: ''}
+- {build: IMM76L, tag: android-4.0.4_r2.1, version: Ice Cream Sandwich, devices: '', patch: ''}
+- {build: IMM76K, tag: android-4.0.4_r2, version: Ice Cream Sandwich, devices: Galaxy Nexus, patch: ''}
+- {build: IMM76I, tag: android-4.0.4_r1.2, version: Ice Cream Sandwich, devices: Galaxy Nexus, patch: ''}
+- {build: IMM76D, tag: android-4.0.4_r1.1, version: Ice Cream Sandwich, devices: 'Nexus S, Nexus S 4G, Galaxy Nexus', patch: ''}
+- {build: IMM76, tag: android-4.0.4_r1, version: Ice Cream Sandwich, devices: '', patch: ''}
+- {build: IML77, tag: android-4.0.3_r1.1, version: Ice Cream Sandwich, devices: '', patch: ''}
+- {build: IML74K, tag: android-4.0.3_r1, version: Ice Cream Sandwich, devices: Nexus S, patch: ''}
+- {build: ICL53F, tag: android-4.0.2_r1, version: Ice Cream Sandwich, devices: Galaxy Nexus, patch: ''}
+- {build: ITL41F, tag: android-4.0.1_r1.2, version: Ice Cream Sandwich, devices: Galaxy Nexus, patch: ''}
+- {build: ITL41D, tag: android-4.0.1_r1.1, version: Ice Cream Sandwich, devices: Galaxy Nexus, patch: ''}
+- {build: ITL41D, tag: android-4.0.1_r1, version: Ice Cream Sandwich, devices: Galaxy Nexus, patch: ''}
+- {build: GWK74, tag: android-2.3.7_r1, version: Gingerbread, devices: Nexus S 4G, patch: ''}
+- {build: GRK39F, tag: android-2.3.6_r1, version: Gingerbread, devices: 'Nexus One, Nexus S', patch: ''}
+- {build: GRK39C, tag: android-2.3.6_r0.9, version: Gingerbread, devices: Nexus S, patch: ''}
+- {build: GRJ90, tag: android-2.3.5_r1, version: Gingerbread, devices: Nexus S 4G, patch: ''}
+- {build: GRJ22, tag: android-2.3.4_r1, version: Gingerbread, devices: 'Nexus One, Nexus S, Nexus S 4G', patch: ''}
+- {build: GRJ06D, tag: android-2.3.4_r0.9, version: Gingerbread, devices: Nexus S 4G, patch: ''}
+- {build: GRI54, tag: android-2.3.3_r1.1, version: Gingerbread, devices: Nexus S, patch: ''}
+- {build: GRI40, tag: android-2.3.3_r1, version: Gingerbread, devices: 'Nexus One, Nexus S', patch: ''}
+- {build: GRH78C, tag: android-2.3.2_r1, version: Gingerbread, devices: Nexus S, patch: ''}
+- {build: GRH78, tag: android-2.3.1_r1, version: Gingerbread, devices: Nexus S, patch: ''}
+- {build: GRH55, tag: android-2.3_r1, version: Gingerbread, devices: 'Earliest Gingerbread version, Nexus S', patch: ''}
+- {build: FRK76C, tag: android-2.2.3_r2, version: Froyo, devices: '', patch: ''}
+- {build: FRK76, tag: android-2.2.3_r1, version: Froyo, devices: '', patch: ''}
+- {build: FRG83G, tag: android-2.2.2_r1, version: Froyo, devices: Nexus One, patch: ''}
+- {build: FRG83D, tag: android-2.2.1_r2, version: Froyo, devices: Nexus One, patch: ''}
+- {build: FRG83, tag: android-2.2.1_r1, version: Froyo, devices: Nexus One, patch: ''}
+- {build: FRG22D, tag: android-2.2_r1.3, version: Froyo, devices: '', patch: ''}
+- {build: FRG01B, tag: android-2.2_r1.2, version: Froyo, devices: '', patch: ''}
+- {build: FRF91, tag: android-2.2_r1.1, version: Froyo, devices: Nexus One, patch: ''}
+- {build: FRF85B, tag: android-2.2_r1, version: Froyo, devices: Nexus One, patch: ''}
+- {build: EPF21B, tag: android-2.1_r2.1p2, version: Eclair, devices: '', patch: ''}
+- {build: ESE81, tag: android-2.1_r2.1s, version: Eclair, devices: '', patch: ''}
+- {build: EPE54B, tag: android-2.1_r2.1p, version: Eclair, devices: Nexus One, patch: ''}
+- {build: ERE27, tag: android-2.1_r2, version: Eclair, devices: Nexus One, patch: ''}
+- {build: ERD79, tag: android-2.1_r1, version: Eclair, devices: Nexus One, patch: ''}
+- {build: ESD56, tag: android-2.0.1_r1, version: Eclair, devices: '', patch: ''}
+- {build: ESD20, tag: android-2.0_r1, version: Eclair, devices: '', patch: ''}
+- {build: DMD64, tag: android-1.6_r1.5, version: Donut, devices: '', patch: ''}
+- {build: DRD20, tag: android-1.6_r1.4, version: '', devices: '', patch: ''}
+- {build: DRD08, tag: android-1.6_r1.3, version: '', devices: '', patch: ''}
+- {build: DRC92, tag: android-1.6_r1.2, version: '', devices: '', patch: ''}
+honeycomb_builds:
+- {build: HRI39, tag: android-3.0_r1, notes: Earliest Honeycomb version}
+- {build: HRI66, tag: android-3.0_r1.1, notes: ''}
+- {build: HWI69, tag: android-3.0_r1.2, notes: ''}
+- {build: HRI83, tag: android-3.0_r1.3, notes: ''}
+- {build: HMJ37, tag: android-3.1_r1, notes: ''}
+- {build: HTJ85B, tag: android-3.2_r1, notes: ''}
+- {build: HTK55D, tag: android-3.2.1_r1, notes: ''}
+- {build: HTK75D, tag: android-3.2.1_r2, notes: ''}
+- {build: HLK75C, tag: android-3.2.2_r1, notes: ''}
+- {build: HLK75D, tag: android-3.2.2_r2, notes: ''}
+- {build: HLK75F, tag: android-3.2.4_r1, notes: ''}
+- {build: HLK75H, tag: android-3.2.6_r1, notes: Latest Honeycomb version}
