@@ -1,0 +1,2376 @@
+---
+metadata:
+  description: 'Android init: boot stages, event triggers in boot order, service classes, the .rc language
+    (service options and commands), the actions in system/core rootdir .rc files, and ueventd device rules'
+  credits:
+  - rickmark
+  sources:
+  - https://github.com/GrapheneOS/platform_art/tree/17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2
+  - https://github.com/GrapheneOS/platform_bootable_recovery/tree/e22a98009c3411d2abb521998a75b09aeb223ba1
+  - https://github.com/GrapheneOS/platform_frameworks_av/tree/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e
+  - https://github.com/GrapheneOS/platform_frameworks_base/tree/008444ab4b0b846a884dcbe6de97d8d5cd4e7451
+  - https://github.com/GrapheneOS/platform_frameworks_native/tree/593e3052380a5890d9c5fcefcda1e7275f6a2c01
+  - https://github.com/GrapheneOS/platform_packages_modules_Bluetooth/tree/7b79fed755a8431b61c86e899833e188a9999aba
+  - https://github.com/GrapheneOS/platform_packages_modules_ConfigInfrastructure/tree/1e8ea321c04d57cff55385fa507beeeb67e51b66
+  - https://github.com/GrapheneOS/platform_packages_modules_Connectivity/tree/0aadd7d299818ab59e0b8e231dd280e5bf214e2e
+  - https://github.com/GrapheneOS/platform_packages_modules_StatsD/tree/23b6a73e1dce8d5b801d9c4740c443e8011cc11a
+  - https://github.com/GrapheneOS/platform_packages_modules_Virtualization/tree/52a278e3355aeffb1bd87e355a17a76a75d228a6
+  - https://github.com/GrapheneOS/platform_packages_modules_adb/tree/9a91d7d1e4a70e449b87f7e4131b38869e92b5ef
+  - https://github.com/GrapheneOS/platform_system_core/tree/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a
+  - https://github.com/GrapheneOS/platform_system_extras/tree/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f
+  - https://github.com/GrapheneOS/platform_system_logging/tree/c9c510f8657ae7a57295409d3c24301122c4105b
+  - https://github.com/GrapheneOS/platform_system_netd/tree/478ae94cef5381723008fe4cbbb23fa0ed89abdf
+  - https://github.com/GrapheneOS/platform_system_update_engine/tree/84e8caedd50d942d657fcf1a94285a40d0461df6
+  - https://github.com/GrapheneOS/platform_system_vold/tree/acd816a6c5b84cc0db29a5d86bc4f70d1a7fa208
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/README.md
+  android_release: Android 17 QPR2 (26Q4-release branch)
+  source_note: AOSP code read from the newest upstream Google commit (committed by android-build-coastguard-worker@google.com)
+    beneath the GrapheneOS patches on the 17-qpr2 branch of GrapheneOS forks on GitHub. No GrapheneOS
+    commit was used. These commits were not compared with android.googlesource.com, and that they match
+    tag android-17.0.0_r2 exactly is not confirmed.
+  upstream_commits:
+    art:
+      fork: https://github.com/GrapheneOS/platform_art
+      commit: 17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/41793201'] into 26Q4-release.
+    bootable/recovery:
+      fork: https://github.com/GrapheneOS/platform_bootable_recovery
+      commit: e22a98009c3411d2abb521998a75b09aeb223ba1
+      subject: Snap for 16102614 from 9e66b277c7cb08657b12b323c69ac360990d12bc to 26Q4-release
+    frameworks/av:
+      fork: https://github.com/GrapheneOS/platform_frameworks_av
+      commit: 358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/41805166'] into 26Q4-release.
+    frameworks/base:
+      fork: https://github.com/GrapheneOS/platform_frameworks_base
+      commit: 008444ab4b0b846a884dcbe6de97d8d5cd4e7451
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/42173541', 'googleplex-android-review.googlesource.com/42552066',
+        'googleplex-android-review.googlesource.com/42604129'] into 26Q4-release.
+    frameworks/native:
+      fork: https://github.com/GrapheneOS/platform_frameworks_native
+      commit: 593e3052380a5890d9c5fcefcda1e7275f6a2c01
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/42592346'] into 26Q4-release.
+    packages/modules/Bluetooth:
+      fork: https://github.com/GrapheneOS/platform_packages_modules_Bluetooth
+      commit: 7b79fed755a8431b61c86e899833e188a9999aba
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/42089322'] into 26Q4-release.
+    packages/modules/ConfigInfrastructure:
+      fork: https://github.com/GrapheneOS/platform_packages_modules_ConfigInfrastructure
+      commit: 1e8ea321c04d57cff55385fa507beeeb67e51b66
+      subject: Snap for 16208812 from 64b0eb1e057b8b8b2d062b5d40657229fa015298 to 26Q4-release
+    packages/modules/Connectivity:
+      fork: https://github.com/GrapheneOS/platform_packages_modules_Connectivity
+      commit: 0aadd7d299818ab59e0b8e231dd280e5bf214e2e
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/42264031', 'googleplex-android-review.googlesource.com/42360023']
+        into 26Q4-release.
+    packages/modules/StatsD:
+      fork: https://github.com/GrapheneOS/platform_packages_modules_StatsD
+      commit: 23b6a73e1dce8d5b801d9c4740c443e8011cc11a
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/42056279'] into 26Q4-release.
+    packages/modules/Virtualization:
+      fork: https://github.com/GrapheneOS/platform_packages_modules_Virtualization
+      commit: 52a278e3355aeffb1bd87e355a17a76a75d228a6
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/42489367'] into 26Q4-release.
+    packages/modules/adb:
+      fork: https://github.com/GrapheneOS/platform_packages_modules_adb
+      commit: 9a91d7d1e4a70e449b87f7e4131b38869e92b5ef
+      subject: Snap for 16130228 from 44098f9c155bb2f40948e6286c316a02d95ba978 to 26Q4-release
+    system/core:
+      fork: https://github.com/GrapheneOS/platform_system_core
+      commit: f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a
+      subject: Snap for 16208812 from 9fae79f8b9315080e84b08b73f6a9666311edb43 to 26Q4-release
+    system/extras:
+      fork: https://github.com/GrapheneOS/platform_system_extras
+      commit: 7ea2595d8a2d0938bcb185f94a373f54b4d1d08f
+      subject: Snap for 16208812 from 0464f96aa6c4a29b122b62f3fa0f3525cf452414 to 26Q4-release
+    system/logging:
+      fork: https://github.com/GrapheneOS/platform_system_logging
+      commit: c9c510f8657ae7a57295409d3c24301122c4105b
+      subject: Snap for 15715829 from 2654a399157aa2a93c12a04c656a1d63b9f084b6 to 26Q4-release
+    system/netd:
+      fork: https://github.com/GrapheneOS/platform_system_netd
+      commit: 478ae94cef5381723008fe4cbbb23fa0ed89abdf
+      subject: Snap for 16180994 from 9154731344016c8d5dc12a6d2aacf1dcc63134fb to 26Q4-release
+    system/update_engine:
+      fork: https://github.com/GrapheneOS/platform_system_update_engine
+      commit: 84e8caedd50d942d657fcf1a94285a40d0461df6
+      subject: Snap for 16212802 from c12794be6c7e2c56b84ea0e104d21edf99b72974 to 26Q4-release
+    system/vold:
+      fork: https://github.com/GrapheneOS/platform_system_vold
+      commit: acd816a6c5b84cc0db29a5d86bc4f70d1a7fa208
+      subject: Snap for 16170734 from b937a0111ca770e8aae6c4ff83b38915801cac57 to 26Q4-release
+  collections:
+  - boot_stages
+  - triggers
+  - service_classes
+  - service_options
+  - commands
+  - actions
+  - ueventd_settings
+  - ueventd_subsystems
+  - ueventd_device_nodes
+  - ueventd_sysfs_attributes
+boot_stages:
+- name: first_stage
+  binary: /init (ramdisk) or /system/bin/init
+  description: Mounts /dev and /proc and the early-mount partitions that hold system code (system, vendor),
+    then moves the system mount to / on ramdisk devices
+- name: selinux_setup
+  binary: /system/bin/init selinux_setup
+  description: First stage execs /system/bin/init with the selinux_setup argument, which compiles if needed
+    and loads the SELinux policy
+- name: second_stage
+  binary: /system/bin/init second_stage
+  description: init execs itself again with the second_stage argument and runs the main boot from the
+    init.rc scripts
+triggers:
+  early-init:
+    builtin: true
+    description: The first in the sequence, triggered after cgroups has been configured but before ueventd's
+      coldboot is complete.
+    starts_services:
+    - ueventd
+    - init_dev_config
+    - apexd-bootstrap
+    - kcmdlinemodprobe
+    actions:
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init-debug.rc#L10
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L15
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L109
+    - https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/kcmdlinemodprobe/kcmdlinemodprobe.rc#L21
+    - https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/simpleperf/simpleperf.rc#L5
+  post-early-init:
+    builtin: true
+    description: Triggered after `early-init`. Generally used to wait for background services started
+      during `early-init` that must finish before entering the `init` phase.
+    actions:
+    - https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/kcmdlinemodprobe/kcmdlinemodprobe.rc#L24
+  init:
+    builtin: true
+    description: Triggered after coldboot and `post-early-init` is complete.
+    starts_services:
+    - logd
+    - lmkd
+    - servicemanager
+    - hwservicemanager
+    - vndservicemanager
+    - console
+    actions:
+    - https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L75
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L112
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1281
+  charger:
+    builtin: true
+    description: Triggered if `ro.bootmode == "charger"`.
+    starts_classes:
+    - charger
+    actions:
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1209
+  late-init:
+    builtin: true
+    description: Triggered if `ro.bootmode != "charger"`, or via healthd triggering a boot from charging
+      mode.
+    triggered_by:
+    - property:sys.boot_from_charger_mode=1
+    actions:
+    - https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/atrace/atrace.rc#L3
+    - https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/atrace/atrace.rc#L172
+    - https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/atrace/atrace.rc#L178
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L484
+  early-fs:
+    builtin: false
+    description: Start vold.
+    late_init_position: 1
+    triggered_by:
+    - late-init
+    starts_services:
+    - vold
+    actions:
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L517
+  fs:
+    builtin: false
+    description: Vold is up. Mount partitions not marked as first-stage or latemounted.
+    late_init_position: 2
+    triggered_by:
+    - late-init
+    actions:
+    - https://github.com/GrapheneOS/platform_system_logging/blob/c9c510f8657ae7a57295409d3c24301122c4105b/logd/logd.rc#L29
+  post-fs:
+    builtin: false
+    description: Configure anything dependent on early mounts.
+    late_init_position: 3
+    triggered_by:
+    - late-init
+    starts_services:
+    - rpmb_mock_init_desktop
+    - rpmb_mock_desktop
+    - rpmb_mock_init_system
+    - rpmb_mock_system
+    - rpmb_mock_init
+    - rpmb_mock
+    actions:
+    - https://github.com/GrapheneOS/platform_bootable_recovery/blob/e22a98009c3411d2abb521998a75b09aeb223ba1/recovery-refresh.rc#L1
+    - https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/atrace/atrace_userdebug.rc#L7
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/bootstat/bootstat.rc#L6
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L521
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L51
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L60
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L72
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L56
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.rc#L2
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.system.rc#L34
+  late-fs:
+    builtin: false
+    description: Mount partitions marked as latemounted.
+    late_init_position: 4
+    triggered_by:
+    - late-init
+    starts_services:
+    - storageproxyd_desktop
+    - storageproxyd_desktop_ext
+    - storageproxyd_system
+    starts_classes:
+    - early_hal
+    actions:
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L601
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L611
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L613
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L615
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L25
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L30
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L40
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L48
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.system.rc#L26
+  post-fs-data:
+    builtin: false
+    description: Mount and configure `/data`; set up encryption. `/metadata` is reformatted here if it
+      couldn't mount in first-stage init.
+    late_init_position: 5
+    triggered_by:
+    - late-init
+    starts_services:
+    - tombstoned
+    - logd-reinit
+    - casefolding_remover
+    - system_aconfigd_socket_service
+    - mainline_aconfigd_init
+    - mainline_aconfigd_socket_service
+    - derive_sdk
+    - derive_classpath
+    - art_boot
+    - odsign
+    - apexd-snapshotde
+    actions:
+    - https://github.com/GrapheneOS/platform_bootable_recovery/blob/e22a98009c3411d2abb521998a75b09aeb223ba1/recovery-persist.rc#L1
+    - https://github.com/GrapheneOS/platform_frameworks_base/blob/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/cmds/incidentd/incidentd.rc#L21
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/bootstat/bootstat.rc#L9
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/asan_extract.rc#L2
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L6
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zapts.rc#L1
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L65
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L78
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L71
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L79
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.rc#L7
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.system.rc#L56
+    - https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/boottime_tools/bootio/bootio.rc#L9
+    - https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/profcollectd/profcollectd.rc#L17
+    - https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/profcollectd/profcollectd.rc#L24
+    - https://github.com/GrapheneOS/platform_system_logging/blob/c9c510f8657ae7a57295409d3c24301122c4105b/logd/logtagd.rc#L4
+  load-bpf-programs:
+    builtin: false
+    late_init_position: 6
+    triggered_by:
+    - late-init
+    starts_services:
+    - bpfloader
+    - netd1shot
+    - netd
+    actions:
+    - https://github.com/GrapheneOS/platform_packages_modules_Connectivity/blob/0aadd7d299818ab59e0b8e231dd280e5bf214e2e/bpf/loader/netbpfload.rc#L40
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init-perfetto.rc#L6
+  zygote-start:
+    builtin: false
+    description: Start the zygote.
+    late_init_position: 7
+    triggered_by:
+    - late-init
+    starts_services:
+    - statsd
+    - zygote
+    - zygote_secondary
+    actions:
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1058
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1063
+  firmware_mounts_complete:
+    builtin: false
+    late_init_position: 8
+    triggered_by:
+    - late-init
+    actions:
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L480
+  early-boot:
+    builtin: false
+    description: After zygote has started.
+    late_init_position: 9
+    triggered_by:
+    - late-init
+    starts_services:
+    - rpmb_mock_init_wv_system
+    - rpmb_mock_wv_system
+    actions:
+    - https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/installd/installd.rc#L7
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.wv.system.rc#L26
+    - https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/kcmdlinectrl/kcmdlinectrl.rc#L17
+    - https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/mtectrl/mtectrl.rc#L36
+  boot:
+    builtin: false
+    description: After `early-boot` actions have completed.
+    late_init_position: 10
+    triggered_by:
+    - late-init
+    starts_classes:
+    - hal
+    - core
+    actions:
+    - https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/dumpstate/dumpstate.rc#L1
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1066
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1071
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1084
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1087
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1198
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L104
+  post-fs-data-checkpointed:
+    builtin: false
+    description: Triggered when vold has completed committing a checkpoint after an OTA update. Not triggered
+      if checkpointing is not needed or supported.
+    triggered_by:
+    - property:vold.checkpoint_committed=1
+  bpf-progs-loaded:
+    builtin: false
+    description: Starts things that want to start ASAP but need eBPF (incl. netd)
+    note: Listed in init/README.md, but no .rc file read here triggers it
+  nonencrypted:
+    builtin: false
+    note: no .rc file read here triggers it
+    starts_classes:
+    - main
+    - late_start
+    actions:
+    - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1202
+service_classes:
+  animation:
+    members:
+    - bootanim
+    - servicemanager
+    - surfaceflinger
+  charger:
+    class_stop_on:
+    - property:sys.boot_from_charger_mode=1
+    class_start_on:
+    - charger
+  core:
+    members:
+    - adbd
+    - art_boot
+    - artd
+    - artd_pre_reboot
+    - audioserver
+    - bootanim
+    - console
+    - cpustatsd
+    - dexopt_chroot_setup
+    - gpu
+    - mainline_aconfigd_bootstrap_init
+    - mainline_aconfigd_init
+    - mainline_aconfigd_socket_service
+    - misctrl
+    - servicemanager
+    - surfaceflinger
+    - ueventd
+    - vndservicemanager
+    - vold
+    class_start_on:
+    - boot
+  early_hal:
+    members:
+    - storageproxyd
+    class_start_on:
+    - late-fs
+  hal:
+    class_start_on:
+    - boot
+  late_start:
+    members:
+    - gatekeeperd
+    - llkd-0
+    - llkd-1
+    - logcatd
+    - native_serial
+    - profcollectd
+    - rss_hwm_reset
+    - update_engine
+    - usb_auth
+    - usbd
+    class_start_on:
+    - nonencrypted
+  main:
+    members:
+    - bootio
+    - bugreportd
+    - cameraserver
+    - clear-bcb
+    - composd
+    - drm
+    - dumpstate
+    - dumpstatez
+    - idmap2d
+    - incidentd
+    - installd
+    - media
+    - media.codeclist.generator
+    - media.swcodec
+    - media.transcoding
+    - media.tuner
+    - mediaextractor
+    - mediametrics
+    - microfuchsiad
+    - netd
+    - netd1shot
+    - profcollectctl_set_property
+    - rpmb_mock
+    - setup-bcb
+    - spiproxyd
+    - statsd
+    - storaged
+    - trusty-coverage-controller
+    - uncrypt
+    - zygote
+    - zygote_secondary
+    class_start_on:
+    - nonencrypted
+service_options:
+  capabilities:
+    syntax: capabilities [ <capability>* ]
+    description: 'Set capabilities when exec''ing this service. ''capability'' should be a Linux capability
+      without the "CAP_" prefix, like "NET_ADMIN" or "SETPCAP". See http://man7.org/linux/man-pages/man7/capabilities.7.html
+      for a list of Linux capabilities. If no capabilities are provided, then behaviour depends on the
+      user the service runs under: * if it''s root, then the service will run with all the capabitilies
+      (note: whether the service can actually use them is controlled by selinux); * otherwise all capabilities
+      will be dropped.'
+  class:
+    syntax: class <name> [ <name>* ]
+    description: Specify class names for the service. All services in a named class may be started or
+      stopped together. A service is in the class "default" if one is not specified via the class option.
+      Additional classnames beyond the (required) first one are used to group services. The `animation`
+      class should include all services necessary for both boot animation and shutdown animation. As these
+      services can be launched very early during bootup and can run until the last stage of shutdown,
+      access to /data partition is not guaranteed. These services can check files under /data but it should
+      not keep files opened and should work when /data is not available.
+  console:
+    syntax: console [<console>]
+    description: This service needs a console. The optional second parameter chooses a specific console
+      instead of the default. The default "/dev/console" can be changed by setting the "androidboot.console"
+      kernel parameter. In all cases the leading "/dev/" should be omitted, so "/dev/tty0" would be specified
+      as just "console tty0". This option connects stdin, stdout, and stderr to the console. It is mutually
+      exclusive with the stdio_to_kmsg option, which only connects stdout and stderr to kmsg.
+  critical:
+    syntax: critical [window=<fatal crash window mins>] [target=<fatal reboot target>]
+    description: This is a device-critical service. If it exits more than four times in _fatal crash window
+      mins_ minutes or before boot completes, the device will reboot into _fatal reboot target_. The default
+      value of _fatal crash window mins_ is 4, and default value of _fatal reboot target_ is 'bootloader'.
+      Setting _fatal crash window mins_ to special value `off` cancels the critical nature of the service.
+      For tests, the fatal reboot can be skipped by setting property `init.svc_debug.no_fatal.<service-name>`
+      to `true` for specified critical service.
+  disabled:
+    syntax: disabled
+    description: This service will not automatically start with its class. It must be explicitly started
+      by name or by interface name.
+  enter_namespace:
+    syntax: enter_namespace <type> <path>
+    description: Enters the namespace of type _type_ located at _path_. Only network namespaces are supported
+      with _type_ set to "net". Note that only one namespace of a given _type_ may be entered.
+  file:
+    syntax: file <path> <type>
+    description: Open a file path and pass its fd to the launched process. _type_ must be "r", "w" or
+      "rw". For native executables see libcutils android_get_control_file().
+  gentle_kill:
+    syntax: gentle_kill
+    description: This service will be sent SIGTERM instead of SIGKILL when stopped. After a 200 ms timeout,
+      it will be sent SIGKILL.
+  group:
+    syntax: group <groupname> [ <groupname>* ]
+    description: Change to 'groupname' before exec'ing this service. Additional groupnames beyond the
+      (required) first one are used to set the supplemental groups of the process (via setgroups()). Currently
+      defaults to root. (??? probably should default to nobody)
+  interface:
+    syntax: interface <interface name> <instance name>
+    description: Associates this service with a list of the AIDL or HIDL services that it provides. The
+      interface name must be a fully-qualified name and not a value name. For instance, this is used to
+      allow servicemanager or hwservicemanager to lazily start services. When multiple interfaces are
+      served, this tag should be used multiple times. An example of an entry for a HIDL interface is `interface
+      vendor.foo.bar@1.0::IBaz default`. For an AIDL interface, use `interface aidl <instance name>`.
+      The instance name for an AIDL interface is whatever is registered with servicemanager, and these
+      can be listed with `adb shell dumpsys -l`.
+  ioprio:
+    syntax: ioprio <class> <priority>
+    description: Sets the IO priority and IO priority class for this service via the SYS_ioprio_set syscall.
+      _class_ must be one of "rt", "be", or "idle". _priority_ must be an integer in the range 0 - 7.
+  keycodes:
+    syntax: keycodes <keycode> [ <keycode>* ]
+    description: Sets the keycodes that will trigger this service. If all of the keys corresponding to
+      the passed keycodes are pressed at once, the service will start. This is typically used to start
+      the bugreport service.
+  memcg.limit_in_bytes:
+    syntax: memcg.limit_in_bytes <value>` and `memcg.limit_percent <value>
+    description: Sets the child's memory.limit_in_bytes to the minimum of `limit_in_bytes` bytes and `limit_percent`
+      which is interpreted as a percentage of the size of the device's physical memory (only if memcg
+      is mounted). Values must be equal or greater than 0.
+  memcg.limit_property:
+    syntax: memcg.limit_property <value>
+    description: Sets the child's memory.limit_in_bytes to the value of the specified property (only if
+      memcg is mounted). This property will override the values specified via `memcg.limit_in_bytes` and
+      `memcg.limit_percent`.
+  memcg.soft_limit_in_bytes:
+    syntax: memcg.soft_limit_in_bytes <value>
+    description: Sets the child's memory.soft_limit_in_bytes to the specified value (only if memcg is
+      mounted), which must be equal or greater than 0.
+  memcg.swappiness:
+    syntax: memcg.swappiness <value>
+    description: (This action has been removed and is a no-op.)
+  namespace:
+    syntax: namespace <pid|mnt>
+    description: Enter a new PID or mount namespace when forking the service.
+  oneshot:
+    syntax: oneshot
+    description: Do not restart the service when it exits.
+  onrestart:
+    syntax: onrestart
+    description: Execute a Command (see below) when service restarts.
+  oom_score_adjust:
+    syntax: oom_score_adjust <value>
+    description: Sets the child's /proc/self/oom_score_adj to the specified value, which must range from
+      -1000 to 1000.
+  override:
+    syntax: override
+    description: Indicates that this service definition is meant to override a previous definition for
+      a service with the same name. This is typically meant for services on /odm to override those defined
+      on /vendor. The last service definition that init parses with this keyword is the service definition
+      will use for this service. Pay close attention to the order in which init.rc files are parsed, since
+      it has some peculiarities for backwards compatibility reasons. The 'imports' section of this file
+      has more details on the order.
+  priority:
+    syntax: priority <priority>
+    description: Scheduling priority of the service process. This value has to be in range -20 to 19.
+      Default priority is 0. Priority is set via setpriority().
+  reboot_on_failure:
+    syntax: reboot_on_failure <target>
+    description: If this process cannot be started or if the process terminates with an exit code other
+      than CLD_EXITED or an status other than '0', reboot the system with the target specified in _target_.
+      _target_ takes the same format as the parameter to sys.powerctl. This is particularly intended to
+      be used with the `exec_start` builtin for any must-have checks during boot.
+  restart_period:
+    syntax: restart_period <seconds>
+    description: If a non-oneshot service exits, it will be restarted at its previous start time plus
+      this period. The default value is 5s. This can be used to implement periodic services together with
+      the `timeout_period` command below. For example, it may be set to 3600 to indicate that the service
+      should run every hour or 86400 to indicate that the service should run every day. This can be set
+      to a value shorter than 5s for example 0, but the minimum 5s delay is enforced if the restart was
+      due to a crash. This is to rate limit persistentally crashing services. In other words, `<seconds>`
+      smaller than 5 is respected only when the service exits deliverately and successfully (i.e. by calling
+      exit(0)).
+  rlimit:
+    syntax: rlimit <resource> <cur> <max>
+    description: This applies the given rlimit to the service. rlimits are inherited by child processes,
+      so this effectively applies the given rlimit to the process tree started by this service. It is
+      parsed similarly to the setrlimit command specified below.
+  seclabel:
+    syntax: seclabel <seclabel>
+    description: Change to 'seclabel' before exec'ing this service. Primarily for use by services run
+      from the rootfs, e.g. ueventd, adbd. Services on the system partition can instead use policy-defined
+      transitions based on their file security context. If not specified and no transition is defined
+      in policy, defaults to the init context.
+  setenv:
+    syntax: setenv <name> <value>
+    description: Set the environment variable _name_ to _value_ in the launched process. Properties are
+      expanded within _value_.
+  shared_kallsyms:
+    syntax: shared_kallsyms
+    description: If set, init will behave as if the service specified "file /proc/kallsyms r", except
+      the service will receive a duplicate of a single fd that init saved during early second_stage. This
+      fd retains address visibility even after the systemwide kptr_restrict sysctl is set to its steady
+      state on Android. The ability to read from this fd is still constrained by selinux permissions,
+      which need to be granted separately and are gated by a neverallow. Because of performance gotchas
+      of concurrent use of this shared fd, all uses need to coordinate via provisional flock(LOCK_EX)
+      locks on separately opened /proc/kallsyms fds (since locking requires distinct open file descriptions).
+  shutdown:
+    syntax: shutdown <shutdown_behavior>
+    description: Set shutdown behavior of the service process. When this is not specified, the service
+      is killed during shutdown process by using SIGTERM and SIGKILL. The service with shutdown_behavior
+      of "critical" is not killed during shutdown until shutdown times out. When shutdown times out, even
+      services tagged with "shutdown critical" will be killed. When the service tagged with "shutdown
+      critical" is not running when shut down starts, it will be started.
+  sigstop:
+    syntax: sigstop
+    description: Send SIGSTOP to the service immediately before exec is called. This is intended for debugging.
+      See the below section on debugging for how this can be used.
+  socket:
+    syntax: socket <name> <type> <perm> [ <user> [ <group> [ <seclabel> ] ] ]
+    description: Create a UNIX domain socket named /dev/socket/_name_ and pass its fd to the launched
+      process. The socket is created synchronously when the service starts. _type_ must be "dgram", "stream"
+      or "seqpacket". _type_ may end with "+passcred" to enable SO_PASSCRED on the socket or "+listen"
+      to synchronously make it a listening socket. User and group default to 0. 'seclabel' is the SELinux
+      security context for the socket. It defaults to the service security context, as specified by seclabel
+      or computed based on the service executable file security context. For native executables see libcutils
+      android_get_control_socket().
+  stdio_to_kmsg:
+    syntax: stdio_to_kmsg
+    description: Redirect stdout and stderr to /dev/kmsg_debug. This is useful for services that do not
+      use native Android logging during early boot and whose logs messages we want to capture. This is
+      only enabled when /dev/kmsg_debug is enabled, which is only enabled on userdebug and eng builds.
+      This is mutually exclusive with the console option, which additionally connects stdin to the given
+      console.
+  task_profiles:
+    syntax: task_profiles <profile> [ <profile>* ]
+    description: Set task profiles. Before Android U, the profiles are applied to the main thread of the
+      service. For Android U and later, the profiles are applied to the entire service process. This is
+      designed to replace the use of writepid option for moving a process into a cgroup.
+  timeout_period:
+    syntax: timeout_period <seconds>
+    description: Provide a timeout after which point the service will be killed. The oneshot keyword is
+      respected here, so oneshot services do not automatically restart, however all other services will.
+      This is particularly useful for creating a periodic service combined with the restart_period option
+      described above.
+  updatable:
+    syntax: updatable
+    description: Mark that the service can be overridden (via the 'override' option) later in the boot
+      sequence by APEXes. When a service with updatable option is started before APEXes are all activated,
+      the execution is delayed until the activation is finished. A service that is not marked as updatable
+      cannot be overridden by APEXes.
+  user:
+    syntax: user <username>
+    description: Change to 'username' before exec'ing this service. Currently defaults to root. (??? probably
+      should default to nobody) As of Android M, processes should use this option even if they require
+      Linux capabilities. Previously, to acquire Linux capabilities, a process would need to run as root,
+      request the capabilities, then drop to its desired uid. There is a new mechanism through fs_config
+      that allows device manufacturers to add Linux capabilities to specific binaries on a file system
+      that should be used instead. This mechanism is described on <http://source.android.com/devices/tech/config/filesystem.html>.
+      When using this new mechanism, processes can use the user option to select their desired uid without
+      ever running as root. As of Android O, processes can also request capabilities directly in their
+      .rc files. See the "capabilities" option above.
+  writepid:
+    syntax: writepid <file> [ <file>* ]
+    description: Write the child's pid to the given files when it forks. Meant for cgroup/cpuset usage.
+      If no files under /dev/cpuset/ are specified, but the system property 'ro.cpuset.default' is set
+      to a non-empty cpuset name (e.g. '/foreground'), then the pid is written to file /dev/cpuset/_cpuset_name_/tasks.
+      The use of this option for moving a process into a cgroup is obsolete. Please use task_profiles
+      option instead.
+commands:
+  bootchart:
+    syntax: bootchart [start|stop]
+    description: 'Start/stop bootcharting. These are present in the default init.rc files. Bootcharting
+      is active only when one of the following is enabled: - early-init: add `androidboot.bootchart.enabled=1`
+      to the kernel command line. For example: $ fastboot boot boot.img --cmdline="androidboot.bootchart.enabled=1"
+      - post-fs-data: create the file `/data/bootchart/enabled` Otherwise bootchart start/stop are no-ops.'
+  chmod:
+    syntax: chmod <octal-mode> <path>
+    description: Change file access permissions.
+  chown:
+    syntax: chown <owner> <group> <path>
+    description: Change file owner and group.
+  class_start:
+    syntax: class_start <serviceclass>
+    description: Start all services of the specified class if they are not already running. See the start
+      entry for more information on starting services.
+  class_stop:
+    syntax: class_stop <serviceclass>
+    description: Stop and disable all services of the specified class if they are currently running.
+  class_reset:
+    syntax: class_reset <serviceclass>
+    description: Stop all services of the specified class if they are currently running, without disabling
+      them. They can be restarted later using `class_start`.
+  class_restart:
+    syntax: class_restart [--only-enabled] <serviceclass>
+    description: Restarts all services of the specified class. If `--only-enabled` is specified, then
+      disabled services are skipped.
+  copy:
+    syntax: copy <src> <dst>
+    description: Copies a file. Similar to write, but useful for binary/large amounts of data. Regarding
+      to the src file, copying from symbolic link file and world-writable or group-writable files are
+      not allowed. Regarding to the dst file, the default mode created is 0600 if it does not exist. And
+      it will be truncated if dst file is a normal regular file and already exists.
+  copy_per_line:
+    syntax: copy_per_line <src> <dst>
+    description: Copies a file line by line. Similar to copy, but useful for dst is a sysfs node that
+      doesn't handle multiple lines of data.
+  domainname:
+    syntax: domainname <name>
+    description: Set the domain name.
+  enable:
+    syntax: enable <servicename>
+    description: Turns a disabled service into an enabled one as if the service did not specify disabled.
+      If the service is supposed to be running, it will be started now. Typically used when the bootloader
+      sets a variable that indicates a specific service should be started when needed. E.g.
+  exec:
+    syntax: exec [ <seclabel> [ <user> [ <group>* ] ] ] -- <command> [ <argument>* ]
+    description: Fork and execute command with the given arguments. The command starts after "--" so that
+      an optional security context, user, and supplementary groups can be provided. No other commands
+      will be run until this one finishes. _seclabel_ can be a - to denote default. Properties are expanded
+      within _argument_. Init halts executing commands until the forked process exits.
+  exec_background:
+    syntax: exec_background [ <seclabel> [ <user> [ <group>* ] ] ] -- <command> [ <argument>* ]
+    description: Fork and execute command with the given arguments. This is handled similarly to the `exec`
+      command. The difference is that init does not halt executing commands until the process exits for
+      `exec_background`.
+  exec_start:
+    syntax: exec_start <service>
+    description: Start a given service and halt the processing of additional init commands until it returns.
+      The command functions similarly to the `exec` command, but uses an existing service definition in
+      place of the exec argument vector.
+  export:
+    syntax: export <name> <value>
+    description: Set the environment variable _name_ equal to _value_ in the global environment (which
+      will be inherited by all processes started after this command is executed)
+  hostname:
+    syntax: hostname <name>
+    description: Set the host name.
+  ifup:
+    syntax: ifup <interface>
+    description: Bring the network interface _interface_ online.
+  insmod:
+    syntax: insmod [-f] <path> [<options>]
+    description: 'Install the module at _path_ with the specified options. -f: force installation of the
+      module even if the version of the running kernel and the version of the kernel for which the module
+      was compiled do not match.'
+  interface_start:
+    syntax: interface_start <name>
+    description: Find the service that provides the interface _name_ if it exists and run the `start`,
+      `restart`, or `stop` commands on it respectively. _name_ may be either a fully qualified HIDL name,
+      in which case it is specified as `<interface>/<instance>`, or an AIDL name, in which case it is
+      specified as `aidl/<interface>` for example `android.hardware.secure_element@1.1::ISecureElement/eSE1`
+      or `aidl/aidl_lazy_test_1`.
+  interface_restart:
+    syntax: interface_restart <name>
+    description: Find the service that provides the interface _name_ if it exists and run the `start`,
+      `restart`, or `stop` commands on it respectively. _name_ may be either a fully qualified HIDL name,
+      in which case it is specified as `<interface>/<instance>`, or an AIDL name, in which case it is
+      specified as `aidl/<interface>` for example `android.hardware.secure_element@1.1::ISecureElement/eSE1`
+      or `aidl/aidl_lazy_test_1`.
+  interface_stop:
+    syntax: interface_stop <name>
+    description: Find the service that provides the interface _name_ if it exists and run the `start`,
+      `restart`, or `stop` commands on it respectively. _name_ may be either a fully qualified HIDL name,
+      in which case it is specified as `<interface>/<instance>`, or an AIDL name, in which case it is
+      specified as `aidl/<interface>` for example `android.hardware.secure_element@1.1::ISecureElement/eSE1`
+      or `aidl/aidl_lazy_test_1`.
+  load_exports:
+    syntax: load_exports <path>
+    description: Open the file at _path_ and export global environment variables declared there. Each
+      line must be in the format `export <name> <value>`, as described above.
+  load_system_props:
+    syntax: load_system_props
+    description: (This action is deprecated and no-op.)
+  load_persist_props:
+    syntax: load_persist_props
+    description: Loads persistent properties when /data has been decrypted. This is included in the default
+      init.rc.
+  loglevel:
+    syntax: loglevel <level>
+    description: 'Sets init''s log level to the specified value. _level_ accepts exact lowercase strings
+      or integers: `debug` (7), `info` (6), `warning`/`warn` (5, 4), `error` (3), or `fatal` (2, 1, 0).
+      The numeric values correspond to the kernel log levels, but this command does not affect the kernel
+      log level. Use the `write` command to write to `/proc/sys/kernel/printk` to change that. Properties
+      are expanded within _level_.'
+  mark_post_data:
+    syntax: mark_post_data
+    description: (This action is deprecated and no-op.)
+  mkdir:
+    syntax: mkdir <path> [<mode>] [<owner>] [<group>] [encryption=<action>] [key=<key>]
+    description: 'Create a directory at _path_, optionally with the given mode, owner, and group. If not
+      provided, the directory is created with permissions 755 and owned by the root user and root group.
+      If provided, the mode, owner and group will be updated if the directory exists already. If the directory
+      does not exist, it will receive the security context from the current SELinux policy or its parent
+      if not specified in the policy. If the directory exists, its security context will not be changed
+      (even if different from the policy). _action_ can be one of: * `None`: take no encryption action;
+      directory will be encrypted if parent is. * `Require`: encrypt directory, abort boot process if
+      encryption fails * `Attempt`: try to set an encryption policy, but continue if it fails * `DeleteIfNecessary`:
+      recursively delete directory if necessary to set encryption policy. _key_ can be one of: * `ref`:
+      use the systemwide DE key * `per_boot_ref`: use the key freshly generated on each boot.'
+  mount_all:
+    syntax: mount_all [ <fstab> ] [--<option>]
+    description: Calls fs_mgr_mount_all on the given fs_mgr-format fstab with optional options "early"
+      and "late". With "--early" set, the init executable will skip mounting entries with "latemount"
+      flag and triggering fs encryption state event. With "--late" set, init executable will only mount
+      entries with "latemount" flag. By default, no option is set, and mount_all will process all entries
+      in the given fstab. If the fstab parameter is not specified, fstab.${ro.boot.fstab_suffix}, fstab.${ro.hardware}
+      or fstab.${ro.hardware.platform} will be scanned for under /odm/etc, /vendor/etc, or / at runtime,
+      in that order.
+  mount:
+    syntax: mount <type> <device> <dir> [ <flag>* ] [<options>]
+    description: Attempt to mount the named device at the directory _dir_ _flag_s include "ro", "rw",
+      "remount", "noatime", ... _options_ include "barrier=1", "noauto_da_alloc", "discard", ... as a
+      comma separated string, e.g. barrier=1,noauto_da_alloc
+  perform_apex_config:
+    syntax: perform_apex_config
+    description: Performs tasks after APEXes are mounted. For example, creates data directories for the
+      mounted APEXes, parses config file(s) from them, and updates linker configurations. Intended to
+      be used only once when apexd notifies the mount event by setting `apexd.status` to ready.
+  restart:
+    syntax: restart [--only-if-running] <service>
+    description: Stops and restarts a running service, does nothing if the service is currently restarting,
+      otherwise, it just starts the service. If "--only-if-running" is specified, the service is only
+      restarted if it is already running.
+  restorecon:
+    syntax: restorecon <path> [ <path>* ]
+    description: Restore the file named by _path_ to the security context specified in the file_contexts
+      configuration. Not required for directories created by the init.rc as these are automatically labeled
+      correctly by init.
+  restorecon_recursive:
+    syntax: restorecon_recursive <path> [ <path>* ]
+    description: Recursively restore the directory tree named by _path_ to the security contexts specified
+      in the file_contexts configuration.
+  rm:
+    syntax: rm <path>
+    description: Calls unlink(2) on the given path. You might want to use "exec -- rm ..." instead (provided
+      the system partition is already mounted).
+  rmdir:
+    syntax: rmdir <path>
+    description: Calls rmdir(2) on the given path.
+  readahead:
+    syntax: readahead <file|dir> [--fully]
+    description: Calls readahead(2) on the file or files within given directory. Use option --fully to
+      read the full file content.
+  setprop:
+    syntax: setprop <name> <value>
+    description: Set system property _name_ to _value_. Properties are expanded within _value_.
+  setrlimit:
+    syntax: setrlimit <resource> <cur> <max>
+    description: Set the rlimit for a resource. This applies to all processes launched after the limit
+      is set. It is intended to be set early in init and applied globally. _resource_ is best specified
+      using its text representation ('cpu', 'rtio', etc or 'RLIM_CPU', 'RLIM_RTIO', etc). It also may
+      be specified as the int value that the resource enum corresponds to. _cur_ and _max_ can be 'unlimited'
+      or '-1' to indicate an infinite rlimit.
+  start:
+    syntax: start <service>
+    description: Start a service running if it is not already running. Note that this is _not_ synchronous,
+      and even if it were, there is no guarantee that the operating system's scheduler will execute the
+      service sufficiently to guarantee anything about the service's status. See the `exec_start` command
+      for a synchronous version of `start`.
+  stop:
+    syntax: stop <service>
+    description: Stop a service from running if it is currently running.
+  swapon_all:
+    syntax: swapon_all [ <fstab> ]
+    description: Calls fs_mgr_swapon_all on the given fstab file. If the fstab parameter is not specified,
+      fstab.${ro.boot.fstab_suffix}, fstab.${ro.hardware} or fstab.${ro.hardware.platform} will be scanned
+      for under /odm/etc, /vendor/etc, or / at runtime, in that order.
+  swapoff:
+    syntax: swapoff <path>
+    description: Stops swapping to the file or block device specified by path.
+  symlink:
+    syntax: symlink <target> <path>
+    description: Create a symbolic link at _path_ with the value _target_
+  sysclktz:
+    syntax: sysclktz <minutes_west_of_gmt>
+    description: Set the system clock base (0 if system clock ticks in GMT)
+  trigger:
+    syntax: trigger <event>
+    description: Trigger an event. Used to queue an action from another action.
+  umount:
+    syntax: umount <path>
+    description: Unmount the filesystem mounted at that path.
+  umount_all:
+    syntax: umount_all [ <fstab> ]
+    description: Calls fs_mgr_umount_all on the given fstab file. If the fstab parameter is not specified,
+      fstab.${ro.boot.fstab_suffix}, fstab.${ro.hardware} or fstab.${ro.hardware.platform} will be scanned
+      for under /odm/etc, /vendor/etc, or / at runtime, in that order.
+  verity_update_state:
+    syntax: verity_update_state
+    description: Internal implementation detail used to update dm-verity state and set the partition._mount-point_.verified
+      properties used by adb remount because fs_mgr can't set them directly itself. This is required since
+      Android 12, because CtsNativeVerifiedBootTestCases will read property "partition.${partition}.verified.hash_alg"
+      to check that sha1 is not used. See https://r.android.com/1546980 for more details.
+  wait:
+    syntax: wait <path> [ <timeout> ]
+    description: Poll for the existence of the given file and return when found, or the timeout has been
+      reached. If timeout is not specified it currently defaults to five seconds. The timeout value can
+      be fractional seconds, specified in floating point notation.
+  wait_for_prop:
+    syntax: wait_for_prop <name> <value>
+    description: Wait for system property _name_ to be _value_. Properties are expanded within _value_.
+      If property _name_ is already set to _value_, continue immediately.
+  write:
+    syntax: write <path> <content>
+    description: Open the file at _path_ and write a string to it with write(2). If the file does not
+      exist, it will be created. If it does exist, it will be truncated. Properties are expanded within
+      _content_.
+actions:
+- trigger: post-fs-data
+  file: system/core/rootdir/asan_extract.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/asan_extract.rc#L2
+  commands:
+  - exec - system system -- /system/bin/asan_extract
+- trigger: property:persist.mmc.max_read_speed=*
+  file: system/core/rootdir/init-debug.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init-debug.rc#L1
+  commands:
+  - write /sys/block/mmcblk0/max_read_speed ${persist.mmc.max_read_speed}
+- trigger: property:persist.mmc.max_write_speed=*
+  file: system/core/rootdir/init-debug.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init-debug.rc#L4
+  commands:
+  - write /sys/block/mmcblk0/max_write_speed ${persist.mmc.max_write_speed}
+- trigger: property:persist.mmc.cache_size=*
+  file: system/core/rootdir/init-debug.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init-debug.rc#L7
+  commands:
+  - write /sys/block/mmcblk0/cache_size ${persist.mmc.cache_size}
+- trigger: early-init && property:ro.product.debugfs_restrictions.enabled=true
+  file: system/core/rootdir/init-debug.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init-debug.rc#L10
+  commands:
+  - mount debugfs debugfs /sys/kernel/debug
+  - chmod 0755 /sys/kernel/debug
+- trigger: property:sys.boot_completed=1 && property:ro.product.debugfs_restrictions.enabled=true && property:persist.dbg.keep_debugfs_mounted=
+  file: system/core/rootdir/init-debug.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init-debug.rc#L14
+  commands:
+  - umount /sys/kernel/debug
+- trigger: load-bpf-programs
+  file: system/core/rootdir/init-perfetto.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init-perfetto.rc#L6
+  commands:
+  - write /proc/sys/kernel/perf_event_paranoid -1
+  - setprop sys.init.perf_lsm_hooks 1
+- trigger: property:security.perf_harden=0
+  file: system/core/rootdir/init-perfetto.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init-perfetto.rc#L13
+  commands:
+  - write /proc/sys/kernel/perf_event_max_sample_rate ${debug.perf_event_max_sample_rate:-100000}
+  - write /proc/sys/kernel/perf_cpu_time_max_percent ${debug.perf_cpu_time_max_percent:-25}
+  - write /proc/sys/kernel/perf_event_mlock_kb ${debug.perf_event_mlock_kb:-516}
+- trigger: property:security.perf_harden=1
+  file: system/core/rootdir/init-perfetto.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init-perfetto.rc#L19
+  commands:
+  - write /proc/sys/kernel/perf_event_max_sample_rate 100000
+  - write /proc/sys/kernel/perf_cpu_time_max_percent 25
+  - write /proc/sys/kernel/perf_event_mlock_kb 516
+- trigger: property:security.lower_kptr_restrict=1
+  file: system/core/rootdir/init-perfetto.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init-perfetto.rc#L26
+  commands:
+  - write /proc/sys/kernel/kptr_restrict 0
+- trigger: property:security.lower_kptr_restrict=0
+  file: system/core/rootdir/init-perfetto.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init-perfetto.rc#L29
+  commands:
+  - write /proc/sys/kernel/kptr_restrict 2
+- trigger: early-init
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L15
+  commands:
+  - mkdir /dev/bootchart 0755 root root
+  - bootchart start
+  - write /proc/sys/kernel/sysrq 0
+  - write /proc/sys/kernel/modprobe \n
+  - restorecon /adb_keys
+  - restorecon /postinstall
+  - chown root system /dev/memcg/memory.pressure_level
+  - chmod 0040 /dev/memcg/memory.pressure_level
+  - mkdir /dev/memcg/apps/ 0755 system system
+  - mkdir /dev/memcg/system 0550 system system
+  - mkdir /dev/net 0755 root root
+  - symlink ../tun /dev/net/tun
+  - setrlimit nice 40 40
+  - setrlimit nofile 32768 524288
+  - setrlimit memlock 65536 65536
+  - mkdir /linkerconfig/bootstrap 0755
+  - mkdir /linkerconfig/default 0755
+  - write /sys/module/dm_bufio/parameters/max_age_seconds 86400
+  - write /sys/module/dm_verity/parameters/prefetch_cluster 0
+  - write /linkerconfig/bootstrap/ld.config.txt \#
+  - write /linkerconfig/default/ld.config.txt \#
+  - chmod 644 /linkerconfig/bootstrap/ld.config.txt
+  - chmod 644 /linkerconfig/default/ld.config.txt
+  - mount none /linkerconfig/bootstrap /linkerconfig bind rec
+  - start ueventd
+  - mount tracefs tracefs /sys/kernel/tracing gid=3012
+  - exec_start init_dev_config
+  - restorecon /metadata
+  - exec_start apexd-bootstrap
+  - perform_apex_config
+  - mkdir /dev/sys 0755 system system
+  - mkdir /dev/sys/fs 0755 system system
+  - mkdir /dev/sys/block 0755 system system
+  - mkdir /dev/fscklogs 0770 root system
+  - mount tmpfs tmpfs /tmp
+  - restorecon /tmp
+  - chown shell shell /tmp
+  - chmod 0771 /tmp
+- trigger: early-init && property:ro.boot.bootchart.enabled=
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L109
+  commands:
+  - rmdir /dev/bootchart
+- trigger: init
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L112
+  commands:
+  - sysclktz 0
+  - copy /proc/cmdline /dev/urandom
+  - copy /proc/bootconfig /dev/urandom
+  - symlink /proc/self/fd/0 /dev/stdin
+  - symlink /proc/self/fd/1 /dev/stdout
+  - symlink /proc/self/fd/2 /dev/stderr
+  - mkdir /dev/socket/ot-daemon 0770 thread_network thread_network
+  - mkdir /dev/cpuctl/foreground
+  - mkdir /dev/cpuctl/background
+  - mkdir /dev/cpuctl/top-app
+  - mkdir /dev/cpuctl/rt
+  - mkdir /dev/cpuctl/system
+  - mkdir /dev/cpuctl/system-background
+  - mkdir /dev/cpuctl/dex2oat
+  - mkdir /dev/cpuctl/foreground_window
+  - chown system system /dev/cpuctl
+  - chown system system /dev/cpuctl/foreground
+  - chown system system /dev/cpuctl/foreground_window
+  - chown system system /dev/cpuctl/background
+  - chown system system /dev/cpuctl/top-app
+  - chown system system /dev/cpuctl/rt
+  - chown system system /dev/cpuctl/system
+  - chown system system /dev/cpuctl/system-background
+  - chown system system /dev/cpuctl/dex2oat
+  - chown system system /dev/cpuctl/tasks
+  - chown system system /dev/cpuctl/foreground/tasks
+  - chown system system /dev/cpuctl/foreground_window/tasks
+  - chown system system /dev/cpuctl/background/tasks
+  - chown system system /dev/cpuctl/top-app/tasks
+  - chown system system /dev/cpuctl/rt/tasks
+  - chown system system /dev/cpuctl/system/tasks
+  - chown system system /dev/cpuctl/system-background/tasks
+  - chown system system /dev/cpuctl/dex2oat/tasks
+  - chown system system /dev/cpuctl/cgroup.procs
+  - chown system system /dev/cpuctl/foreground/cgroup.procs
+  - chown system system /dev/cpuctl/foreground_window/cgroup.procs
+  - chown system system /dev/cpuctl/background/cgroup.procs
+  - chown system system /dev/cpuctl/top-app/cgroup.procs
+  - chown system system /dev/cpuctl/rt/cgroup.procs
+  - chown system system /dev/cpuctl/system/cgroup.procs
+  - chown system system /dev/cpuctl/system-background/cgroup.procs
+  - chown system system /dev/cpuctl/dex2oat/cgroup.procs
+  - chmod 0664 /dev/cpuctl/tasks
+  - chmod 0664 /dev/cpuctl/foreground/tasks
+  - chmod 0664 /dev/cpuctl/foreground_window/tasks
+  - chmod 0664 /dev/cpuctl/background/tasks
+  - chmod 0664 /dev/cpuctl/top-app/tasks
+  - chmod 0664 /dev/cpuctl/rt/tasks
+  - chmod 0664 /dev/cpuctl/system/tasks
+  - chmod 0664 /dev/cpuctl/system-background/tasks
+  - chmod 0664 /dev/cpuctl/dex2oat/tasks
+  - chmod 0664 /dev/cpuctl/cgroup.procs
+  - chmod 0664 /dev/cpuctl/foreground/cgroup.procs
+  - chmod 0664 /dev/cpuctl/foreground_window/cgroup.procs
+  - chmod 0664 /dev/cpuctl/background/cgroup.procs
+  - chmod 0664 /dev/cpuctl/top-app/cgroup.procs
+  - chmod 0664 /dev/cpuctl/rt/cgroup.procs
+  - chmod 0664 /dev/cpuctl/system/cgroup.procs
+  - chmod 0664 /dev/cpuctl/system-background/cgroup.procs
+  - chmod 0664 /dev/cpuctl/dex2oat/cgroup.procs
+  - mkdir /dev/cpuctl/nnapi-hal
+  - chown system system /dev/cpuctl/nnapi-hal
+  - chown system system /dev/cpuctl/nnapi-hal/tasks
+  - chown system system /dev/cpuctl/nnapi-hal/cgroup.procs
+  - chmod 0664 /dev/cpuctl/nnapi-hal/tasks
+  - chmod 0664 /dev/cpuctl/nnapi-hal/cgroup.procs
+  - write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 1
+  - write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1
+  - mkdir /dev/cpuctl/camera-daemon
+  - chown system system /dev/cpuctl/camera-daemon
+  - chown system system /dev/cpuctl/camera-daemon/tasks
+  - chown system system /dev/cpuctl/camera-daemon/cgroup.procs
+  - chmod 0664 /dev/cpuctl/camera-daemon/tasks
+  - chmod 0664 /dev/cpuctl/camera-daemon/cgroup.procs
+  - mkdir /dev/blkio/background
+  - chown system system /dev/blkio
+  - chown system system /dev/blkio/background
+  - chown system system /dev/blkio/tasks
+  - chown system system /dev/blkio/background/tasks
+  - chown system system /dev/blkio/cgroup.procs
+  - chown system system /dev/blkio/background/cgroup.procs
+  - chmod 0664 /dev/blkio/tasks
+  - chmod 0664 /dev/blkio/background/tasks
+  - chmod 0664 /dev/blkio/cgroup.procs
+  - chmod 0664 /dev/blkio/background/cgroup.procs
+  - write /dev/blkio/blkio.weight 1000
+  - write /dev/blkio/background/blkio.weight 200
+  - write /dev/blkio/background/blkio.bfq.weight 10
+  - write /dev/blkio/blkio.group_idle 0
+  - write /dev/blkio/background/blkio.group_idle 0
+  - write /dev/blkio/background/blkio.prio.class restrict-to-be
+  - restorecon_recursive /mnt
+  - mount configfs none /config nodev noexec nosuid
+  - chmod 0770 /config/sdcardfs
+  - chown system package_info /config/sdcardfs
+  - mkdir /dev/binderfs
+  - mount binder binder /dev/binderfs stats=global
+  - chmod 0755 /dev/binderfs
+  - mount fusectl none /sys/fs/fuse/connections
+  - symlink /dev/binderfs/binder /dev/binder
+  - symlink /dev/binderfs/hwbinder /dev/hwbinder
+  - symlink /dev/binderfs/vndbinder /dev/vndbinder
+  - chmod 0666 /dev/binderfs/hwbinder
+  - chmod 0666 /dev/binderfs/binder
+  - chmod 0666 /dev/binderfs/vndbinder
+  - mkdir /mnt/secure 0700 root root
+  - mkdir /mnt/secure/asec 0700 root root
+  - mkdir /mnt/asec 0755 root system
+  - mkdir /mnt/obb 0755 root system
+  - mkdir /mnt/media_rw 0750 root external_storage
+  - mkdir /mnt/user 0755 root root
+  - mkdir /mnt/user/0 0755 root root
+  - mkdir /mnt/user/0/self 0755 root root
+  - mkdir /mnt/user/0/emulated 0755 root root
+  - mkdir /mnt/user/0/emulated/0 0755 root root
+  - mkdir /mnt/pass_through 0700 root root
+  - mkdir /mnt/pass_through/0 0710 root media_rw
+  - mkdir /mnt/pass_through/0/self 0710 root media_rw
+  - mkdir /mnt/pass_through/0/emulated 0710 root media_rw
+  - mkdir /mnt/pass_through/0/emulated/0 0710 root media_rw
+  - mkdir /mnt/expand 0771 system system
+  - mkdir /mnt/appfuse 0711 root root
+  - mkdir /mnt/runtime 0700 root root
+  - mkdir /mnt/runtime/default 0755 root root
+  - mkdir /mnt/runtime/default/self 0755 root root
+  - mkdir /mnt/runtime/read 0755 root root
+  - mkdir /mnt/runtime/read/self 0755 root root
+  - mkdir /mnt/runtime/write 0755 root root
+  - mkdir /mnt/runtime/write/self 0755 root root
+  - mkdir /mnt/runtime/full 0755 root root
+  - mkdir /mnt/runtime/full/self 0755 root root
+  - mkdir /mnt/pre_reboot_dexopt 0755 artd artd
+  - symlink /storage/self/primary /mnt/sdcard
+  - symlink /mnt/user/0/primary /mnt/runtime/default/self/primary
+  - write /proc/sys/kernel/panic_on_oops 1
+  - write /proc/sys/kernel/hung_task_timeout_secs 0
+  - write /proc/cpu/alignment 4
+  - write /proc/sys/kernel/sched_tunable_scaling 0
+  - write /proc/sys/kernel/sched_latency_ns 10000000
+  - write /proc/sys/kernel/sched_wakeup_granularity_ns 2000000
+  - write /proc/sys/kernel/sched_child_runs_first 0
+  - write /proc/sys/kernel/randomize_va_space 2
+  - write /proc/sys/kernel/kptr_restrict 2
+  - write /proc/sys/vm/mmap_min_addr 32768
+  - write /proc/sys/net/ipv4/ping_group_range "0 2147483647"
+  - write /proc/sys/net/unix/max_dgram_qlen 2400
+  - write /proc/sys/net/core/rmem_max 262144
+  - write /proc/sys/net/core/wmem_max 262144
+  - write /proc/sys/net/ipv4/fwmark_reflect 1
+  - write /proc/sys/net/ipv6/fwmark_reflect 1
+  - write /proc/sys/net/ipv4/tcp_fwmark_accept 1
+  - write /proc/sys/net/ipv4/conf/all/accept_redirects 0
+  - write /proc/sys/net/ipv6/conf/all/accept_redirects 0
+  - chmod 0400 /proc/net/fib_trie
+  - mkdir /dev/cpuset/foreground
+  - copy /dev/cpuset/cpus /dev/cpuset/foreground/cpus
+  - copy /dev/cpuset/mems /dev/cpuset/foreground/mems
+  - mkdir /dev/cpuset/background
+  - copy /dev/cpuset/cpus /dev/cpuset/background/cpus
+  - copy /dev/cpuset/mems /dev/cpuset/background/mems
+  - mkdir /dev/cpuset/system-background
+  - copy /dev/cpuset/cpus /dev/cpuset/system-background/cpus
+  - copy /dev/cpuset/mems /dev/cpuset/system-background/mems
+  - mkdir /dev/cpuset/restricted
+  - copy /dev/cpuset/cpus /dev/cpuset/restricted/cpus
+  - copy /dev/cpuset/mems /dev/cpuset/restricted/mems
+  - mkdir /dev/cpuset/top-app
+  - copy /dev/cpuset/cpus /dev/cpuset/top-app/cpus
+  - copy /dev/cpuset/mems /dev/cpuset/top-app/mems
+  - mkdir /dev/cpuset/foreground_window
+  - copy /dev/cpuset/cpus /dev/cpuset/foreground_window/cpus
+  - copy /dev/cpuset/mems /dev/cpuset/foreground_window/mems
+  - mkdir /dev/cpuset/camera-daemon
+  - copy /dev/cpuset/cpus /dev/cpuset/camera-daemon/cpus
+  - copy /dev/cpuset/mems /dev/cpuset/camera-daemon/mems
+  - chown system system /dev/cpuset
+  - chown system system /dev/cpuset/foreground
+  - chown system system /dev/cpuset/foreground_window
+  - chown system system /dev/cpuset/background
+  - chown system system /dev/cpuset/system-background
+  - chown system system /dev/cpuset/top-app
+  - chown system system /dev/cpuset/restricted
+  - chown system system /dev/cpuset/camera-daemon
+  - chown system system /dev/cpuset/tasks
+  - chown system system /dev/cpuset/foreground/tasks
+  - chown system system /dev/cpuset/foreground_window/tasks
+  - chown system system /dev/cpuset/background/tasks
+  - chown system system /dev/cpuset/system-background/tasks
+  - chown system system /dev/cpuset/top-app/tasks
+  - chown system system /dev/cpuset/restricted/tasks
+  - chown system system /dev/cpuset/camera-daemon/tasks
+  - chown system system /dev/cpuset/cgroup.procs
+  - chown system system /dev/cpuset/foreground/cgroup.procs
+  - chown system system /dev/cpuset/foreground_window/cgroup.procs
+  - chown system system /dev/cpuset/background/cgroup.procs
+  - chown system system /dev/cpuset/system-background/cgroup.procs
+  - chown system system /dev/cpuset/top-app/cgroup.procs
+  - chown system system /dev/cpuset/restricted/cgroup.procs
+  - chown system system /dev/cpuset/camera-daemon/cgroup.procs
+  - chmod 0775 /dev/cpuset/system-background
+  - chmod 0664 /dev/cpuset/foreground/tasks
+  - chmod 0664 /dev/cpuset/foreground_window/tasks
+  - chmod 0664 /dev/cpuset/background/tasks
+  - chmod 0664 /dev/cpuset/system-background/tasks
+  - chmod 0664 /dev/cpuset/top-app/tasks
+  - chmod 0664 /dev/cpuset/restricted/tasks
+  - chmod 0664 /dev/cpuset/tasks
+  - chmod 0664 /dev/cpuset/camera-daemon/tasks
+  - chmod 0664 /dev/cpuset/foreground/cgroup.procs
+  - chmod 0664 /dev/cpuset/foreground_window/cgroup.procs
+  - chmod 0664 /dev/cpuset/background/cgroup.procs
+  - chmod 0664 /dev/cpuset/system-background/cgroup.procs
+  - chmod 0664 /dev/cpuset/top-app/cgroup.procs
+  - chmod 0664 /dev/cpuset/restricted/cgroup.procs
+  - chmod 0664 /dev/cpuset/cgroup.procs
+  - chmod 0664 /dev/cpuset/camera-daemon/cgroup.procs
+  - chown system system /proc/pressure/memory
+  - chmod 0666 /proc/pressure/memory
+  - mount bpf bpf /sys/fs/bpf nodev noexec nosuid
+  - mount pstore pstore /sys/fs/pstore nodev noexec nosuid
+  - chown system log /sys/fs/pstore
+  - chmod 0550 /sys/fs/pstore
+  - chown system log /sys/fs/pstore/console-ramoops
+  - chmod 0440 /sys/fs/pstore/console-ramoops
+  - chown system log /sys/fs/pstore/console-ramoops-0
+  - chmod 0440 /sys/fs/pstore/console-ramoops-0
+  - chown system log /sys/fs/pstore/pmsg-ramoops-0
+  - chmod 0440 /sys/fs/pstore/pmsg-ramoops-0
+  - write /proc/sys/abi/swp 1
+  - symlink /proc/self/fd /dev/fd
+  - export DOWNLOAD_CACHE /data/cache
+  - write /sys/class/leds/vibrator/trigger "transient"
+  - write /dev/cpu_variant:${ro.bionic.arch} ${ro.bionic.cpu_variant}
+  - chmod 0444 /dev/cpu_variant:${ro.bionic.arch}
+  - write /dev/cpu_variant:${ro.bionic.2nd_arch} ${ro.bionic.2nd_cpu_variant}
+  - chmod 0444 /dev/cpu_variant:${ro.bionic.2nd_arch}
+  - chown system system /sys/power/state
+  - chown system system /sys/power/wakeup_count
+  - chmod 0660 /sys/power/state
+  - chown radio wakelock /sys/power/wake_lock
+  - chown radio wakelock /sys/power/wake_unlock
+  - chmod 0660 /sys/power/wake_lock
+  - chmod 0660 /sys/power/wake_unlock
+  - start logd
+  - write /proc/sys/vm/watermark_boost_factor 0
+  - chown root system /sys/module/lowmemorykiller/parameters/adj
+  - chmod 0664 /sys/module/lowmemorykiller/parameters/adj
+  - chown root system /sys/module/lowmemorykiller/parameters/minfree
+  - chmod 0664 /sys/module/lowmemorykiller/parameters/minfree
+  - start lmkd
+  - start servicemanager
+  - start hwservicemanager
+  - start vndservicemanager
+  - mkdir /mnt/vm 0755 root root
+  - mount tmpfs tmpfs /mnt/vm nosuid nodev noexec rw
+  - restorecon /mnt/vm
+  - chown system system /mnt/vm
+  - chmod 0770 /mnt/vm
+  - mkdir /mnt/vm/early 0770 system system
+- trigger: property:sys.boot_from_charger_mode=1
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L475
+  commands:
+  - class_stop charger
+  - trigger late-init
+- trigger: firmware_mounts_complete
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L480
+  commands:
+  - rm /dev/.booting
+- trigger: late-init
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L484
+  commands:
+  - trigger early-fs
+  - trigger fs
+  - trigger post-fs
+  - trigger late-fs
+  - trigger post-fs-data
+  - trigger load-bpf-programs
+  - trigger zygote-start
+  - trigger firmware_mounts_complete
+  - trigger early-boot
+  - trigger boot
+- trigger: early-fs
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L517
+  commands:
+  - start vold
+- trigger: post-fs
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L521
+  commands:
+  - exec - system system -- /system/bin/vdc checkpoint markBootAttempt
+  - mount rootfs rootfs / remount bind ro nodev
+  - mount none /mnt/user/0 /storage bind rec
+  - mount none none /storage slave rec
+  - restorecon --recursive --cross-filesystems /sys/kernel/debug
+  - chown system cache /cache
+  - chmod 0770 /cache
+  - restorecon_recursive /cache
+  - mkdir /cache/recovery 0770 system cache
+  - mkdir /cache/backup_stage 0700 system system
+  - mkdir /cache/backup 0700 system system
+  - chown root log /proc/vmallocinfo
+  - chmod 0440 /proc/vmallocinfo
+  - chown root log /proc/allocinfo
+  - chmod 0440 /proc/allocinfo
+  - chown root log /proc/slabinfo
+  - chmod 0440 /proc/slabinfo
+  - chown root log /proc/pagetypeinfo
+  - chmod 0440 /proc/pagetypeinfo
+  - chown root system /proc/kmsg
+  - chmod 0440 /proc/kmsg
+  - chown root system /proc/sysrq-trigger
+  - chmod 0220 /proc/sysrq-trigger
+  - chown system log /proc/last_kmsg
+  - chmod 0440 /proc/last_kmsg
+  - chmod 0444 /sys/fs/selinux/policy
+  - mkdir /cache/lost+found 0770 root root
+  - restorecon_recursive /metadata
+  - mkdir /metadata/vold
+  - chmod 0700 /metadata/vold
+  - mkdir /metadata/password_slots 0771 root system
+  - mkdir /metadata/bootstat 0750 system log
+  - mkdir /metadata/ota 0750 root system
+  - mkdir /metadata/ota/snapshots 0750 root system
+  - mkdir /metadata/watchdog 0770 root system
+  - mkdir /metadata/tradeinmode 0770 root system
+  - mkdir /metadata/prefetch 0770 root system
+  - mkdir /metadata/apex 0700 root system
+  - mkdir /metadata/apex/sessions 0700 root system
+  - mkdir /metadata/apex/images 0700 root system
+  - mkdir /metadata/apex/config 0700 root system
+  - restorecon_recursive /metadata/apex
+  - mkdir /metadata/staged-install 0770 root system
+- trigger: late-fs
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L601
+  commands:
+  - chmod 0755 /sys/kernel/tracing
+  - chmod 0755 /sys/kernel/debug/tracing
+  - class_start early_hal
+- trigger: late-fs && property:ro.kernel.version=4.19
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L611
+  commands:
+  - setprop bootreceiver.enable 0
+- trigger: late-fs && property:ro.kernel.version=5.4
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L613
+  commands:
+  - setprop bootreceiver.enable 0
+- trigger: late-fs
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L615
+  commands:
+  - setprop bootreceiver.enable ${bootreceiver.enable:-1}
+- trigger: property:ro.product.cpu.abilist64=* && property:bootreceiver.enable=1
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L619
+  commands:
+  - mkdir /sys/kernel/tracing/instances/bootreceiver 0700 system system
+  - restorecon_recursive /sys/kernel/tracing/instances/bootreceiver
+  - write /sys/kernel/tracing/instances/bootreceiver/buffer_size_kb 1
+  - write /sys/kernel/tracing/instances/bootreceiver/trace_options disable_on_free
+  - write /sys/kernel/tracing/instances/bootreceiver/events/error_report/error_report_end/enable 1
+- trigger: post-fs-data
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+  commands:
+  - exec - system system -- /system/bin/vdc checkpoint prepareCheckpoint
+  - chown system system /data
+  - chmod 0771 /data
+  - restorecon /data
+  - installkey /data
+  - mkdir /data/bootchart 0755 shell shell encryption=Require
+  - bootchart start
+  - copy /data/system/entropy.dat /dev/urandom
+  - mkdir /data/vendor 0771 root root encryption=Require
+  - mkdir /data/vendor/hardware 0771 root root
+  - mkdir /data/anr 0775 system system encryption=Require
+  - mkdir /data/tombstones 0775 system system encryption=Require
+  - mkdir /data/vendor/tombstones 0771 root root
+  - mkdir /data/vendor/tombstones/wifi 0771 wifi wifi
+  - start tombstoned
+  - enter_default_mount_ns
+  - mkdir /data/misc 01771 system misc encryption=Require
+  - mkdir /data/misc/keystore 0700 keystore keystore
+  - restorecon /data/misc /data/misc/keystore
+  - setprop keystore.boot_level 30
+  - exec - system system -- /system/bin/vdc keymaster earlyBootEnded
+  - mkdir /data/property 0700 root root encryption=Require
+  - load_persist_props
+  - start logd-reinit
+  - trigger load_persist_props_action
+  - mkdir /data/apex 0755 root system encryption=None
+  - mkdir /data/apex/active 0755 root system
+  - mkdir /data/apex/backup 0700 root system
+  - mkdir /data/apex/decompressed 0755 root system encryption=Require
+  - mkdir /data/apex/images 0755 root system
+  - mkdir /data/app-staging 0751 system system encryption=DeleteIfNecessary
+  - mkdir /data/apex/ota_reserved 0700 root system encryption=Require
+  - setprop apexd.status ""
+  - restart apexd
+  - mkdir /data/misc/recovery 0770 system log
+  - copy /data/misc/recovery/ro.build.fingerprint /data/misc/recovery/ro.build.fingerprint.1
+  - chmod 0440 /data/misc/recovery/ro.build.fingerprint.1
+  - chown system log /data/misc/recovery/ro.build.fingerprint.1
+  - write /data/misc/recovery/ro.build.fingerprint ${ro.build.fingerprint}
+  - chmod 0440 /data/misc/recovery/ro.build.fingerprint
+  - chown system log /data/misc/recovery/ro.build.fingerprint
+  - mkdir /data/misc/recovery/proc 0770 system log
+  - copy /data/misc/recovery/proc/version /data/misc/recovery/proc/version.1
+  - chmod 0440 /data/misc/recovery/proc/version.1
+  - chown system log /data/misc/recovery/proc/version.1
+  - copy /proc/version /data/misc/recovery/proc/version
+  - chmod 0440 /data/misc/recovery/proc/version
+  - chown system log /data/misc/recovery/proc/version
+  - mkdir /data/misc/bluedroid 02770 bluetooth bluetooth
+  - chmod 0660 /data/misc/bluedroid/bt_config.conf
+  - chown bluetooth bluetooth /data/misc/bluedroid/bt_config.conf
+  - mkdir /data/misc/bluetooth 0770 bluetooth bluetooth
+  - mkdir /data/misc/bluetooth/logs 0770 bluetooth bluetooth
+  - mkdir /data/misc/nfc 0770 nfc nfc
+  - mkdir /data/misc/nfc/logs 0770 nfc nfc
+  - mkdir /data/misc/credstore 0700 credstore credstore
+  - mkdir /data/misc/gatekeeper 0700 system system
+  - mkdir /data/misc/keychain 0771 system system
+  - mkdir /data/misc/net 0750 root shell
+  - mkdir /data/misc/radio 0770 system radio
+  - mkdir /data/misc/sms 0770 system radio
+  - mkdir /data/misc/carrierid 0770 system radio
+  - mkdir /data/misc/apns 0770 system radio
+  - mkdir /data/misc/emergencynumberdb 0770 system radio
+  - mkdir /data/misc/network_watchlist 0774 system system
+  - mkdir /data/misc/telephonyconfig 0770 system radio
+  - mkdir /data/misc/textclassifier 0771 system system
+  - mkdir /data/misc/vpn 0770 system vpn
+  - mkdir /data/misc/shared_relro 0771 shared_relro shared_relro
+  - mkdir /data/misc/systemkeys 0700 system system
+  - mkdir /data/misc/wifi 0770 wifi wifi
+  - mkdir /data/misc/wifi/mainline_supplicant 0770 wifi wifi
+  - mkdir /data/misc/wifi/mainline_supplicant/sockets 0770 wifi wifi
+  - mkdir /data/misc/wifi/sockets 0770 wifi wifi
+  - mkdir /data/misc/wifi/wpa_supplicant 0770 wifi wifi
+  - mkdir /data/misc/ethernet 0770 system system
+  - mkdir /data/misc/dhcp 0770 dhcp dhcp
+  - mkdir /data/misc/user 0771 root root
+  - chmod 0660 /data/misc/wifi/wpa_supplicant.conf
+  - mkdir /data/local 0751 root root encryption=Require
+  - mkdir /data/misc/media 0700 media media
+  - mkdir /data/misc/audioserver 0700 audioserver audioserver
+  - mkdir /data/misc/cameraserver 0700 cameraserver cameraserver
+  - mkdir /data/misc/vold 0700 root root
+  - mkdir /data/misc/boottrace 0771 system shell
+  - mkdir /data/misc/update_engine 0700 root root
+  - mkdir /data/misc/update_engine_log 02750 root update_engine_log
+  - mkdir /data/misc/trace 0700 root root
+  - mkdir /data/misc/wmtrace 0700 system system
+  - mkdir /data/misc/a11ytrace 0700 system system
+  - mkdir /data/misc/profiles 0771 system system
+  - mkdir /data/misc/profiles/cur 0771 system system
+  - mkdir /data/misc/profiles/ref 0771 system system
+  - mkdir /data/misc/profman 0770 system shell
+  - mkdir /data/misc/gcov 0770 root root
+  - mkdir /data/misc/installd 0700 root root
+  - mkdir /data/misc/apexdata 0711 root root
+  - mkdir /data/misc/apexrollback 0700 root root
+  - mkdir /data/misc/appcompat/ 0700 system system
+  - mkdir /data/misc/uprobestats-configs/ 0777 uprobestats uprobestats
+  - mkdir /data/misc/snapshotctl_log 0755 root root
+  - mkdir /data/misc/prereboot 0700 system system
+  - mkdir /data/misc/odrefresh 0777 system system
+  - mkdir /data/misc/odsign 0710 root system
+  - mkdir /data/misc/odsign/metrics 0770 root system
+  - mkdir /data/misc/connectivityblobdb 0770 system system
+  - mkdir /data/misc/surfaceflinger 0700 system system
+  - setprop service.sf.cache_dir_available 1
+  - chmod 0770 /data/misc/virtualizationservice
+  - exec - virtualizationservice system -- /bin/rm -rf /data/misc/virtualizationservice
+  - mkdir /data/misc/virtualizationservice 0771 system system
+  - mkdir /data/preloads 0775 system system encryption=None
+  - mkdir /data/local/tmp 0771 shell shell
+  - mkdir /data/local/traces 0777 shell shell
+  - mkdir /data/app-private 0771 system system encryption=Require
+  - mkdir /data/app-ephemeral 0771 system system encryption=Require
+  - mkdir /data/app-asec 0700 root root encryption=Require
+  - mkdir /data/app-lib 0771 system system encryption=Require
+  - mkdir /data/app 0771 system system encryption=Require
+  - mkdir /data/app-metadata 0700 system system encryption=Require
+  - mkdir /data/fonts/ 0771 root root encryption=Require
+  - mkdir /data/fonts/files 0771 system system
+  - mkdir /data/fonts/config 0770 system system
+  - mkdir /data/local/tests 0701 shell shell
+  - mkdir /data/local/tests/product 0701 shell shell
+  - mkdir /data/local/tests/system 0701 shell shell
+  - mkdir /data/local/tests/unrestricted 0701 shell shell
+  - mkdir /data/local/tests/vendor 0701 shell shell
+  - mkdir /data/dalvik-cache 0771 root root encryption=Require
+  - mkdir /data/ota 0771 root root encryption=Require
+  - mkdir /data/ota_package 0770 system cache encryption=Require
+  - mkdir /data/resource-cache 0771 system system encryption=Require
+  - chown system system /data/resource-cache
+  - chmod 0771 /data/resource-cache
+  - mkdir /data/lost+found 0770 root root encryption=None
+  - mkdir /data/drm 0770 drm drm encryption=Require
+  - mkdir /data/mediadrm 0770 mediadrm mediadrm encryption=Require
+  - mkdir /data/nfc 0770 nfc nfc encryption=Require
+  - mkdir /data/nfc/param 0770 nfc nfc
+  - mkdir /data/backup 0700 system system encryption=Require
+  - mkdir /data/ss 0700 system system encryption=Require
+  - mkdir /data/system 0775 system system encryption=Require
+  - mkdir /data/system/aiseal 0700 system system
+  - mkdir /data/system/environ 0700 system system
+  - restorecon /data/system/environ
+  - mkdir /data/system/dropbox 0700 system system
+  - mkdir /data/system/heapdump 0700 system system
+  - mkdir /data/system/users 0775 system system
+  - mkdir /data/system/wallpapers 0775 system system
+  - mkdir /data/system/shutdown-checkpoints 0755 system system
+  - restorecon_recursive /data/system/shutdown-checkpoints
+  - mkdir /data/media 0550 media_rw media_rw encryption=None
+  - mkdir /data/misc_ce 0551 system misc encryption=None
+  - mkdir /data/misc_de 0551 system misc encryption=None
+  - mkdir /data/system_ce 0550 system system encryption=None
+  - mkdir /data/system_de 0550 system system encryption=None
+  - mkdir /data/user 0511 system system encryption=None
+  - mkdir /data/user_de 0511 system system encryption=None
+  - mkdir /data/vendor_ce 0551 root root encryption=None
+  - mkdir /data/vendor_de 0551 root root encryption=None
+  - mkdir /data/storage_area 0551 root root encryption=None
+  - restorecon /data/media
+  - start casefolding_remover
+  - wait_for_prop ro.casefolding.adjusted 1
+  - mount tmpfs tmpfs /data_mirror nodev noexec nosuid mode=0700,uid=0,gid=1000
+  - restorecon /data_mirror
+  - mkdir /data_mirror/data_ce 0700 root root
+  - mkdir /data_mirror/data_de 0700 root root
+  - mkdir /data_mirror/misc_ce 0700 root root
+  - mkdir /data_mirror/misc_de 0700 root root
+  - mkdir /data_mirror/storage_area 0700 root root
+  - mkdir /data_mirror/data_ce/null 0700 root root
+  - mkdir /data_mirror/data_de/null 0700 root root
+  - mkdir /data_mirror/misc_ce/null 0700 root root
+  - mkdir /data_mirror/misc_de/null 0700 root root
+  - mount none /data/user /data_mirror/data_ce/null bind rec
+  - mount none /data/user_de /data_mirror/data_de/null bind rec
+  - mount none /data/misc_ce /data_mirror/misc_ce/null bind rec
+  - mount none /data/misc_de /data_mirror/misc_de/null bind rec
+  - mount none /data/storage_area /data_mirror/storage_area bind rec
+  - mkdir /data_mirror/cur_profiles 0700 root root
+  - mount none /data/misc/profiles/cur /data_mirror/cur_profiles bind rec
+  - mkdir /data_mirror/ref_profiles 0700 root root
+  - mount none /data/misc/profiles/ref /data_mirror/ref_profiles bind rec
+  - mkdir /data/cache 0770 system cache encryption=Require
+  - mkdir /data/cache/recovery 0770 system cache
+  - mkdir /data/cache/backup_stage 0700 system system
+  - mkdir /data/cache/backup 0700 system system
+  - mkdir /data/rollback 0700 system system encryption=DeleteIfNecessary
+  - mkdir /data/rollback-observer 0700 system system encryption=DeleteIfNecessary
+  - mkdir /data/rollback-history 0700 system system encryption=DeleteIfNecessary
+  - mkdir /data/incremental 0771 system system encryption=Require
+  - mkdir /data/misc/stats-active-metric/ 0770 statsd system
+  - mkdir /data/misc/stats-atoms/ 0775 statsd system
+  - mkdir /data/misc/stats-data/ 0770 statsd system
+  - mkdir /data/misc/stats-data/restricted-data 0770 statsd system
+  - mkdir /data/misc/stats-metadata/ 0770 statsd system
+  - mkdir /data/misc/stats-service/ 0770 statsd system
+  - mkdir /data/misc/train-info/ 0770 statsd system
+  - mount securityfs securityfs /sys/kernel/security rw
+  - chown system /sys/kernel/security/safesetid/uid_allowlist_policy
+  - wait_for_prop apexd.status activated
+  - wait_for_prop keystore.module_hash.sent true
+  - perform_apex_config
+  - start system_aconfigd_socket_service
+  - exec_start mainline_aconfigd_init
+  - start mainline_aconfigd_socket_service
+  - mkdir /data/misc/bootanim 0755 system system
+  - exec_start derive_sdk
+  - init_user0
+  - restorecon --recursive --skip-ce /data
+  - exec_start derive_classpath
+  - load_exports /data/system/environ/classpath
+  - exec_start art_boot
+  - start odsign
+  - wait_for_prop odsign.key.done 1
+  - setprop keystore.boot_level 1000000000
+  - exec_start apexd-snapshotde
+  - chown root system /dev/fscklogs/log
+  - chmod 0770 /dev/fscklogs/log
+  - setprop persist.sys.fuse true
+  - verity_update_state
+- trigger: property:vold.checkpoint_committed=1
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1053
+  commands:
+  - trigger post-fs-data-checkpointed
+- trigger: zygote-start
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1058
+  commands:
+  - wait_for_prop odsign.verification.done 1
+  - start statsd
+  - start zygote
+- trigger: zygote-start && property:ro.zygote=zygote64_32
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1063
+  commands:
+  - start zygote_secondary
+- trigger: boot && property:ro.config.low_ram=true
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1066
+  commands:
+  - write /proc/sys/vm/dirty_expire_centisecs 200
+  - write /proc/sys/vm/dirty_background_ratio 5
+- trigger: boot && property:ro.config.ram_based_swap=true
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1071
+  commands:
+  - write /proc/sys/vm/page-cluster 0
+- trigger: property:sys.boot_completed=1 && property:ro.config.batteryless=true
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1077
+  commands:
+  - write /proc/sys/vm/dirty_expire_centisecs 200
+  - write /proc/sys/vm/dirty_writeback_centisecs 200
+  - write /proc/sys/vm/dirty_background_ratio 5
+  - write /dev/sys/fs/by-name/userdata/cp_interval 2
+- trigger: boot && property:suspend.disable_sync_on_suspend=true
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1084
+  commands:
+  - write /sys/power/sync_on_suspend 0
+- trigger: boot
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1087
+  commands:
+  - ifup lo
+  - hostname localhost
+  - domainname localdomain
+  - write /proc/sys/net/core/xfrm_acq_expires 3600
+  - write /proc/sys/vm/overcommit_memory 1
+  - write /proc/sys/vm/min_free_order_shift 4
+  - chown root system /sys/block/zram0/idle
+  - chmod 0220 /sys/block/zram0/idle
+  - chown root system /sys/block/zram0/writeback
+  - chmod 0220 /sys/block/zram0/writeback
+  - mkdir /dev/sys/fs/by-name 0755 system system
+  - symlink /sys/fs/f2fs/${dev.mnt.dev.data} /dev/sys/fs/by-name/userdata
+  - mkdir /dev/sys/block/by-name 0755 system system
+  - symlink /sys/block/${dev.mnt.dev.data} /dev/sys/block/by-name/userdata
+  - symlink /sys/block/${dev.mnt.rootdisk.data} /dev/sys/block/by-name/rootdisk
+  - write /dev/sys/fs/by-name/userdata/cp_interval 30
+  - write /dev/sys/fs/by-name/userdata/gc_urgent_sleep_time 50
+  - write /dev/sys/fs/by-name/userdata/seq_file_ra_mul 128
+  - write /dev/sys/block/by-name/userdata/queue/discard_max_bytes 134217728
+  - write /dev/sys/block/by-name/rootdisk/queue/discard_max_bytes 134217728
+  - chown system system /sys/power/autosleep
+  - chown system system /sys/devices/system/cpu/cpufreq/interactive/timer_rate
+  - chmod 0660 /sys/devices/system/cpu/cpufreq/interactive/timer_rate
+  - chown system system /sys/devices/system/cpu/cpufreq/interactive/timer_slack
+  - chmod 0660 /sys/devices/system/cpu/cpufreq/interactive/timer_slack
+  - chown system system /sys/devices/system/cpu/cpufreq/interactive/min_sample_time
+  - chmod 0660 /sys/devices/system/cpu/cpufreq/interactive/min_sample_time
+  - chown system system /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq
+  - chmod 0660 /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq
+  - chown system system /sys/devices/system/cpu/cpufreq/interactive/target_loads
+  - chmod 0660 /sys/devices/system/cpu/cpufreq/interactive/target_loads
+  - chown system system /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load
+  - chmod 0660 /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load
+  - chown system system /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay
+  - chmod 0660 /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay
+  - chown system system /sys/devices/system/cpu/cpufreq/interactive/boost
+  - chmod 0660 /sys/devices/system/cpu/cpufreq/interactive/boost
+  - chown system system /sys/devices/system/cpu/cpufreq/interactive/boostpulse
+  - chown system system /sys/devices/system/cpu/cpufreq/interactive/input_boost
+  - chmod 0660 /sys/devices/system/cpu/cpufreq/interactive/input_boost
+  - chown system system /sys/devices/system/cpu/cpufreq/interactive/boostpulse_duration
+  - chmod 0660 /sys/devices/system/cpu/cpufreq/interactive/boostpulse_duration
+  - chown system system /sys/devices/system/cpu/cpufreq/interactive/io_is_busy
+  - chmod 0660 /sys/devices/system/cpu/cpufreq/interactive/io_is_busy
+  - chown system system /sys/class/leds/vibrator/trigger
+  - chown system system /sys/class/leds/vibrator/activate
+  - chown system system /sys/class/leds/vibrator/brightness
+  - chown system system /sys/class/leds/vibrator/duration
+  - chown system system /sys/class/leds/vibrator/state
+  - chown system system /sys/class/timed_output/vibrator/enable
+  - chown system system /sys/class/leds/keyboard-backlight/brightness
+  - chown system system /sys/class/leds/lcd-backlight/brightness
+  - chown system system /sys/class/leds/button-backlight/brightness
+  - chown system system /sys/class/leds/jogball-backlight/brightness
+  - chown system system /sys/class/leds/red/brightness
+  - chown system system /sys/class/leds/green/brightness
+  - chown system system /sys/class/leds/blue/brightness
+  - chown system system /sys/class/leds/red/device/grpfreq
+  - chown system system /sys/class/leds/red/device/grppwm
+  - chown system system /sys/class/leds/red/device/blink
+  - chown system system /sys/module/sco/parameters/disable_esco
+  - chown system system /sys/kernel/ipv4/tcp_wmem_min
+  - chown system system /sys/kernel/ipv4/tcp_wmem_def
+  - chown system system /sys/kernel/ipv4/tcp_wmem_max
+  - chown system system /sys/kernel/ipv4/tcp_rmem_min
+  - chown system system /sys/kernel/ipv4/tcp_rmem_def
+  - chown system system /sys/kernel/ipv4/tcp_rmem_max
+  - chown system system /sys/firmware/acpi/tables
+  - chown system system /sys/firmware/acpi/tables/BERT
+  - chown system system /sys/firmware/acpi/tables/data/BERT
+  - chown root radio /proc/cmdline
+  - chown root system /proc/bootconfig
+  - setprop net.tcp_def_init_rwnd 60
+  - class_start hal
+  - class_start core
+- trigger: boot && property:ro.debuggable=1
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1198
+  commands:
+  - write /dev/sys/fs/by-name/userdata/iostat_period_ms 1000
+  - write /dev/sys/fs/by-name/userdata/iostat_enable 1
+- trigger: nonencrypted
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1202
+  commands:
+  - class_start main
+  - class_start late_start
+- trigger: property:sys.init_log_level=*
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1206
+  commands:
+  - loglevel ${sys.init_log_level}
+- trigger: charger
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1209
+  commands:
+  - class_start charger
+- trigger: property:sys.boot_completed=1
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1212
+  commands:
+  - bootchart stop
+  - exec - system system -- /bin/rm -rf /data/per_boot
+  - mkdir /data/per_boot 0710 system system encryption=Require key=per_boot_ref
+- trigger: property:sys.sysctl.extra_free_kbytes=*
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1221
+  commands:
+  - exec_background -- /system/bin/extra_free_kbytes.sh ${sys.sysctl.extra_free_kbytes}
+- trigger: property:perf.drop_caches=3
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1225
+  commands:
+  - write /proc/sys/vm/drop_caches 3
+  - setprop perf.drop_caches 0
+- trigger: property:net.tcp_def_init_rwnd=*
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1230
+  commands:
+  - write /proc/sys/net/ipv4/tcp_default_init_rwnd ${net.tcp_def_init_rwnd}
+- trigger: property:ro.debuggable=1
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1270
+  commands:
+  - chmod 0773 /data/misc/trace
+  - chmod 0777 /data/misc/wmtrace
+  - chmod 0775 /data/misc/a11ytrace
+- trigger: init && property:ro.debuggable=1
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1281
+  commands:
+  - start console
+- trigger: property:sys.snapshotctl.map=requested
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1286
+  commands:
+  - exec - root root system -- /system/bin/snapshotctl map
+  - setprop sys.snapshotctl.map "finished"
+- trigger: property:sys.snapshotctl.unmap=requested
+  file: system/core/rootdir/init.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1293
+  commands:
+  - exec - root root system -- /system/bin/snapshotctl unmap
+  - setprop sys.snapshotctl.unmap "finished"
+- trigger: property:sys.usb.config=none && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L1
+  commands:
+  - write /config/usb_gadget/g1/UDC "none"
+  - stop adbd
+  - setprop sys.usb.ffs.ready 0
+  - write /config/usb_gadget/g1/bDeviceClass 0
+  - write /config/usb_gadget/g1/bDeviceSubClass 0
+  - write /config/usb_gadget/g1/bDeviceProtocol 0
+  - rm /config/usb_gadget/g1/configs/b.1/f1
+  - rm /config/usb_gadget/g1/configs/b.1/f2
+  - rm /config/usb_gadget/g1/configs/b.1/f3
+  - rmdir /config/usb_gadget/g1/functions/rndis.gs4
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:init.svc.adbd=stopped
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L14
+  commands:
+  - setprop sys.usb.ffs.ready 0
+- trigger: property:sys.usb.config=adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L17
+  commands:
+  - start adbd
+- trigger: property:sys.usb.ffs.ready=1 && property:sys.usb.config=adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L20
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "adb"
+  - symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=mtp && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L26
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mtp"
+  - symlink /config/usb_gadget/g1/functions/mtp.gs0 /config/usb_gadget/g1/configs/b.1/f1
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L32
+  commands:
+  - start adbd
+- trigger: property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L35
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mtp_adb"
+  - symlink /config/usb_gadget/g1/functions/mtp.gs0 /config/usb_gadget/g1/configs/b.1/f1
+  - symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=ptp && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L42
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "ptp"
+  - symlink /config/usb_gadget/g1/functions/ptp.gs1 /config/usb_gadget/g1/configs/b.1/f1
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=ptp,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L48
+  commands:
+  - start adbd
+- trigger: property:sys.usb.ffs.ready=1 && property:sys.usb.config=ptp,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L51
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "ptp_adb"
+  - symlink /config/usb_gadget/g1/functions/ptp.gs1 /config/usb_gadget/g1/configs/b.1/f1
+  - symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=accessory && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L58
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "accessory"
+  - symlink /config/usb_gadget/g1/functions/accessory.gs2 /config/usb_gadget/g1/configs/b.1/f1
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=accessory,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L64
+  commands:
+  - start adbd
+- trigger: property:sys.usb.ffs.ready=1 && property:sys.usb.config=accessory,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L67
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "accessory_adb"
+  - symlink /config/usb_gadget/g1/functions/accessory.gs2 /config/usb_gadget/g1/configs/b.1/f1
+  - symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=audio_source && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L74
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "audiosource"
+  - symlink /config/usb_gadget/g1/functions/audio_source.gs3 /config/usb_gadget/g1/configs/b.1/f1
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=audio_source,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L80
+  commands:
+  - start adbd
+- trigger: property:sys.usb.ffs.ready=1 && property:sys.usb.config=audio_source,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L83
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "audiosource_adb"
+  - symlink /config/usb_gadget/g1/functions/audio_source.gs3 /config/usb_gadget/g1/configs/b.1/f1
+  - symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=accessory,audio_source && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L90
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "accessory_audiosource"
+  - symlink /config/usb_gadget/g1/functions/accessory.gs2 /config/usb_gadget/g1/configs/b.1/f1
+  - symlink /config/usb_gadget/g1/functions/audio_source.gs3 /config/usb_gadget/g1/configs/b.1/f2
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=accessory,audio_source,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L97
+  commands:
+  - start adbd
+- trigger: property:sys.usb.ffs.ready=1 && property:sys.usb.config=accessory,audio_source,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L100
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "accessory_audiosource_adb"
+  - symlink /config/usb_gadget/g1/functions/accessory.gs2 /config/usb_gadget/g1/configs/b.1/f1
+  - symlink /config/usb_gadget/g1/functions/audio_source.gs3 /config/usb_gadget/g1/configs/b.1/f2
+  - symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f3
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=midi && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L108
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "midi"
+  - symlink /config/usb_gadget/g1/functions/midi.gs5 /config/usb_gadget/g1/configs/b.1/f1
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=midi,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L114
+  commands:
+  - start adbd
+- trigger: property:sys.usb.ffs.ready=1 && property:sys.usb.config=midi,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L117
+  commands:
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "midi_adb"
+  - symlink /config/usb_gadget/g1/functions/midi.gs5 /config/usb_gadget/g1/configs/b.1/f1
+  - symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=rndis && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L124
+  commands:
+  - mkdir /config/usb_gadget/g1/functions/rndis.gs4
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "rndis"
+  - symlink /config/usb_gadget/g1/functions/rndis.gs4 /config/usb_gadget/g1/configs/b.1/f1
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=rndis,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L131
+  commands:
+  - start adbd
+- trigger: property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,adb && property:sys.usb.configfs=1
+  file: system/core/rootdir/init.usb.configfs.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L134
+  commands:
+  - mkdir /config/usb_gadget/g1/functions/rndis.gs4
+  - write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "rndis_adb"
+  - symlink /config/usb_gadget/g1/functions/rndis.gs4 /config/usb_gadget/g1/configs/b.1/f1
+  - symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
+  - write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: post-fs-data
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L6
+  commands:
+  - chown system system /sys/class/android_usb/android0/f_mass_storage/lun/file
+  - chmod 0660 /sys/class/android_usb/android0/f_mass_storage/lun/file
+  - chown system system /sys/class/android_usb/android0/f_rndis/ethaddr
+  - chmod 0660 /sys/class/android_usb/android0/f_rndis/ethaddr
+  - mkdir /data/misc/adb 02750 system shell
+  - mkdir /data/adb 0700 root root encryption=Require
+- trigger: property:vendor.sys.usb.adb.disabled=*
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L23
+  commands:
+  - setprop sys.usb.adb.disabled ${vendor.sys.usb.adb.disabled}
+- trigger: property:sys.usb.config=none && property:sys.usb.configfs=0
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L27
+  commands:
+  - stop adbd
+  - write /sys/class/android_usb/android0/enable 0
+  - write /sys/class/android_usb/android0/bDeviceClass 0
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=adb && property:sys.usb.configfs=0
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L36
+  commands:
+  - write /sys/class/android_usb/android0/enable 0
+  - write /sys/class/android_usb/android0/idVendor 18d1
+  - write /sys/class/android_usb/android0/idProduct 4EE7
+  - write /sys/class/android_usb/android0/functions ${sys.usb.config}
+  - write /sys/class/android_usb/android0/enable 1
+  - start adbd
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=accessory && property:sys.usb.configfs=0
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L46
+  commands:
+  - write /sys/class/android_usb/android0/enable 0
+  - write /sys/class/android_usb/android0/idVendor 18d1
+  - write /sys/class/android_usb/android0/idProduct 2d00
+  - write /sys/class/android_usb/android0/functions ${sys.usb.config}
+  - write /sys/class/android_usb/android0/enable 1
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=accessory,adb && property:sys.usb.configfs=0
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L55
+  commands:
+  - write /sys/class/android_usb/android0/enable 0
+  - write /sys/class/android_usb/android0/idVendor 18d1
+  - write /sys/class/android_usb/android0/idProduct 2d01
+  - write /sys/class/android_usb/android0/functions ${sys.usb.config}
+  - write /sys/class/android_usb/android0/enable 1
+  - start adbd
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=audio_source && property:sys.usb.configfs=0
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L65
+  commands:
+  - write /sys/class/android_usb/android0/enable 0
+  - write /sys/class/android_usb/android0/idVendor 18d1
+  - write /sys/class/android_usb/android0/idProduct 2d02
+  - write /sys/class/android_usb/android0/functions ${sys.usb.config}
+  - write /sys/class/android_usb/android0/enable 1
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=audio_source,adb && property:sys.usb.configfs=0
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L74
+  commands:
+  - write /sys/class/android_usb/android0/enable 0
+  - write /sys/class/android_usb/android0/idVendor 18d1
+  - write /sys/class/android_usb/android0/idProduct 2d03
+  - write /sys/class/android_usb/android0/functions ${sys.usb.config}
+  - write /sys/class/android_usb/android0/enable 1
+  - start adbd
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=accessory,audio_source && property:sys.usb.configfs=0
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L84
+  commands:
+  - write /sys/class/android_usb/android0/enable 0
+  - write /sys/class/android_usb/android0/idVendor 18d1
+  - write /sys/class/android_usb/android0/idProduct 2d04
+  - write /sys/class/android_usb/android0/functions ${sys.usb.config}
+  - write /sys/class/android_usb/android0/enable 1
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: property:sys.usb.config=accessory,audio_source,adb && property:sys.usb.configfs=0
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L93
+  commands:
+  - write /sys/class/android_usb/android0/enable 0
+  - write /sys/class/android_usb/android0/idVendor 18d1
+  - write /sys/class/android_usb/android0/idProduct 2d05
+  - write /sys/class/android_usb/android0/functions ${sys.usb.config}
+  - write /sys/class/android_usb/android0/enable 1
+  - start adbd
+  - setprop sys.usb.state ${sys.usb.config}
+- trigger: boot && property:persist.sys.usb.config=*
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L104
+  commands:
+  - setprop sys.usb.config ${persist.sys.usb.config}
+- trigger: property:sys.usb.typec.mode=dfp
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L112
+  commands:
+  - write /sys/class/dual_role_usb/otg_default/mode ${sys.usb.typec.mode}
+  - setprop sys.usb.typec.state ${sys.usb.typec.mode}
+- trigger: property:sys.usb.typec.mode=ufp
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L116
+  commands:
+  - write /sys/class/dual_role_usb/otg_default/mode ${sys.usb.typec.mode}
+  - setprop sys.usb.typec.state ${sys.usb.typec.mode}
+- trigger: property:sys.usb.typec.data_role=device
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L121
+  commands:
+  - write /sys/class/dual_role_usb/otg_default/data_role ${sys.usb.typec.data_role}
+  - setprop sys.usb.typec.state ${sys.usb.typec.data_role}
+- trigger: property:sys.usb.typec.data_role=host
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L125
+  commands:
+  - write /sys/class/dual_role_usb/otg_default/data_role ${sys.usb.typec.data_role}
+  - setprop sys.usb.typec.state ${sys.usb.typec.data_role}
+- trigger: property:sys.usb.typec.power_role=source
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L130
+  commands:
+  - write /sys/class/dual_role_usb/otg_default/power_role ${sys.usb.typec.power_role}
+  - setprop sys.usb.typec.state ${sys.usb.typec.power_role}
+- trigger: property:sys.usb.typec.power_role=sink
+  file: system/core/rootdir/init.usb.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L134
+  commands:
+  - write /sys/class/dual_role_usb/otg_default/power_role ${sys.usb.typec.power_role}
+  - setprop sys.usb.typec.state ${sys.usb.typec.power_role}
+- trigger: post-fs-data
+  file: system/core/rootdir/init.zapts.rc
+  source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zapts.rc#L1
+  commands:
+  - setprop ro.zapts.ptshare ${persist.device_config.memory_management_native_boot.zapts.ptshare:-false}
+ueventd_settings:
+  imports:
+  - /vendor/etc/ueventd.rc
+  - /odm/etc/ueventd.rc
+  firmware_directories:
+  - /etc/firmware/
+  - /odm/firmware/
+  - /vendor/firmware/
+  - /firmware/image/
+  uevent_socket_rcvbuf_size: 16M
+  priority_subsystems: drm
+ueventd_subsystems:
+  graphics:
+    devname: uevent_devpath
+    dirname: /dev/graphics
+  drm:
+    devname: uevent_devpath
+    dirname: /dev/dri
+  input:
+    devname: uevent_devpath
+    dirname: /dev/input
+  sound:
+    devname: uevent_devpath
+    dirname: /dev/snd
+  dma_heap:
+    devname: uevent_devpath
+    dirname: /dev/dma_heap
+  vfio:
+    devname: uevent_devpath
+    dirname: /dev/vfio
+ueventd_device_nodes:
+- path: /dev/null
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/zero
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/full
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/ptmx
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/tty
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/random
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/urandom
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/hw_random
+  mode: '0400'
+  user: prng_seeder
+  group: prng_seeder
+- path: /dev/ashmem*
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/binder
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/hwbinder
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/vndbinder
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/vfio/*
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/wrapfd
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/pmsg0
+  mode: '0222'
+  user: root
+  group: log
+- path: /dev/dma_heap/system
+  mode: '0444'
+  user: system
+  group: system
+- path: /dev/dma_heap/system-uncached
+  mode: '0444'
+  user: system
+  group: system
+- path: /dev/dma_heap/system-secure
+  mode: '0444'
+  user: system
+  group: system
+- path: /dev/dri/*
+  mode: '0666'
+  user: root
+  group: graphics
+- path: /dev/udmabuf
+  mode: '0444'
+  user: root
+  group: root
+- path: /dev/uhid
+  mode: '0660'
+  user: uhid
+  group: uhid
+- path: /dev/uinput
+  mode: '0660'
+  user: uhid
+  group: uhid
+- path: /dev/rtc0
+  mode: '0640'
+  user: system
+  group: system
+- path: /dev/tty0
+  mode: '0660'
+  user: root
+  group: system
+- path: /dev/graphics/*
+  mode: '0660'
+  user: root
+  group: graphics
+- path: /dev/input/*
+  mode: '0660'
+  user: root
+  group: input
+- path: /dev/v4l-touch*
+  mode: '0660'
+  user: root
+  group: input
+- path: /dev/snd/*
+  mode: '0660'
+  user: system
+  group: audio
+- path: /dev/bus/usb/*
+  mode: '0660'
+  user: root
+  group: usb
+- path: /dev/mtp_usb
+  mode: '0660'
+  user: root
+  group: mtp
+- path: /dev/usb_accessory
+  mode: '0660'
+  user: root
+  group: usb
+- path: /dev/tun
+  mode: '0660'
+  user: system
+  group: vpn
+- path: /dev/hidraw*
+  mode: '0660'
+  user: system
+  group: system
+- path: /dev/ppp
+  mode: '0660'
+  user: radio
+  group: vpn
+- path: /dev/kvm
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/vhost-vsock
+  mode: '0666'
+  user: root
+  group: root
+- path: /dev/block/mapper/*.apex
+  mode: '0644'
+  user: root
+  group: system
+ueventd_sysfs_attributes:
+- path: /sys/devices/platform/trusty.*
+  attribute: trusty_version
+  mode: '0440'
+  user: root
+  group: log
+- path: /sys/devices/virtual/input/input*
+  attribute: enable
+  mode: '0660'
+  user: root
+  group: input
+- path: /sys/devices/virtual/input/input*
+  attribute: poll_delay
+  mode: '0660'
+  user: root
+  group: input
+- path: /sys/devices/virtual/usb_composite/*
+  attribute: enable
+  mode: '0664'
+  user: root
+  group: system
+- path: /sys/devices/system/cpu/cpu*
+  attribute: cpufreq/scaling_max_freq
+  mode: '0664'
+  user: system
+  group: system
+- path: /sys/devices/system/cpu/cpu*
+  attribute: cpufreq/scaling_min_freq
+  mode: '0664'
+  user: system
+  group: system
+- path: /sys/devices/virtual/misc/uhid/*/leds/*
+  attribute: brightness
+  mode: '0664'
+  user: system
+  group: system
+- path: /sys/devices/virtual/misc/uhid/*/leds/*
+  attribute: multi_intensity
+  mode: '0664'
+  user: system
+  group: system
+- path: /sys/bus/usb/devices/*
+  attribute: authorized
+  mode: '0664'
+  user: root
+  group: system
+- path: /sys/bus/usb/devices/*
+  attribute: authorized_default
+  mode: '0664'
+  user: root
+  group: system
+- path: /sys/devices/*/usb[0-9]/*
+  attribute: authorized_default
+  mode: '0664'
+  user: root
+  group: system
+- path: /sys/devices/*/usb[0-9]/*
+  attribute: authorized
+  mode: '0664'
+  user: root
+  group: system

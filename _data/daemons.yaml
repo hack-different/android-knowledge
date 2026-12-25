@@ -1,0 +1,2447 @@
+---
+metadata:
+  description: Native daemons that init starts from .rc service definitions across AOSP, with binary,
+    classes, user, groups, capabilities, sockets and what starts each one
+  credits:
+  - rickmark
+  sources:
+  - https://github.com/GrapheneOS/platform_art/tree/17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2
+  - https://github.com/GrapheneOS/platform_bootable_recovery/tree/e22a98009c3411d2abb521998a75b09aeb223ba1
+  - https://github.com/GrapheneOS/platform_frameworks_av/tree/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e
+  - https://github.com/GrapheneOS/platform_frameworks_base/tree/008444ab4b0b846a884dcbe6de97d8d5cd4e7451
+  - https://github.com/GrapheneOS/platform_frameworks_native/tree/593e3052380a5890d9c5fcefcda1e7275f6a2c01
+  - https://github.com/GrapheneOS/platform_packages_modules_Bluetooth/tree/7b79fed755a8431b61c86e899833e188a9999aba
+  - https://github.com/GrapheneOS/platform_packages_modules_ConfigInfrastructure/tree/1e8ea321c04d57cff55385fa507beeeb67e51b66
+  - https://github.com/GrapheneOS/platform_packages_modules_Connectivity/tree/0aadd7d299818ab59e0b8e231dd280e5bf214e2e
+  - https://github.com/GrapheneOS/platform_packages_modules_StatsD/tree/23b6a73e1dce8d5b801d9c4740c443e8011cc11a
+  - https://github.com/GrapheneOS/platform_packages_modules_Virtualization/tree/52a278e3355aeffb1bd87e355a17a76a75d228a6
+  - https://github.com/GrapheneOS/platform_packages_modules_adb/tree/9a91d7d1e4a70e449b87f7e4131b38869e92b5ef
+  - https://github.com/GrapheneOS/platform_system_core/tree/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a
+  - https://github.com/GrapheneOS/platform_system_extras/tree/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f
+  - https://github.com/GrapheneOS/platform_system_logging/tree/c9c510f8657ae7a57295409d3c24301122c4105b
+  - https://github.com/GrapheneOS/platform_system_netd/tree/478ae94cef5381723008fe4cbbb23fa0ed89abdf
+  - https://github.com/GrapheneOS/platform_system_update_engine/tree/84e8caedd50d942d657fcf1a94285a40d0461df6
+  - https://github.com/GrapheneOS/platform_system_vold/tree/acd816a6c5b84cc0db29a5d86bc4f70d1a7fa208
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/README.md
+  android_release: Android 17 QPR2 (26Q4-release branch)
+  source_note: AOSP code read from the newest upstream Google commit (committed by android-build-coastguard-worker@google.com)
+    beneath the GrapheneOS patches on the 17-qpr2 branch of GrapheneOS forks on GitHub. No GrapheneOS
+    commit was used. These commits were not compared with android.googlesource.com, and that they match
+    tag android-17.0.0_r2 exactly is not confirmed.
+  upstream_commits:
+    art:
+      fork: https://github.com/GrapheneOS/platform_art
+      commit: 17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/41793201'] into 26Q4-release.
+    bootable/recovery:
+      fork: https://github.com/GrapheneOS/platform_bootable_recovery
+      commit: e22a98009c3411d2abb521998a75b09aeb223ba1
+      subject: Snap for 16102614 from 9e66b277c7cb08657b12b323c69ac360990d12bc to 26Q4-release
+    frameworks/av:
+      fork: https://github.com/GrapheneOS/platform_frameworks_av
+      commit: 358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/41805166'] into 26Q4-release.
+    frameworks/base:
+      fork: https://github.com/GrapheneOS/platform_frameworks_base
+      commit: 008444ab4b0b846a884dcbe6de97d8d5cd4e7451
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/42173541', 'googleplex-android-review.googlesource.com/42552066',
+        'googleplex-android-review.googlesource.com/42604129'] into 26Q4-release.
+    frameworks/native:
+      fork: https://github.com/GrapheneOS/platform_frameworks_native
+      commit: 593e3052380a5890d9c5fcefcda1e7275f6a2c01
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/42592346'] into 26Q4-release.
+    packages/modules/Bluetooth:
+      fork: https://github.com/GrapheneOS/platform_packages_modules_Bluetooth
+      commit: 7b79fed755a8431b61c86e899833e188a9999aba
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/42089322'] into 26Q4-release.
+    packages/modules/ConfigInfrastructure:
+      fork: https://github.com/GrapheneOS/platform_packages_modules_ConfigInfrastructure
+      commit: 1e8ea321c04d57cff55385fa507beeeb67e51b66
+      subject: Snap for 16208812 from 64b0eb1e057b8b8b2d062b5d40657229fa015298 to 26Q4-release
+    packages/modules/Connectivity:
+      fork: https://github.com/GrapheneOS/platform_packages_modules_Connectivity
+      commit: 0aadd7d299818ab59e0b8e231dd280e5bf214e2e
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/42264031', 'googleplex-android-review.googlesource.com/42360023']
+        into 26Q4-release.
+    packages/modules/StatsD:
+      fork: https://github.com/GrapheneOS/platform_packages_modules_StatsD
+      commit: 23b6a73e1dce8d5b801d9c4740c443e8011cc11a
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/42056279'] into 26Q4-release.
+    packages/modules/Virtualization:
+      fork: https://github.com/GrapheneOS/platform_packages_modules_Virtualization
+      commit: 52a278e3355aeffb1bd87e355a17a76a75d228a6
+      subject: Merge cherrypicks of ['googleplex-android-review.googlesource.com/42489367'] into 26Q4-release.
+    packages/modules/adb:
+      fork: https://github.com/GrapheneOS/platform_packages_modules_adb
+      commit: 9a91d7d1e4a70e449b87f7e4131b38869e92b5ef
+      subject: Snap for 16130228 from 44098f9c155bb2f40948e6286c316a02d95ba978 to 26Q4-release
+    system/core:
+      fork: https://github.com/GrapheneOS/platform_system_core
+      commit: f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a
+      subject: Snap for 16208812 from 9fae79f8b9315080e84b08b73f6a9666311edb43 to 26Q4-release
+    system/extras:
+      fork: https://github.com/GrapheneOS/platform_system_extras
+      commit: 7ea2595d8a2d0938bcb185f94a373f54b4d1d08f
+      subject: Snap for 16208812 from 0464f96aa6c4a29b122b62f3fa0f3525cf452414 to 26Q4-release
+    system/logging:
+      fork: https://github.com/GrapheneOS/platform_system_logging
+      commit: c9c510f8657ae7a57295409d3c24301122c4105b
+      subject: Snap for 15715829 from 2654a399157aa2a93c12a04c656a1d63b9f084b6 to 26Q4-release
+    system/netd:
+      fork: https://github.com/GrapheneOS/platform_system_netd
+      commit: 478ae94cef5381723008fe4cbbb23fa0ed89abdf
+      subject: Snap for 16180994 from 9154731344016c8d5dc12a6d2aacf1dcc63134fb to 26Q4-release
+    system/update_engine:
+      fork: https://github.com/GrapheneOS/platform_system_update_engine
+      commit: 84e8caedd50d942d657fcf1a94285a40d0461df6
+      subject: Snap for 16212802 from c12794be6c7e2c56b84ea0e104d21edf99b72974 to 26Q4-release
+    system/vold:
+      fork: https://github.com/GrapheneOS/platform_system_vold
+      commit: acd816a6c5b84cc0db29a5d86bc4f70d1a7fa208
+      subject: Snap for 16170734 from b937a0111ca770e8aae6c4ff83b38915801cac57 to 26Q4-release
+  collections:
+  - daemons
+  - pending_daemons
+daemons:
+  adbd:
+    description: Android Debug Bridge daemon, from the com.android.adbd APEX; started when sys.usb.config
+      contains adb
+    path: /apex/com.android.adbd/bin/adbd
+    arguments:
+    - --root_seclabel=u:r:su:s0
+    - --tim_seclabel=u:r:adbd_tradeinmode:s0
+    classes:
+    - core
+    sockets:
+    - name: adbd
+      type: seqpacket
+      perm: '660'
+      user: system
+      group: system
+    disabled: true
+    override: true
+    seclabel: u:r:adbd:s0
+    user: root
+    restart_period: '0'
+    rc_file: packages/modules/adb/apex/adbd.rc
+    source: https://github.com/GrapheneOS/platform_packages_modules_adb/blob/9a91d7d1e4a70e449b87f7e4131b38869e92b5ef/apex/adbd.rc#L1
+    started_by:
+    - trigger: property:sys.usb.config=adb && property:sys.usb.configfs=1
+      command: start adbd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L17
+    - trigger: property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1
+      command: start adbd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L32
+    - trigger: property:sys.usb.config=ptp,adb && property:sys.usb.configfs=1
+      command: start adbd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L48
+    - trigger: property:sys.usb.config=accessory,adb && property:sys.usb.configfs=1
+      command: start adbd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L64
+    - trigger: property:sys.usb.config=audio_source,adb && property:sys.usb.configfs=1
+      command: start adbd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L80
+    - trigger: property:sys.usb.config=accessory,audio_source,adb && property:sys.usb.configfs=1
+      command: start adbd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L97
+    - trigger: property:sys.usb.config=midi,adb && property:sys.usb.configfs=1
+      command: start adbd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L114
+    - trigger: property:sys.usb.config=rndis,adb && property:sys.usb.configfs=1
+      command: start adbd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.configfs.rc#L131
+    - trigger: property:sys.usb.config=adb && property:sys.usb.configfs=0
+      command: start adbd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L36
+    - trigger: property:sys.usb.config=accessory,adb && property:sys.usb.configfs=0
+      command: start adbd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L55
+    - trigger: property:sys.usb.config=audio_source,adb && property:sys.usb.configfs=0
+      command: start adbd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L74
+    - trigger: property:sys.usb.config=accessory,audio_source,adb && property:sys.usb.configfs=0
+      command: start adbd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L93
+    variants:
+    - path: /system/bin/adbd
+      arguments:
+      - --root_seclabel=u:r:su:s0
+      updatable: true
+      rc_file: system/core/rootdir/init.usb.rc
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.usb.rc#L15
+  aisealhostservice:
+    description: Hosts AiSeal services such as AppSearch or AI inference (per its rc comment); enabled
+      by service.aiseal.enable
+    path: /system/bin/aisealhostservice
+    user: system
+    groups:
+    - system
+    task_profiles:
+    - MaxPerformance
+    interfaces:
+    - type: aidl
+      name: aiseal_host
+    disabled: true
+    rc_file: frameworks/native/services/aisealhostservice/aisealhostservice.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/aisealhostservice/aisealhostservice.rc#L1
+    started_by:
+    - trigger: property:sys.boot_completed=1 && property:service.aiseal.enable=1
+      command: enable aisealhostservice
+      source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/aisealhostservice/aisealhostservice.rc#L10
+  art_boot:
+    description: ART boot-time setup, run at boot in Android U and later (per art.rc comment)
+    path: /apex/com.android.art/bin/art_boot
+    disabled: true
+    oneshot: true
+    classes:
+    - core
+    user: root
+    rc_file: art/build/apex/art.rc
+    source: https://github.com/GrapheneOS/platform_art/blob/17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2/build/apex/art.rc#L57
+    started_by:
+    - trigger: post-fs-data
+      command: exec_start art_boot
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+  artd:
+    description: ART dexopt daemon; a lazy AIDL service that compiles and verifies app and system dex
+      code (per art.rc comment)
+    path: /apex/com.android.art/bin/artd
+    interfaces:
+    - type: aidl
+      name: artd
+    disabled: true
+    oneshot: true
+    classes:
+    - core
+    user: artd
+    groups:
+    - artd
+    capabilities:
+    - DAC_OVERRIDE
+    - DAC_READ_SEARCH
+    - FOWNER
+    - CHOWN
+    rc_file: art/build/apex/art.rc
+    source: https://github.com/GrapheneOS/platform_art/blob/17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2/build/apex/art.rc#L17
+  artd_pre_reboot:
+    description: artd run inside the Pre-reboot Dexopt chroot through art_exec; lazy service (per art.rc
+      comment)
+    path: /apex/com.android.art/bin/art_exec
+    arguments:
+    - --chroot=/mnt/pre_reboot_dexopt/chroot
+    - --process-name-suffix=Pre-reboot Dexopt chroot
+    - --
+    - /apex/com.android.art/bin/artd
+    - --pre-reboot
+    interfaces:
+    - type: aidl
+      name: artd_pre_reboot
+    disabled: true
+    oneshot: true
+    classes:
+    - core
+    user: artd
+    groups:
+    - artd
+    capabilities:
+    - DAC_OVERRIDE
+    - DAC_READ_SEARCH
+    - FOWNER
+    - CHOWN
+    - SYS_CHROOT
+    - SYS_ADMIN
+    rc_file: art/build/apex/art.rc
+    source: https://github.com/GrapheneOS/platform_art/blob/17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2/build/apex/art.rc#L30
+  audioserver:
+    description: Audio flinger and audio policy service; talks to the audio HAL
+    path: /system/bin/audioserver
+    classes:
+    - core
+    user: audioserver
+    groups:
+    - audio
+    - camera
+    - drmrpc
+    - media
+    - mediadrm
+    - net_bt
+    - net_bt_admin
+    - net_bw_acct
+    - wakelock
+    capabilities:
+    - BLOCK_SUSPEND
+    - SYS_NICE
+    - WAKE_ALARM
+    rlimits:
+    - resource: rtprio
+      cur: '10'
+      max: '10'
+    ioprio:
+      class: rt
+      priority: 4
+    priority: -2
+    task_profiles:
+    - ProcessCapacityHigh
+    - HighPerformance
+    onrestart:
+    - restart vendor.audio-hal
+    - restart vendor.audio-hal-aidl
+    - restart vendor.audio-effect-hal-aidl
+    - restart vendor.audio-hal-4-0-msd
+    - restart audioproxy_service
+    - restart audio_input_service
+    rc_file: frameworks/av/media/audioserver/audioserver.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L1
+    started_by:
+    - trigger: property:vts.native_server.on=0
+      command: start audioserver
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L23
+    - trigger: onrestart of servicemanager
+      command: restart audioserver
+      source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/servicemanager/servicemanager.rc#L1
+    - trigger: onrestart of zygote
+      command: restart audioserver
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote32.rc#L1
+    - trigger: onrestart of zygote
+      command: restart audioserver
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote64.rc#L1
+  bootanim:
+    description: Boot and shutdown animation player
+    path: /system/bin/bootanimation
+    classes:
+    - core
+    - animation
+    user: graphics
+    groups:
+    - graphics
+    - audio
+    disabled: true
+    oneshot: true
+    ioprio:
+      class: rt
+      priority: 0
+    task_profiles:
+    - MaxPerformance
+    rc_file: frameworks/base/cmds/bootanimation/bootanim.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_base/blob/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/cmds/bootanimation/bootanim.rc#L1
+  bootio:
+    description: Collects I/O statistics during boot into /data/misc/bootio
+    path: /system/bin/bootio
+    classes:
+    - main
+    user: root
+    groups:
+    - root
+    oneshot: true
+    rc_file: system/extras/boottime_tools/bootio/bootio.rc
+    source: https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/boottime_tools/bootio/bootio.rc#L3
+  boottrace:
+    description: atrace run during boot to capture a boot trace
+    path: /system/bin/atrace
+    arguments:
+    - --async_start
+    - -f
+    - /data/misc/boottrace/categories
+    user: root
+    disabled: true
+    oneshot: true
+    rc_file: frameworks/native/cmds/atrace/atrace.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/atrace/atrace.rc#L339
+    started_by:
+    - trigger: property:persist.debug.atrace.boottrace=1
+      command: start boottrace
+      source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/atrace/atrace.rc#L335
+  bpfloader:
+    description: Placeholder bpfloader (/system/bin/false) that reboots with netbpfload-missing if run;
+      the Tethering APEX provides the real loader
+    path: /system/bin/false
+    disabled: true
+    user: root
+    oneshot: true
+    reboot_on_failure: reboot,netbpfload-missing
+    updatable: true
+    rc_file: packages/modules/Connectivity/bpf/loader/netbpfload.rc
+    source: https://github.com/GrapheneOS/platform_packages_modules_Connectivity/blob/0aadd7d299818ab59e0b8e231dd280e5bf214e2e/bpf/loader/netbpfload.rc#L66
+    started_by:
+    - trigger: load-bpf-programs
+      command: exec_start bpfloader
+      source: https://github.com/GrapheneOS/platform_packages_modules_Connectivity/blob/0aadd7d299818ab59e0b8e231dd280e5bf214e2e/bpf/loader/netbpfload.rc#L40
+  bugreportd:
+    description: dumpstate mode that serves bug report requests
+    path: /system/bin/dumpstate
+    arguments:
+    - -w
+    classes:
+    - main
+    disabled: true
+    oneshot: true
+    user: root
+    rc_file: frameworks/native/cmds/dumpstate/dumpstate.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/dumpstate/dumpstate.rc#L23
+  cameraserver:
+    description: Native camera service that talks to the camera HALs for the framework
+    path: /system/bin/cameraserver
+    classes:
+    - main
+    user: cameraserver
+    groups:
+    - audio
+    - camera
+    - input
+    - drmrpc
+    ioprio:
+      class: rt
+      priority: 4
+    task_profiles:
+    - CameraServiceCapacity
+    - MaxPerformance
+    rlimits:
+    - resource: rtprio
+      cur: '10'
+      max: '10'
+    capabilities:
+    - SYS_NICE
+    onrestart:
+    - class_restart cameraWatchdog
+    interfaces:
+    - type: aidl
+      name: android.frameworks.cameraservice.service.ICameraService/default
+    rc_file: frameworks/av/camera/cameraserver/cameraserver.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/camera/cameraserver/cameraserver.rc#L1
+    started_by:
+    - trigger: onrestart of zygote
+      command: restart cameraserver
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote32.rc#L1
+    - trigger: onrestart of zygote
+      command: restart cameraserver
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote64.rc#L1
+    variants:
+    - disabled: true
+      rc_file: frameworks/av/camera/cameraserver/cameraserver_lazy.rc
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/camera/cameraserver/cameraserver_lazy.rc#L1
+  clear-bcb:
+    description: uncrypt mode that clears the bootloader control block (BCB)
+    path: /system/bin/uncrypt
+    arguments:
+    - --clear-bcb
+    classes:
+    - main
+    sockets:
+    - name: uncrypt
+      type: stream
+      perm: '600'
+      user: system
+      group: system
+    disabled: true
+    oneshot: true
+    user: root
+    rc_file: bootable/recovery/uncrypt/uncrypt.rc
+    source: https://github.com/GrapheneOS/platform_bootable_recovery/blob/e22a98009c3411d2abb521998a75b09aeb223ba1/uncrypt/uncrypt.rc#L15
+  composd:
+    description: 'CompOS daemon: runs compilation in a protected VM (interface android.system.composd)'
+    path: /apex/com.android.compos/bin/composd
+    classes:
+    - main
+    user: root
+    groups:
+    - system
+    interfaces:
+    - type: aidl
+      name: android.system.composd
+    disabled: true
+    oneshot: true
+    capabilities:
+    - SYS_NICE
+    task_profiles:
+    - Dex2OatBackground
+    rc_file: packages/modules/Virtualization/build/compos/composd.rc
+    source: https://github.com/GrapheneOS/platform_packages_modules_Virtualization/blob/52a278e3355aeffb1bd87e355a17a76a75d228a6/build/compos/composd.rc#L15
+  console:
+    description: Shell on the serial console, started at init on debuggable builds
+    path: /system/bin/sh
+    classes:
+    - core
+    console: true
+    disabled: true
+    user: shell
+    groups:
+    - shell
+    - log
+    - readproc
+    seclabel: u:r:shell:s0
+    environment:
+      HOSTNAME: console
+    shutdown: critical
+    rc_file: system/core/rootdir/init.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1260
+    started_by:
+    - trigger: init && property:ro.debuggable=1
+      command: start console
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1281
+  cppreopts:
+    description: Copies preopted dex files from the postinstall partition to /data on first boot
+    path: /system/bin/cppreopts.sh
+    arguments:
+    - /postinstall
+    oneshot: true
+    disabled: true
+    user: root
+    priority: -20
+    ioprio:
+      class: rt
+      priority: 0
+    task_profiles:
+    - ProcessCapacityHigh
+    capabilities_cleared: true
+    rc_file: system/extras/cppreopts/cppreopts.rc
+    source: https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/cppreopts/cppreopts.rc#L15
+    started_by:
+    - trigger: property:sys.cppreopt=requested && property:ro.postinstall.fstab.prefix=/system
+      command: exec_start cppreopts
+      source: https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/cppreopts/cppreopts.rc#L26
+    - trigger: property:sys.cppreopt=requested && property:ro.postinstall.fstab.prefix=/product
+      command: exec_start cppreopts
+      source: https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/cppreopts/cppreopts.rc#L34
+  cpustatsd:
+    description: CPU statistics daemon; started once BPF programs are loaded
+    path: /system/bin/cpustatsd
+    classes:
+    - core
+    disabled: true
+    user: system
+    groups:
+    - system
+    capabilities:
+    - BPF
+    - SYS_NICE
+    - PERFMON
+    task_profiles:
+    - ServiceCapacityLow
+    rc_file: frameworks/native/services/cpustats/cpustats.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/cpustats/cpustats.rc#L1
+    started_by:
+    - trigger: property:bpf.progs_loaded=1
+      command: start cpustatsd
+      source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/cpustats/cpustats.rc#L11
+  dexopt_chroot_setup:
+    description: Sets up the chroot environment for Pre-reboot Dexopt; lazy service (per art.rc comment)
+    path: /apex/com.android.art/bin/dexopt_chroot_setup
+    interfaces:
+    - type: aidl
+      name: dexopt_chroot_setup
+    disabled: true
+    oneshot: true
+    classes:
+    - core
+    user: artd
+    groups:
+    - artd
+    capabilities:
+    - DAC_OVERRIDE
+    - DAC_READ_SEARCH
+    - SYS_CHROOT
+    - SYS_ADMIN
+    - MKNOD
+    rc_file: art/build/apex/art.rc
+    source: https://github.com/GrapheneOS/platform_art/blob/17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2/build/apex/art.rc#L47
+  drm:
+    description: DRM framework server (drmserver)
+    path: /system/bin/drmserver
+    disabled: true
+    classes:
+    - main
+    user: drm
+    groups:
+    - drm
+    - system
+    - inet
+    - drmrpc
+    - readproc
+    task_profiles:
+    - ProcessCapacityHigh
+    rc_file: frameworks/av/drm/drmserver/drmserver.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/drm/drmserver/drmserver.rc#L1
+    started_by:
+    - trigger: property:drm.service.enabled=true
+      command: start drm
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/drm/drmserver/drmserver.rc#L8
+    - trigger: property:drm.service.enabled=1
+      command: start drm
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/drm/drmserver/drmserver.rc#L11
+    - trigger: property:drm.service.enabled=true
+      command: start drm
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/drm/drmserver/drmserver_dynamic.rc#L3
+    - trigger: property:drm.service.enabled=1
+      command: start drm
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/drm/drmserver/drmserver_dynamic.rc#L6
+    variants:
+    - path: /system/bin/drmserver64
+      rc_file: frameworks/av/drm/drmserver/drmserver.zygote64.rc
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/drm/drmserver/drmserver.zygote64.rc#L1
+    - path: /system/bin/drmserver32
+      rc_file: frameworks/av/drm/drmserver/drmserver.zygote64_32.rc
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/drm/drmserver/drmserver.zygote64_32.rc#L1
+  dumpstate:
+    description: Collects the system state for bug reports
+    path: /system/bin/dumpstate
+    arguments:
+    - -s
+    classes:
+    - main
+    sockets:
+    - name: dumpstate
+      type: stream
+      perm: '0660'
+      user: shell
+      group: log
+    disabled: true
+    oneshot: true
+    user: root
+    rc_file: frameworks/native/cmds/dumpstate/dumpstate.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/dumpstate/dumpstate.rc#L6
+  dumpstatez:
+    description: dumpstate mode that writes a zipped bug report (bugreportz)
+    path: /system/bin/dumpstate
+    arguments:
+    - -S
+    sockets:
+    - name: dumpstate
+      type: stream
+      perm: '0660'
+      user: shell
+      group: log
+    classes:
+    - main
+    disabled: true
+    oneshot: true
+    user: root
+    rc_file: frameworks/native/cmds/dumpstate/dumpstate.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/dumpstate/dumpstate.rc#L15
+  gatekeeperd:
+    description: 'Gatekeeper daemon: enrolls and verifies the lock screen credential through the Gatekeeper
+      HAL'
+    path: /system/bin/gatekeeperd
+    arguments:
+    - /data/misc/gatekeeper
+    classes:
+    - late_start
+    user: system
+    task_profiles:
+    - ServiceCapacityLow
+    rc_file: system/core/gatekeeperd/gatekeeperd.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/gatekeeperd/gatekeeperd.rc#L1
+    started_by:
+    - trigger: onrestart of servicemanager
+      command: restart gatekeeperd
+      source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/servicemanager/servicemanager.rc#L1
+  gpu:
+    description: 'GPU service (gpuservice): GPU memory and stats, driver info for the framework'
+    path: /system/bin/gpuservice
+    classes:
+    - core
+    user: gpu_service
+    groups:
+    - graphics
+    - readtracefs
+    rc_file: frameworks/native/services/gpuservice/gpuservice.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/gpuservice/gpuservice.rc#L1
+  hidservice:
+    description: Lazy AIDL service for HID devices (interface aidl hid)
+    path: /system/bin/hidservice
+    interfaces:
+    - type: aidl
+      name: hid
+    disabled: true
+    oneshot: true
+    user: system
+    groups:
+    - system
+    rc_file: frameworks/native/services/hidservice/hidservice.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/hidservice/hidservice.rc#L1
+  idmap2d:
+    description: Creates and verifies idmap files used for runtime resource overlays (RROs)
+    path: /system/bin/idmap2d
+    classes:
+    - main
+    user: system
+    groups:
+    - system
+    rc_file: frameworks/base/cmds/idmap2/idmap2d/idmap2d.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_base/blob/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/cmds/idmap2/idmap2d/idmap2d.rc#L1
+  incidentd:
+    description: Collects incident reports (dumpsys sections, logs, traces) on request
+    path: /system/bin/incidentd
+    classes:
+    - main
+    user: incidentd
+    groups:
+    - incidentd
+    - log
+    - readproc
+    capabilities:
+    - KILL
+    - SYS_PTRACE
+    rc_file: frameworks/base/cmds/incidentd/incidentd.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_base/blob/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/cmds/incidentd/incidentd.rc#L15
+  init_dev_config:
+    description: Vendor binary run before apexd bootstrap for early per-SKU device configuration and sysprops
+      (per init.rc comment)
+    path: ${ro.vendor.init_dev_config.path}
+    oneshot: true
+    user: system
+    seclabel: u:r:init_dev_config:s0
+    rc_file: system/core/rootdir/init.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1255
+    started_by:
+    - trigger: early-init
+      command: exec_start init_dev_config
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L15
+  installd:
+    description: 'Package install helper: creates and removes app data directories and runs dexopt steps
+      for the PackageManager'
+    path: /system/bin/installd
+    classes:
+    - main
+    user: root
+    capabilities:
+    - CHOWN
+    - DAC_OVERRIDE
+    - DAC_READ_SEARCH
+    - FOWNER
+    - FSETID
+    - KILL
+    - SETGID
+    - SETUID
+    - SYS_ADMIN
+    rc_file: frameworks/native/cmds/installd/installd.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/installd/installd.rc#L2
+  kcmdlinemodprobe:
+    description: Loads kernel modules named on the kernel command line, at early-init
+    path: /system/bin/kcmdlinemodprobe
+    user: root
+    groups:
+    - root
+    oneshot: true
+    disabled: true
+    rc_file: system/extras/kcmdlinemodprobe/kcmdlinemodprobe.rc
+    source: https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/kcmdlinemodprobe/kcmdlinemodprobe.rc#L15
+    started_by:
+    - trigger: early-init
+      command: start kcmdlinemodprobe
+      source: https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/kcmdlinemodprobe/kcmdlinemodprobe.rc#L21
+  llkd-0:
+    description: Live-lock daemon that watches for threads stuck in D or Z state (non-debuggable builds)
+    path: /system/bin/llkd
+    classes:
+    - late_start
+    disabled: true
+    user: llkd
+    groups:
+    - llkd
+    - readproc
+    capabilities:
+    - KILL
+    - IPC_LOCK
+    files:
+    - path: /dev/kmsg
+      type: w
+    - path: /proc/sysrq-trigger
+      type: w
+    task_profiles:
+    - ServiceCapacityLow
+    rc_file: system/core/llkd/llkd.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/llkd/llkd.rc#L37
+    started_by:
+    - trigger: property:llk.enable=true
+      command: start llkd-${ro.debuggable:-0}
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/llkd/llkd.rc#L34
+  llkd-1:
+    description: Live-lock daemon, debuggable build variant with extra capabilities
+    path: /system/bin/llkd
+    classes:
+    - late_start
+    disabled: true
+    user: llkd
+    groups:
+    - llkd
+    - readproc
+    capabilities:
+    - KILL
+    - IPC_LOCK
+    - SYS_PTRACE
+    - DAC_OVERRIDE
+    - SYS_ADMIN
+    files:
+    - path: /dev/kmsg
+      type: w
+    - path: /proc/sysrq-trigger
+      type: w
+    task_profiles:
+    - ServiceCapacityLow
+    rc_file: system/core/llkd/llkd-debuggable.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/llkd/llkd-debuggable.rc#L11
+    started_by:
+    - trigger: property:llk.enable=true
+      command: start llkd-${ro.debuggable:-0}
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/llkd/llkd.rc#L34
+  logcatd:
+    description: Persistent logcat that writes logs to /data/misc/logd when enabled
+    path: /system/bin/logcatd
+    arguments:
+    - -L
+    - -b
+    - ${logd.logpersistd.buffer:-all}
+    - -v
+    - threadtime
+    - -v
+    - usec
+    - -v
+    - printable
+    - -v
+    - uid
+    - -D
+    - -f
+    - /data/misc/logd/logcat
+    - -r
+    - ${logd.logpersistd.rotate_kbytes:-2048}
+    - -n
+    - ${logd.logpersistd.size:-256}
+    - --id=${ro.build.id}
+    classes:
+    - late_start
+    disabled: true
+    user: logd
+    groups:
+    - log
+    task_profiles:
+    - ServiceCapacityLow
+    oom_score_adjust: '-600'
+    rc_file: system/logging/logcat/logcatd.rc
+    source: https://github.com/GrapheneOS/platform_system_logging/blob/c9c510f8657ae7a57295409d3c24301122c4105b/logcat/logcatd.rc#L55
+    started_by:
+    - trigger: property:logd.logpersistd.enable=true && property:logd.logpersistd=logcatd
+      command: start logcatd
+      source: https://github.com/GrapheneOS/platform_system_logging/blob/c9c510f8657ae7a57295409d3c24301122c4105b/logcat/logcatd.rc#L32
+  logd:
+    description: 'Logging daemon: owns the log buffers and the logd, logdr and logdw sockets'
+    path: /system/bin/logd
+    sockets:
+    - name: logd
+      type: stream
+      perm: '0666'
+      user: logd
+      group: logd
+    - name: logdr
+      type: seqpacket
+      perm: '0666'
+      user: logd
+      group: logd
+    - name: logdw
+      type: dgram+passcred
+      perm: '0222'
+      user: logd
+      group: logd
+    files:
+    - path: /proc/kmsg
+      type: r
+    - path: /dev/kmsg
+      type: w
+    user: logd
+    groups:
+    - logd
+    - system
+    - package_info
+    - readproc
+    capabilities:
+    - SYSLOG
+    - AUDIT_CONTROL
+    priority: 10
+    task_profiles:
+    - ServiceCapacityLow
+    onrestart:
+    - setprop logd.ready false
+    rc_file: system/logging/logd/logd.rc
+    source: https://github.com/GrapheneOS/platform_system_logging/blob/c9c510f8657ae7a57295409d3c24301122c4105b/logd/logd.rc#L1
+    started_by:
+    - trigger: init
+      command: start logd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L112
+  logd-auditctl:
+    description: Limits the SELinux denial rate (default 5 per second, per logd.rc comment)
+    path: /system/bin/auditctl
+    arguments:
+    - -r
+    - ${persist.logd.audit.rate:-5}
+    oneshot: true
+    disabled: true
+    user: logd
+    groups:
+    - logd
+    capabilities:
+    - AUDIT_CONTROL
+    rc_file: system/logging/logd/logd.rc
+    source: https://github.com/GrapheneOS/platform_system_logging/blob/c9c510f8657ae7a57295409d3c24301122c4105b/logd/logd.rc#L22
+    started_by:
+    - trigger: property:sys.boot_completed=1
+      command: start logd-auditctl
+      source: https://github.com/GrapheneOS/platform_system_logging/blob/c9c510f8657ae7a57295409d3c24301122c4105b/logd/logd.rc#L35
+    - trigger: property:persist.logd.audit.rate=*
+      command: start logd-auditctl
+      source: https://github.com/GrapheneOS/platform_system_logging/blob/c9c510f8657ae7a57295409d3c24301122c4105b/logd/logd.rc#L38
+  logd-reinit:
+    description: Tells logd to reinitialize once /data is available
+    path: /system/bin/logd
+    arguments:
+    - --reinit
+    oneshot: true
+    disabled: true
+    user: logd
+    groups:
+    - logd
+    task_profiles:
+    - ServiceCapacityLow
+    rc_file: system/logging/logd/logd.rc
+    source: https://github.com/GrapheneOS/platform_system_logging/blob/c9c510f8657ae7a57295409d3c24301122c4105b/logd/logd.rc#L14
+    started_by:
+    - trigger: post-fs-data
+      command: start logd-reinit
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+  lpdumpd:
+    description: Dumps logical partition (super) metadata on request
+    path: /system/bin/lpdumpd
+    oneshot: true
+    disabled: true
+    user: system
+    groups:
+    - system
+    files:
+    - path: /dev/block/by-name/${ro.boot.super_partition:-super}
+      type: r
+    - path: /dev/block/by-name/${ro.boot.super_partition:-NO_SUCH_DEVICE}${ro.boot.slot_suffix:-_NO_SUCH_SUFFIX}
+      type: r
+    rc_file: system/extras/partition_tools/lpdumpd.rc
+    source: https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/partition_tools/lpdumpd.rc#L17
+    started_by:
+    - trigger: property:sys.lpdumpd=start
+      command: start lpdumpd
+      source: https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/partition_tools/lpdumpd.rc#L31
+  mainline_aconfigd_bootstrap_init:
+    description: aconfigd-mainline bootstrap step that prepares aconfig flag storage early in boot
+    path: /apex/com.android.configinfrastructure/bin/aconfigd-mainline
+    arguments:
+    - bootstrap-init
+    classes:
+    - core
+    user: system
+    groups:
+    - system
+    oneshot: true
+    disabled: true
+    files:
+    - path: /dev/kmsg
+      type: w
+    rc_file: packages/modules/ConfigInfrastructure/apex/configinfrastructure.rc
+    source: https://github.com/GrapheneOS/platform_packages_modules_ConfigInfrastructure/blob/1e8ea321c04d57cff55385fa507beeeb67e51b66/apex/configinfrastructure.rc#L15
+  mainline_aconfigd_init:
+    description: aconfigd-mainline init step that sets up aconfig flag storage for mainline modules
+    path: /apex/com.android.configinfrastructure/bin/aconfigd-mainline
+    arguments:
+    - init
+    classes:
+    - core
+    user: system
+    groups:
+    - system
+    oneshot: true
+    disabled: true
+    files:
+    - path: /dev/kmsg
+      type: w
+    rc_file: packages/modules/ConfigInfrastructure/apex/configinfrastructure.rc
+    source: https://github.com/GrapheneOS/platform_packages_modules_ConfigInfrastructure/blob/1e8ea321c04d57cff55385fa507beeeb67e51b66/apex/configinfrastructure.rc#L25
+    started_by:
+    - trigger: post-fs-data
+      command: exec_start mainline_aconfigd_init
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+  mainline_aconfigd_socket_service:
+    description: aconfigd-mainline daemon serving aconfig flag override requests over a socket
+    path: /apex/com.android.configinfrastructure/bin/aconfigd-mainline
+    arguments:
+    - start-socket
+    classes:
+    - core
+    user: system
+    groups:
+    - system
+    oneshot: true
+    disabled: true
+    files:
+    - path: /dev/kmsg
+      type: w
+    sockets:
+    - name: aconfigd_mainline
+      type: stream
+      perm: '666'
+      user: system
+      group: system
+    rc_file: packages/modules/ConfigInfrastructure/apex/configinfrastructure.rc
+    source: https://github.com/GrapheneOS/platform_packages_modules_ConfigInfrastructure/blob/1e8ea321c04d57cff55385fa507beeeb67e51b66/apex/configinfrastructure.rc#L35
+    started_by:
+    - trigger: post-fs-data
+      command: start mainline_aconfigd_socket_service
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+  media:
+    description: mediaserver; hosts media player services
+    path: /system/bin/mediaserver
+    classes:
+    - main
+    user: media
+    groups:
+    - audio
+    - camera
+    - inet
+    - net_bt
+    - net_bt_admin
+    - net_bw_acct
+    - drmrpc
+    - mediadrm
+    ioprio:
+      class: rt
+      priority: 4
+    task_profiles:
+    - ProcessCapacityHigh
+    - HighPerformance
+    rc_file: frameworks/av/media/mediaserver/mediaserver.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/mediaserver/mediaserver.rc#L4
+    started_by:
+    - trigger: onrestart of zygote
+      command: restart media
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote32.rc#L1
+    - trigger: onrestart of zygote
+      command: restart media
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote64.rc#L1
+    variants:
+    - path: /system/bin/mediaserver64
+      rc_file: frameworks/av/media/mediaserver/mediaserver.zygote64.rc
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/mediaserver/mediaserver.zygote64.rc#L1
+    - path: /system/bin/mediaserver32
+      rc_file: frameworks/av/media/mediaserver/mediaserver.zygote64_32.rc
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/mediaserver/mediaserver.zygote64_32.rc#L1
+  media.codeclist.generator:
+    description: Generates the list of available media codecs
+    path: /system/bin/mediacodeclist_generator
+    classes:
+    - main
+    user: media
+    groups:
+    - media
+    interfaces:
+    - type: aidl
+      name: media.codeclist.generator
+    oneshot: true
+    disabled: true
+    rc_file: frameworks/av/media/mediacodeclist_generator/media.codeclist.generator.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/mediacodeclist_generator/media.codeclist.generator.rc#L1
+  media.swcodec:
+    description: Software media codec service shipped in the com.android.media.swcodec APEX
+    path: /apex/com.android.media.swcodec/bin/mediaswcodec
+    classes:
+    - main
+    user: mediacodec
+    groups:
+    - camera
+    - drmrpc
+    - mediadrm
+    ioprio:
+      class: rt
+      priority: 4
+    writepid:
+    - /dev/cpuset/foreground/tasks
+    rc_file: frameworks/av/apex/mediaswcodec.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/apex/mediaswcodec.rc#L4
+  media.transcoding:
+    description: Media transcoding service from the com.android.media APEX
+    path: /apex/com.android.media/bin/mediatranscoding
+    classes:
+    - main
+    user: media
+    groups:
+    - media
+    ioprio:
+      class: rt
+      priority: 4
+    writepid:
+    - /dev/cpuset/system-background/tasks
+    interfaces:
+    - type: aidl
+      name: media.transcoding
+    disabled: true
+    rc_file: frameworks/av/apex/mediatranscoding.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/apex/mediatranscoding.rc#L8
+  media.tuner:
+    description: TV tuner service (mediatuner)
+    path: /system/bin/mediatuner
+    classes:
+    - main
+    groups:
+    - media
+    user: root
+    ioprio:
+      class: rt
+      priority: 4
+    task_profiles:
+    - ProcessCapacityHigh
+    - HighPerformance
+    interfaces:
+    - type: aidl
+      name: media.tuner
+    oneshot: true
+    disabled: true
+    rc_file: frameworks/av/services/tuner/mediatuner.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/services/tuner/mediatuner.rc#L4
+    started_by:
+    - trigger: property:tuner.server.enable=true
+      command: enable media.tuner
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/services/tuner/mediatuner.rc#L14
+    - trigger: onrestart of zygote
+      command: restart --only-if-running media.tuner
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote32.rc#L1
+    - trigger: onrestart of zygote
+      command: restart --only-if-running media.tuner
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote64.rc#L1
+  mediaextractor:
+    description: Sandboxed process that parses media container files
+    path: /system/bin/mediaextractor
+    classes:
+    - main
+    user: mediaex
+    groups:
+    - drmrpc
+    - mediadrm
+    ioprio:
+      class: rt
+      priority: 4
+    task_profiles:
+    - ProcessCapacityHigh
+    rc_file: frameworks/av/services/mediaextractor/mediaextractor.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/services/mediaextractor/mediaextractor.rc#L1
+  mediametrics:
+    description: Collects media playback and recording metrics
+    path: /system/bin/mediametrics
+    classes:
+    - main
+    user: media
+    groups:
+    - media
+    ioprio:
+      class: rt
+      priority: 4
+    task_profiles:
+    - ProcessCapacityHigh
+    - HighPerformance
+    updatable: true
+    rc_file: frameworks/av/services/mediametrics/mediametrics.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/services/mediametrics/mediametrics.rc#L1
+  microfuchsiad:
+    description: Starts and manages the microfuchsia VM
+    path: /apex/com.android.microfuchsia/bin/microfuchsiad
+    classes:
+    - main
+    user: root
+    groups:
+    - system
+    capabilities:
+    - SYS_NICE
+    rc_file: packages/modules/Virtualization/microfuchsia/apex/microfuchsia.rc
+    source: https://github.com/GrapheneOS/platform_packages_modules_Virtualization/blob/52a278e3355aeffb1bd87e355a17a76a75d228a6/microfuchsia/apex/microfuchsia.rc#L15
+  misctrl:
+    description: One-shot tool run at boot that reads and updates the misc partition (bootloader message
+      area)
+    path: /system/bin/misctrl
+    user: root
+    classes:
+    - core
+    oneshot: true
+    rc_file: bootable/recovery/bootloader_message/misctrl.rc
+    source: https://github.com/GrapheneOS/platform_bootable_recovery/blob/e22a98009c3411d2abb521998a75b09aeb223ba1/bootloader_message/misctrl.rc#L1
+  native_serial:
+    description: Native serial port service (interface aidl native_serial)
+    path: /system_ext/bin/serialservice
+    interfaces:
+    - type: aidl
+      name: native_serial
+    classes:
+    - late_start
+    oneshot: true
+    disabled: true
+    user: system
+    groups:
+    - system
+    rc_file: frameworks/native/services/serialservice/serialservice.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/serialservice/serialservice.rc#L1
+  netd:
+    description: 'Network daemon: interfaces, routing, firewall, DNS proxy and traffic accounting via
+      BPF'
+    path: /system/bin/netd
+    disabled: true
+    classes:
+    - main
+    capabilities:
+    - CHOWN
+    - DAC_OVERRIDE
+    - DAC_READ_SEARCH
+    - FOWNER
+    - IPC_LOCK
+    - KILL
+    - NET_ADMIN
+    - NET_BIND_SERVICE
+    - NET_RAW
+    - SETUID
+    - SETGID
+    user: root
+    groups:
+    - root
+    - net_admin
+    rlimits:
+    - resource: memlock
+      cur: '1073741824'
+      max: '1073741824'
+    sockets:
+    - name: dnsproxyd
+      type: stream
+      perm: '0660'
+      user: root
+      group: inet
+    - name: mdns
+      type: stream
+      perm: '0660'
+      user: root
+      group: system
+    - name: fwmarkd
+      type: stream
+      perm: '0660'
+      user: root
+      group: inet
+    updatable: true
+    onrestart:
+    - restart zygote
+    - restart zygote_secondary
+    rc_file: system/netd/server/netd.rc
+    source: https://github.com/GrapheneOS/platform_system_netd/blob/478ae94cef5381723008fe4cbbb23fa0ed89abdf/server/netd.rc#L17
+    started_by:
+    - trigger: load-bpf-programs
+      command: start netd
+      source: https://github.com/GrapheneOS/platform_packages_modules_Connectivity/blob/0aadd7d299818ab59e0b8e231dd280e5bf214e2e/bpf/loader/netbpfload.rc#L40
+    - trigger: onrestart of zygote
+      command: restart netd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote32.rc#L1
+    - trigger: onrestart of zygote
+      command: restart netd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote64.rc#L1
+  netd1shot:
+    description: One-shot netd self test during boot after BPF programs load; failure triggers reboot
+      (per netd.rc comment)
+    path: /system/bin/netd
+    arguments:
+    - oneshot
+    disabled: true
+    classes:
+    - main
+    capabilities:
+    - CHOWN
+    - DAC_OVERRIDE
+    - DAC_READ_SEARCH
+    - FOWNER
+    - IPC_LOCK
+    - KILL
+    - NET_ADMIN
+    - NET_BIND_SERVICE
+    - NET_RAW
+    - SETUID
+    - SETGID
+    user: root
+    groups:
+    - root
+    - net_admin
+    rlimits:
+    - resource: memlock
+      cur: '1073741824'
+      max: '1073741824'
+    updatable: true
+    files:
+    - path: /dev/kmsg
+      type: w
+    oneshot: true
+    reboot_on_failure: reboot,netd1shot-fail
+    rc_file: system/netd/server/netd.rc
+    source: https://github.com/GrapheneOS/platform_system_netd/blob/478ae94cef5381723008fe4cbbb23fa0ed89abdf/server/netd.rc#L3
+    started_by:
+    - trigger: load-bpf-programs
+      command: exec_start netd1shot
+      source: https://github.com/GrapheneOS/platform_packages_modules_Connectivity/blob/0aadd7d299818ab59e0b8e231dd280e5bf214e2e/bpf/loader/netbpfload.rc#L40
+  prefetch_apex_record:
+    description: Records the files read during APEX activation for prefetching
+    path: /system/bin/prefetch
+    arguments:
+    - record
+    - --duration
+    - ${ro.prefetch_boot.duration_s:-0}
+    - --include-mount-prefix
+    - /apex
+    - --tracing-instance
+    - prefetch_apex
+    - --build-fingerprint-path
+    - /metadata/prefetch/apex_build_fingerprint
+    user: root
+    groups:
+    - root
+    - system
+    disabled: true
+    oneshot: true
+    rc_file: system/core/init/libprefetch/prefetch/prefetch.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/libprefetch/prefetch/prefetch.rc#L39
+  prefetch_apex_replay:
+    description: Replays the APEX prefetch list
+    path: /system/bin/prefetch
+    arguments:
+    - replay
+    - --io-depth
+    - ${ro.prefetch_boot.io_depth:-2}
+    - --max-fds
+    - ${ro.prefetch_boot.max_fds:-1024}
+    - --path
+    - /metadata/prefetch/prefetch_apex.pack
+    - --build-fingerprint-path
+    - /metadata/prefetch/apex_build_fingerprint
+    - --record-metrics
+    - ${ro.prefetch_boot.record_metrics:-true}
+    user: root
+    groups:
+    - root
+    - system
+    disabled: true
+    oneshot: true
+    rc_file: system/core/init/libprefetch/prefetch/prefetch.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/libprefetch/prefetch/prefetch.rc#L45
+  prefetch_record:
+    description: Records the files read during boot so later boots can prefetch them
+    path: /system/bin/prefetch
+    arguments:
+    - record
+    - --duration
+    - ${ro.prefetch_boot.duration_s:-0}
+    user: root
+    groups:
+    - root
+    - system
+    disabled: true
+    oneshot: true
+    rc_file: system/core/init/libprefetch/prefetch/prefetch.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/libprefetch/prefetch/prefetch.rc#L27
+  prefetch_replay:
+    description: Replays a recorded boot prefetch list to warm the page cache
+    path: /system/bin/prefetch
+    arguments:
+    - replay
+    - --io-depth
+    - ${ro.prefetch_boot.io_depth:-2}
+    - --max-fds
+    - ${ro.prefetch_boot.max_fds:-1024}
+    - --record-metrics
+    - ${ro.prefetch_boot.record_metrics:-true}
+    user: root
+    groups:
+    - root
+    - system
+    disabled: true
+    oneshot: true
+    rc_file: system/core/init/libprefetch/prefetch/prefetch.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/libprefetch/prefetch/prefetch.rc#L33
+  profcollectctl_set_property:
+    description: Runs profcollectctl to apply profcollect configuration properties
+    path: /system/bin/profcollectctl
+    arguments:
+    - set-property
+    classes:
+    - main
+    user: root
+    groups:
+    - root
+    - shell
+    disabled: true
+    oneshot: true
+    rc_file: system/extras/profcollectd/profcollectd.rc
+    source: https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/profcollectd/profcollectd.rc#L10
+    started_by:
+    - trigger: property:sys.boot_completed=1
+      command: start profcollectctl_set_property
+      source: https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/profcollectd/profcollectd.rc#L29
+  profcollectd:
+    description: Collects and processes profiles (ETM/LBR traces) for profile-guided optimization
+    path: /system/bin/profcollectd
+    classes:
+    - late_start
+    disabled: true
+    oneshot: true
+    user: profcollectd
+    groups:
+    - profcollectd
+    - readproc
+    - wakelock
+    - package_info
+    capabilities:
+    - SYS_PTRACE
+    task_profiles:
+    - ServiceCapacityLow
+    rc_file: system/extras/profcollectd/profcollectd.rc
+    source: https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/profcollectd/profcollectd.rc#L1
+    started_by:
+    - trigger: property:sys.boot_completed=1 && property:persist.profcollectd.enabled=true
+      command: start profcollectd
+      source: https://github.com/GrapheneOS/platform_system_extras/blob/7ea2595d8a2d0938bcb185f94a373f54b4d1d08f/profcollectd/profcollectd.rc#L35
+  rpmb_mock:
+    description: Serves a file-backed mock RPMB device over a socket
+    path: /vendor/bin/rpmb_dev
+    arguments:
+    - --dev
+    - /mnt/vendor/persist/ss/RPMB_DATA
+    - --sock
+    - rpmb_mock
+    classes:
+    - main
+    disabled: true
+    user: system
+    groups:
+    - system
+    sockets:
+    - name: rpmb_mock
+      type: stream
+      perm: '660'
+      user: system
+      group: system
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.rc#L28
+    started_by:
+    - trigger: post-fs
+      command: start rpmb_mock
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.rc#L2
+  rpmb_mock_desktop:
+    description: Serves the mock RPMB device on desktop devices
+    path: /vendor/bin/rpmb_dev.desktop
+    arguments:
+    - --dev
+    - /mnt/vendor/secure_storage_rpmb/RPMB_DATA
+    - --sock
+    - rpmb_mock_desktop
+    disabled: true
+    user: system
+    groups:
+    - system
+    sockets:
+    - name: rpmb_mock_desktop
+      type: stream
+      perm: '660'
+      user: system
+      group: system
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L42
+    started_by:
+    - trigger: post-fs && property:ro.boot.boot_source=external
+      command: start rpmb_mock_desktop
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L51
+  rpmb_mock_init:
+    description: Initializes a file-backed mock RPMB device for Trusty secure storage
+    path: /vendor/bin/rpmb_dev
+    arguments:
+    - --dev
+    - /mnt/vendor/persist/ss/RPMB_DATA
+    - --init
+    - --size
+    - '2048'
+    disabled: true
+    user: system
+    groups:
+    - system
+    oneshot: true
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.rc#L22
+    started_by:
+    - trigger: post-fs
+      command: exec_start rpmb_mock_init
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.rc#L2
+  rpmb_mock_init_desktop:
+    description: Initializes the mock RPMB file on desktop devices
+    path: /vendor/bin/rpmb_dev.desktop
+    arguments:
+    - --dev
+    - /mnt/vendor/secure_storage_rpmb/RPMB_DATA
+    - --init
+    - --size
+    - '2048'
+    disabled: true
+    user: system
+    groups:
+    - system
+    oneshot: true
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L35
+    started_by:
+    - trigger: post-fs && property:ro.boot.boot_source=external
+      command: exec_start rpmb_mock_init_desktop
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L51
+  rpmb_mock_init_system:
+    description: Initializes the mock RPMB file for the Trusty security VM
+    path: /system_ext/bin/rpmb_dev.system
+    arguments:
+    - --dev
+    - /mnt/secure_storage_rpmb_system/persist/RPMB_DATA
+    - --init
+    - --size
+    - '2048'
+    disabled: true
+    user: system
+    groups:
+    - system
+    oneshot: true
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.system.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.system.rc#L10
+    started_by:
+    - trigger: post-fs && property:ro.boot.boot_source=external && property:trusty.security_vm.nonsecure_vm_ready=1
+        && property:trusty.security_vm.vm_cid=*
+      command: exec_start rpmb_mock_init_system
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L56
+    - trigger: post-fs && property:trusty.security_vm.nonsecure_vm_ready=1 && property:trusty.security_vm.vm_cid=*
+      command: exec_start rpmb_mock_init_system
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.system.rc#L34
+    variants:
+    - path: /system_ext/bin/rpmb_dev.desktop.system
+      rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L24
+  rpmb_mock_init_wv_system:
+    description: Initializes the mock RPMB file for the Trusty Widevine VM
+    path: /system_ext/bin/rpmb_dev.wv.system
+    arguments:
+    - --dev
+    - /mnt/secure_storage_rpmb_wv_system/persist/RPMB_DATA
+    - --init
+    - --size
+    - '2048'
+    disabled: true
+    user: system
+    groups:
+    - system
+    oneshot: true
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.wv.system.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.wv.system.rc#L10
+    started_by:
+    - trigger: early-boot
+      command: exec_start rpmb_mock_init_wv_system
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.wv.system.rc#L26
+  rpmb_mock_system:
+    description: Serves the mock RPMB device for the Trusty security VM
+    path: /system_ext/bin/rpmb_dev.system
+    arguments:
+    - --dev
+    - /mnt/secure_storage_rpmb_system/persist/RPMB_DATA
+    - --sock
+    - rpmb_mock_system
+    disabled: true
+    user: system
+    groups:
+    - system
+    sockets:
+    - name: rpmb_mock_system
+      type: stream
+      perm: '660'
+      user: system
+      group: system
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.system.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.system.rc#L17
+    started_by:
+    - trigger: post-fs && property:ro.boot.boot_source=external && property:trusty.security_vm.nonsecure_vm_ready=1
+        && property:trusty.security_vm.vm_cid=*
+      command: start rpmb_mock_system
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L56
+    - trigger: post-fs && property:trusty.security_vm.nonsecure_vm_ready=1 && property:trusty.security_vm.vm_cid=*
+      command: start rpmb_mock_system
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.system.rc#L34
+    variants:
+    - path: /system_ext/bin/rpmb_dev.desktop.system
+      rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L31
+  rpmb_mock_wv_system:
+    description: Serves the mock RPMB device for the Trusty Widevine VM
+    path: /system_ext/bin/rpmb_dev.wv.system
+    arguments:
+    - --dev
+    - /mnt/secure_storage_rpmb_wv_system/persist/RPMB_DATA
+    - --sock
+    - rpmb_mock_wv_system
+    disabled: true
+    user: system
+    groups:
+    - system
+    sockets:
+    - name: rpmb_mock_wv_system
+      type: stream
+      perm: '660'
+      user: system
+      group: system
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.wv.system.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.wv.system.rc#L17
+    started_by:
+    - trigger: early-boot
+      command: start rpmb_mock_wv_system
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.wv.system.rc#L26
+  rss_hwm_reset:
+    description: Resets the RSS high water mark of processes when sys.rss_hwm_reset.on is set
+    path: /system/bin/rss_hwm_reset
+    classes:
+    - late_start
+    disabled: true
+    oneshot: true
+    user: nobody
+    groups:
+    - nobody
+    - readproc
+    task_profiles:
+    - ServiceCapacityLow
+    capabilities:
+    - DAC_OVERRIDE
+    rc_file: frameworks/native/cmds/rss_hwm_reset/rss_hwm_reset.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/rss_hwm_reset/rss_hwm_reset.rc#L15
+    started_by:
+    - trigger: property:sys.rss_hwm_reset.on=1
+      command: start rss_hwm_reset
+      source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/rss_hwm_reset/rss_hwm_reset.rc#L24
+  servicemanager:
+    description: Binder context manager for the framework (/dev/binder); registry of AIDL services
+    path: /system/bin/servicemanager
+    classes:
+    - core
+    - animation
+    user: system
+    groups:
+    - system
+    - readproc
+    critical: true
+    files:
+    - path: /dev/kmsg
+      type: w
+    onrestart:
+    - setprop servicemanager.ready false
+    - restart --only-if-running apexd
+    - restart audioserver
+    - restart gatekeeperd
+    - class_restart --only-enabled main
+    - class_restart --only-enabled hal
+    - class_restart --only-enabled early_hal
+    task_profiles:
+    - ProcessCapacityHigh
+    shutdown: critical
+    rc_file: frameworks/native/cmds/servicemanager/servicemanager.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/servicemanager/servicemanager.rc#L1
+    started_by:
+    - trigger: init
+      command: start servicemanager
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L112
+  setup-bcb:
+    description: uncrypt mode that writes the bootloader control block (BCB) to request a reboot into
+      recovery
+    path: /system/bin/uncrypt
+    arguments:
+    - --setup-bcb
+    classes:
+    - main
+    sockets:
+    - name: uncrypt
+      type: stream
+      perm: '600'
+      user: system
+      group: system
+    disabled: true
+    oneshot: true
+    user: root
+    rc_file: bootable/recovery/uncrypt/uncrypt.rc
+    source: https://github.com/GrapheneOS/platform_bootable_recovery/blob/e22a98009c3411d2abb521998a75b09aeb223ba1/uncrypt/uncrypt.rc#L8
+  spiproxyd:
+    description: Proxies SPI traffic between Trusty and a device over a virtio port
+    path: /vendor/bin/spiproxyd
+    arguments:
+    - -t
+    - /dev/trusty-ipc-dev0
+    - -s
+    - /dev/vport3p2
+    - -p
+    - com.android.trusty.spi.proxy
+    classes:
+    - main
+    user: system
+    groups:
+    - system
+    oneshot: true
+    rc_file: system/core/trusty/utils/spiproxyd/proxy.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/spiproxyd/proxy.rc#L15
+  statsd:
+    description: Statistics daemon that collects atoms and metrics for the StatsD mainline module
+    path: /apex/com.android.os.statsd/bin/statsd
+    classes:
+    - main
+    sockets:
+    - name: statsdw
+      type: dgram+passcred
+      perm: '0222'
+      user: statsd
+      group: statsd
+    user: statsd
+    groups:
+    - statsd
+    - log
+    task_profiles:
+    - ProcessCapacityHigh
+    - HighEnergySaving
+    rc_file: packages/modules/StatsD/apex/statsd.rc
+    source: https://github.com/GrapheneOS/platform_packages_modules_StatsD/blob/23b6a73e1dce8d5b801d9c4740c443e8011cc11a/apex/statsd.rc#L15
+    started_by:
+    - trigger: zygote-start
+      command: start statsd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1058
+  storaged:
+    description: Collects storage I/O statistics and storage device health
+    path: /system/bin/storaged
+    classes:
+    - main
+    capabilities:
+    - DAC_READ_SEARCH
+    priority: 10
+    task_profiles:
+    - ServiceCapacityLow
+    user: root
+    groups:
+    - package_info
+    rc_file: system/core/storaged/storaged.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/storaged/storaged.rc#L1
+  storageproxyd:
+    description: Proxies Trusty secure storage requests to RPMB and the file system
+    path: /vendor/bin/storageproxyd
+    arguments:
+    - -d
+    - ${ro.hardware.trusty_ipc_dev:-/dev/trusty-ipc-dev0}
+    - -r
+    - /dev/socket/rpmb_mock
+    - -p
+    - /data/vendor/ss
+    - -t
+    - sock
+    classes:
+    - early_hal
+    user: system
+    groups:
+    - system
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.rc#L16
+    started_by:
+    - trigger: post-fs-data
+      command: restart storageproxyd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.rc#L7
+  storageproxyd_desktop:
+    description: Trusty secure storage proxy for desktop devices
+    path: /system_ext/bin/storageproxyd.system
+    arguments:
+    - --trusty_dev
+    - ${storageproxyd_system.trusty_ipc_dev:-/dev/trusty-ipc-dev0}
+    - --data_path
+    - /data/secure_storage_system
+    - --file_storage_mapping
+    - 0:/dev/block/by-name/desktop_security_storage
+    - --file_storage_mapping_no_link
+    - persist/0:/dev/block/by-name/desktop_security_persist
+    - --dev_type
+    - sock
+    disabled: true
+    user: system
+    groups:
+    - system
+    critical:
+      target: recovery
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L1
+    started_by:
+    - trigger: late-fs && property:ro.boot.boot_source=internal
+      command: start storageproxyd_desktop
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L25
+    - trigger: post-fs && property:ro.boot.boot_source=internal && property:ro.vendor.trusty.security_vm_cid=*
+      command: restart storageproxyd_desktop
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L60
+    - trigger: post-fs-data && property:ro.boot.boot_source=internal && property:ro.vendor.trusty.security_vm_cid=*
+      command: restart storageproxyd_desktop
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L65
+    - trigger: late-fs && property:ro.boot.boot_source=internal && property:trusty.security_vm.nonsecure_vm_ready=1
+        && property:trusty.security_vm.vm_cid=*
+      command: start storageproxyd_desktop
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L40
+    - trigger: post-fs-data && property:ro.boot.boot_source=internal && property:trusty.security_vm.nonsecure_vm_ready=1
+        && property:storageproxyd_system.trusty_ipc_dev=*
+      command: restart storageproxyd_desktop
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L71
+    variants:
+    - path: /vendor/bin/storageproxyd
+      arguments:
+      - --trusty_dev
+      - ${ro.vendor.trusty.security_vm_cid:-/dev/trusty-ipc-dev0}
+      - --data_path
+      - /data/vendor/secure_storage
+      - --file_storage_mapping
+      - 0:/dev/block/by-name/desktop_security_storage
+      - --file_storage_mapping_no_link
+      - persist/0:/dev/block/by-name/desktop_security_persist
+      - --dev_type
+      - sock
+      rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L1
+  storageproxyd_desktop_ext:
+    description: Trusty secure storage proxy for desktop devices (extended instance)
+    path: /system_ext/bin/storageproxyd.system
+    arguments:
+    - --trusty_dev
+    - ${storageproxyd_system.trusty_ipc_dev:-/dev/trusty-ipc-dev0}
+    - --rpmb_dev
+    - /dev/socket/rpmb_mock_system
+    - --data_path
+    - /data/secure_storage_system
+    - --file_storage_mapping
+    - 0:/dev/block/by-name/desktop_security_storage
+    - --file_storage_mapping_no_link
+    - persist/0:/dev/block/by-name/desktop_security_persist
+    - --dev_type
+    - sock
+    disabled: true
+    user: system
+    groups:
+    - system
+    critical:
+      target: recovery
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L12
+    started_by:
+    - trigger: late-fs && property:ro.boot.boot_source=external
+      command: start storageproxyd_desktop_ext
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L30
+    - trigger: post-fs && property:ro.boot.boot_source=external && property:ro.vendor.trusty.security_vm_cid=*
+      command: restart storageproxyd_desktop_ext
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L72
+    - trigger: post-fs-data && property:ro.boot.boot_source=external && property:ro.vendor.trusty.security_vm_cid=*
+      command: restart storageproxyd_desktop_ext
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L78
+    - trigger: late-fs && property:ro.boot.boot_source=external && property:trusty.security_vm.nonsecure_vm_ready=1
+        && property:storageproxyd_system.trusty_ipc_dev=*
+      command: start storageproxyd_desktop_ext
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L48
+    - trigger: post-fs-data && property:ro.boot.boot_source=external && property:trusty.security_vm.nonsecure_vm_ready=1
+        && property:storageproxyd_system.trusty_ipc_dev=*
+      command: restart storageproxyd_desktop_ext
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.system.rc#L79
+    variants:
+    - path: /vendor/bin/storageproxyd
+      arguments:
+      - --trusty_dev
+      - ${ro.vendor.trusty.security_vm_cid:-/dev/trusty-ipc-dev0}
+      - --rpmb_dev
+      - /dev/socket/rpmb_mock_desktop
+      - --data_path
+      - /data/vendor/secure_storage
+      - --file_storage_mapping
+      - 0:/dev/block/by-name/desktop_security_storage
+      - --file_storage_mapping_no_link
+      - persist/0:/dev/block/by-name/desktop_security_persist
+      - --dev_type
+      - sock
+      rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.desktop.rc#L12
+  storageproxyd_system:
+    description: Secure storage proxy for the Trusty security VM
+    path: /system_ext/bin/storageproxyd.system
+    arguments:
+    - -d
+    - ${storageproxyd_system.trusty_ipc_dev:-/dev/trusty-ipc-dev0}
+    - -r
+    - /dev/socket/rpmb_mock_system
+    - -p
+    - /data/secure_storage_system
+    - -t
+    - sock
+    disabled: true
+    user: system
+    groups:
+    - system
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.system.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.system.rc#L1
+    started_by:
+    - trigger: late-fs && property:trusty.security_vm.nonsecure_vm_ready=1 && property:storageproxyd_system.trusty_ipc_dev=*
+      command: start storageproxyd_system
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.system.rc#L26
+    - trigger: post-fs-data && property:trusty.security_vm.nonsecure_vm_ready=1 && property:storageproxyd_system.trusty_ipc_dev=*
+      command: restart storageproxyd_system
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.system.rc#L56
+  storageproxyd_wv_system:
+    description: Secure storage proxy for the Trusty Widevine VM over vsock
+    path: /system_ext/bin/storageproxyd.system
+    arguments:
+    - -d
+    - VSOCK:${trusty.widevine_vm.vm_cid}:0
+    - -r
+    - /dev/socket/rpmb_mock_wv_system
+    - -p
+    - /data/secure_storage_wv_system
+    - -t
+    - sock
+    disabled: true
+    user: system
+    groups:
+    - system
+    rc_file: system/core/trusty/utils/rpmb_dev/rpmb_dev.wv.system.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.wv.system.rc#L1
+    started_by:
+    - trigger: property:sys.boot_completed=1 && property:trusty.widevine_vm.nonsecure_vm_ready=1 && property:trusty.widevine_vm.vm_cid=*
+      command: start storageproxyd_wv_system
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/rpmb_dev/rpmb_dev.wv.system.rc#L50
+  surfaceflinger:
+    description: 'Display compositor: composes window surfaces and drives the display through the composer
+      HAL'
+    path: /system/bin/surfaceflinger
+    classes:
+    - core
+    - animation
+    user: system
+    groups:
+    - graphics
+    - drmrpc
+    - readproc
+    capabilities:
+    - SYS_NICE
+    onrestart:
+    - restart --only-if-running zygote
+    task_profiles:
+    - HighPerformance
+    rc_file: frameworks/native/services/surfaceflinger/surfaceflinger.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/surfaceflinger/surfaceflinger.rc#L1
+  tombstoned:
+    description: Receives crash dumps from debuggerd and writes tombstones and ANR traces
+    path: /system/bin/tombstoned
+    user: tombstoned
+    groups:
+    - system
+    sockets:
+    - name: tombstoned_crash
+      type: seqpacket
+      perm: '0666'
+      user: system
+      group: system
+    - name: tombstoned_intercept
+      type: seqpacket
+      perm: '0666'
+      user: system
+      group: system
+    - name: tombstoned_java_trace
+      type: seqpacket
+      perm: '0666'
+      user: system
+      group: system
+    task_profiles:
+    - ServiceCapacityLow
+    rc_file: system/core/debuggerd/tombstoned/tombstoned.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/debuggerd/tombstoned/tombstoned.rc#L1
+    started_by:
+    - trigger: post-fs-data
+      command: start tombstoned
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+    variants:
+    - path: /system/bin/tombstoned.microdroid
+      sockets:
+      - name: tombstoned_crash
+        type: seqpacket
+        perm: '0666'
+        user: system
+        group: system
+      - name: tombstoned_intercept
+        type: seqpacket
+        perm: '0666'
+        user: system
+        group: system
+      rc_file: system/core/debuggerd/tombstoned/tombstoned.microdroid.rc
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/debuggerd/tombstoned/tombstoned.microdroid.rc#L1
+  trusty-coverage-controller:
+    description: Collects Trusty code coverage when persist.trusty.coverage.enabled=1
+    path: /vendor/bin/trusty-coverage-controller
+    arguments:
+    - -o
+    - /data/vendor/trusty/coverage
+    classes:
+    - main
+    user: root
+    groups:
+    - drmrpc
+    - root
+    disabled: true
+    rc_file: system/core/trusty/utils/coverage-controller/trusty-coverage-controller.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/coverage-controller/trusty-coverage-controller.rc#L1
+    started_by:
+    - trigger: property:persist.trusty.coverage.enabled=1
+      command: start trusty-coverage-controller
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/trusty/utils/coverage-controller/trusty-coverage-controller.rc#L7
+  ueventd:
+    description: 'Handles kernel uevents: creates /dev nodes with the permissions in ueventd.rc and loads
+      firmware'
+    path: /system/bin/ueventd
+    classes:
+    - core
+    critical: true
+    seclabel: u:r:ueventd:s0
+    user: root
+    shutdown: critical
+    rc_file: system/core/rootdir/init.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1241
+    started_by:
+    - trigger: early-init
+      command: start ueventd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L15
+  uncrypt:
+    description: Prepares an OTA package on /data so recovery can read it without the file system (block
+      map)
+    path: /system/bin/uncrypt
+    classes:
+    - main
+    sockets:
+    - name: uncrypt
+      type: stream
+      perm: '600'
+      user: system
+      group: system
+    disabled: true
+    oneshot: true
+    user: root
+    rc_file: bootable/recovery/uncrypt/uncrypt.rc
+    source: https://github.com/GrapheneOS/platform_bootable_recovery/blob/e22a98009c3411d2abb521998a75b09aeb223ba1/uncrypt/uncrypt.rc#L1
+  update_engine:
+    description: Applies A/B (seamless) OTA updates to the inactive slot
+    path: /system/bin/update_engine
+    arguments:
+    - --logtostderr
+    - --logtofile
+    - --foreground
+    classes:
+    - late_start
+    user: root
+    groups:
+    - root
+    - system
+    - wakelock
+    - inet
+    - cache
+    - media_rw
+    task_profiles:
+    - OtaProfiles
+    disabled: true
+    rc_file: system/update_engine/update_engine.rc
+    source: https://github.com/GrapheneOS/platform_system_update_engine/blob/84e8caedd50d942d657fcf1a94285a40d0461df6/update_engine.rc#L2
+    started_by:
+    - trigger: property:ro.boot.slot_suffix=*
+      command: enable update_engine
+      source: https://github.com/GrapheneOS/platform_system_update_engine/blob/84e8caedd50d942d657fcf1a94285a40d0461df6/update_engine.rc#L9
+    - trigger: property:ro.boot.slot_suffix=*
+      command: enable update_engine
+      source: https://github.com/GrapheneOS/platform_system_update_engine/blob/84e8caedd50d942d657fcf1a94285a40d0461df6/update_engine_nonetd.rc#L9
+    - trigger: property:ro.boot.slot_suffix=*
+      command: enable update_engine
+      source: https://github.com/GrapheneOS/platform_system_update_engine/blob/84e8caedd50d942d657fcf1a94285a40d0461df6/update_engine_nostats.rc#L9
+    variants:
+    - path: /system/bin/update_engine_nonetd
+      rc_file: system/update_engine/update_engine_nonetd.rc
+      source: https://github.com/GrapheneOS/platform_system_update_engine/blob/84e8caedd50d942d657fcf1a94285a40d0461df6/update_engine_nonetd.rc#L2
+    - path: /system/bin/update_engine_nostats
+      rc_file: system/update_engine/update_engine_nostats.rc
+      source: https://github.com/GrapheneOS/platform_system_update_engine/blob/84e8caedd50d942d657fcf1a94285a40d0461df6/update_engine_nostats.rc#L2
+  update_verifier:
+    description: Verifies the blocks of the newly updated A/B slot via dm-verity, then marks the boot
+      successful
+    path: /system/bin/update_verifier
+    user: root
+    groups:
+    - cache
+    - system
+    priority: -20
+    ioprio:
+      class: rt
+      priority: 0
+    rc_file: bootable/recovery/update_verifier/update_verifier.rc
+    source: https://github.com/GrapheneOS/platform_bootable_recovery/blob/e22a98009c3411d2abb521998a75b09aeb223ba1/update_verifier/update_verifier.rc#L1
+  usb_auth:
+    description: USB authentication service (usbauthservice)
+    path: /system/bin/usbauthservice
+    classes:
+    - late_start
+    user: system
+    groups:
+    - system
+    rc_file: frameworks/native/services/usbauthservice/usbauthservice.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/usbauthservice/usbauthservice.rc#L1
+  usbd:
+    description: Sets the initial USB configuration at boot through the USB gadget HAL
+    path: /system/bin/usbd
+    classes:
+    - late_start
+    oneshot: true
+    user: root
+    groups:
+    - root
+    - usb
+    - system
+    rc_file: system/core/usbd/usbd.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/usbd/usbd.rc#L1
+  vfio_handler:
+    description: Lazy AIDL service for VFIO device assignment to VMs (IVfioHandler)
+    path: /apex/com.android.virt/bin/vfio_handler
+    user: root
+    groups:
+    - system
+    interfaces:
+    - type: aidl
+      name: android.system.virtualizationservice_internal.IVfioHandler
+    disabled: true
+    oneshot: true
+    rc_file: packages/modules/Virtualization/build/apex/vfio_handler.rc
+    source: https://github.com/GrapheneOS/platform_packages_modules_Virtualization/blob/52a278e3355aeffb1bd87e355a17a76a75d228a6/build/apex/vfio_handler.rc#L15
+  vmnic:
+    description: Lazy AIDL service that creates network interfaces for VMs (IVmnic)
+    path: /apex/com.android.virt/bin/vmnic
+    user: root
+    groups:
+    - vpn
+    interfaces:
+    - type: aidl
+      name: android.system.virtualizationservice_internal.IVmnic
+    disabled: true
+    oneshot: true
+    rc_file: packages/modules/Virtualization/build/apex/vmnic.rc
+    source: https://github.com/GrapheneOS/platform_packages_modules_Virtualization/blob/52a278e3355aeffb1bd87e355a17a76a75d228a6/build/apex/vmnic.rc#L15
+  vndservicemanager:
+    description: Binder context manager for vendor processes (/dev/vndbinder)
+    path: /vendor/bin/vndservicemanager
+    arguments:
+    - /dev/vndbinder
+    classes:
+    - core
+    user: system
+    groups:
+    - system
+    - readproc
+    files:
+    - path: /dev/kmsg
+      type: w
+    task_profiles:
+    - ServiceCapacityLow
+    onrestart:
+    - class_restart main
+    - class_restart hal
+    - class_restart early_hal
+    shutdown: critical
+    rc_file: frameworks/native/cmds/servicemanager/vndservicemanager.rc
+    source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/servicemanager/vndservicemanager.rc#L1
+    started_by:
+    - trigger: init
+      command: start vndservicemanager
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L112
+  vold:
+    description: 'Volume daemon: mounts storage, manages adoptable storage and file-based encryption keys,
+      checkpoints'
+    path: /system/bin/vold
+    arguments:
+    - --blkid_context=u:r:blkid:s0
+    - --blkid_untrusted_context=u:r:blkid_untrusted:s0
+    - --fsck_context=u:r:fsck:s0
+    - --fsck_untrusted_context=u:r:fsck_untrusted:s0
+    classes:
+    - core
+    ioprio:
+      class: be
+      priority: 2
+    task_profiles:
+    - ProcessCapacityHigh
+    shutdown: critical
+    groups:
+    - root
+    - reserved_disk
+    user: root
+    reboot_on_failure: reboot,vold-failed
+    rc_file: system/vold/vold.rc
+    source: https://github.com/GrapheneOS/platform_system_vold/blob/acd816a6c5b84cc0db29a5d86bc4f70d1a7fa208/vold.rc#L1
+    started_by:
+    - trigger: early-fs
+      command: start vold
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L517
+  zygote:
+    description: Primary app_process zygote; starts system_server and forks app processes
+    path: /system/bin/app_process64
+    arguments:
+    - -Xzygote
+    - /system/bin
+    - --zygote
+    - --start-system-server
+    - --socket-name=zygote
+    classes:
+    - main
+    priority: -20
+    user: root
+    groups:
+    - root
+    - readproc
+    - reserved_disk
+    sockets:
+    - name: zygote
+      type: stream
+      perm: '660'
+      user: root
+      group: system
+    - name: usap_pool_primary
+      type: stream
+      perm: '660'
+      user: root
+      group: system
+    onrestart:
+    - exec_background - system system -- /system/bin/vdc volume abort_fuse
+    - write /sys/power/state on
+    - write /sys/power/wake_lock zygote_kwl
+    - restart audioserver
+    - restart cameraserver
+    - restart media
+    - restart --only-if-running media.tuner
+    - restart netd
+    - restart wificond
+    task_profiles:
+    - ProcessCapacityHigh
+    - MaxPerformance
+    critical:
+      window: ${zygote.critical_window.minute:-off}
+      target: zygote-fatal
+    environment:
+      LD_PTSHARE: ${ro.zapts.ptshare:-0}
+    rc_file: system/core/rootdir/init.zygote64.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote64.rc#L1
+    started_by:
+    - trigger: zygote-start
+      command: start zygote
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1058
+    - trigger: onrestart of surfaceflinger
+      command: restart --only-if-running zygote
+      source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/surfaceflinger/surfaceflinger.rc#L1
+    - trigger: onrestart of zygote_secondary
+      command: restart zygote
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote64_32.rc#L3
+    - trigger: onrestart of netd
+      command: restart zygote
+      source: https://github.com/GrapheneOS/platform_system_netd/blob/478ae94cef5381723008fe4cbbb23fa0ed89abdf/server/netd.rc#L17
+    variants:
+    - path: /system/bin/app_process
+      arguments:
+      - -Xzygote
+      - /system/bin
+      - --zygote
+      - --start-system-server
+      rlimits:
+      - resource: nofile
+        cur: '32768'
+        max: '32768'
+      rc_file: system/core/rootdir/init.zygote32.rc
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote32.rc#L1
+  zygote_secondary:
+    description: Secondary 32-bit zygote on devices with both 64- and 32-bit ABIs
+    path: /system/bin/app_process32
+    arguments:
+    - -Xzygote
+    - /system/bin
+    - --zygote
+    - --socket-name=zygote_secondary
+    - --enable-lazy-preload
+    classes:
+    - main
+    priority: -20
+    user: root
+    groups:
+    - root
+    - readproc
+    - reserved_disk
+    sockets:
+    - name: zygote_secondary
+      type: stream
+      perm: '660'
+      user: root
+      group: system
+    - name: usap_pool_secondary
+      type: stream
+      perm: '660'
+      user: root
+      group: system
+    onrestart:
+    - restart zygote
+    task_profiles:
+    - ProcessCapacityHigh
+    - MaxPerformance
+    rlimits:
+    - resource: nofile
+      cur: '32768'
+      max: '32768'
+    rc_file: system/core/rootdir/init.zygote64_32.rc
+    source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote64_32.rc#L3
+    started_by:
+    - trigger: zygote-start && property:ro.zygote=zygote64_32
+      command: start zygote_secondary
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L1063
+    - trigger: onrestart of netd
+      command: restart zygote_secondary
+      source: https://github.com/GrapheneOS/platform_system_netd/blob/478ae94cef5381723008fe4cbbb23fa0ed89abdf/server/netd.rc#L17
+pending_daemons:
+  apexd:
+    referenced_by:
+    - trigger: post-fs-data
+      command: restart apexd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+    - trigger: onrestart of servicemanager
+      command: restart --only-if-running apexd
+      source: https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/cmds/servicemanager/servicemanager.rc#L1
+  apexd-bootstrap:
+    referenced_by:
+    - trigger: early-init
+      command: exec_start apexd-bootstrap
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L15
+  apexd-snapshotde:
+    referenced_by:
+    - trigger: post-fs-data
+      command: exec_start apexd-snapshotde
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+  audio_input_service:
+    referenced_by:
+    - trigger: property:init.svc.audioserver=stopped
+      command: start audio_input_service
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L26
+    - trigger: property:init.svc.audioserver=running
+      command: start audio_input_service
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L49
+    - trigger: property:sys.audio.restart.hal=1
+      command: start audio_input_service
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L57
+    - trigger: onrestart of audioserver
+      command: restart audio_input_service
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L1
+  audioproxy_service:
+    referenced_by:
+    - trigger: property:init.svc.audioserver=stopped
+      command: start audioproxy_service
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L26
+    - trigger: property:init.svc.audioserver=running
+      command: start audioproxy_service
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L49
+    - trigger: property:sys.audio.restart.hal=1
+      command: start audioproxy_service
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L57
+    - trigger: onrestart of audioserver
+      command: restart audioproxy_service
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L1
+  casefolding_remover:
+    referenced_by:
+    - trigger: post-fs-data
+      command: start casefolding_remover
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+  derive_classpath:
+    referenced_by:
+    - trigger: post-fs-data
+      command: exec_start derive_classpath
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+  derive_sdk:
+    referenced_by:
+    - trigger: post-fs-data
+      command: exec_start derive_sdk
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+  hwservicemanager:
+    referenced_by:
+    - trigger: init
+      command: start hwservicemanager
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L112
+  lmkd:
+    referenced_by:
+    - trigger: init
+      command: start lmkd
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L112
+  odsign:
+    referenced_by:
+    - trigger: post-fs-data
+      command: start odsign
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+  system_aconfigd_socket_service:
+    referenced_by:
+    - trigger: post-fs-data
+      command: start system_aconfigd_socket_service
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.rc#L629
+  vendor.audio-effect-hal-aidl:
+    referenced_by:
+    - trigger: property:init.svc.audioserver=stopped
+      command: start vendor.audio-effect-hal-aidl
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L26
+    - trigger: property:init.svc.audioserver=running
+      command: start vendor.audio-effect-hal-aidl
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L49
+    - trigger: property:sys.audio.restart.hal=1
+      command: start vendor.audio-effect-hal-aidl
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L57
+    - trigger: onrestart of audioserver
+      command: restart vendor.audio-effect-hal-aidl
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L1
+  vendor.audio-hal:
+    referenced_by:
+    - trigger: property:init.svc.audioserver=stopped
+      command: start vendor.audio-hal
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L26
+    - trigger: property:init.svc.audioserver=running
+      command: start vendor.audio-hal
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L49
+    - trigger: property:sys.audio.restart.hal=1
+      command: start vendor.audio-hal
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L57
+    - trigger: onrestart of audioserver
+      command: restart vendor.audio-hal
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L1
+  vendor.audio-hal-4-0-msd:
+    referenced_by:
+    - trigger: property:init.svc.audioserver=stopped
+      command: start vendor.audio-hal-4-0-msd
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L26
+    - trigger: property:init.svc.audioserver=running
+      command: start vendor.audio-hal-4-0-msd
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L49
+    - trigger: property:sys.audio.restart.hal=1
+      command: start vendor.audio-hal-4-0-msd
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L57
+    - trigger: onrestart of audioserver
+      command: restart vendor.audio-hal-4-0-msd
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L1
+  vendor.audio-hal-aidl:
+    referenced_by:
+    - trigger: property:init.svc.audioserver=stopped
+      command: start vendor.audio-hal-aidl
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L26
+    - trigger: property:init.svc.audioserver=running
+      command: start vendor.audio-hal-aidl
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L49
+    - trigger: property:sys.audio.restart.hal=1
+      command: start vendor.audio-hal-aidl
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L57
+    - trigger: onrestart of audioserver
+      command: restart vendor.audio-hal-aidl
+      source: https://github.com/GrapheneOS/platform_frameworks_av/blob/358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e/media/audioserver/audioserver.rc#L1
+  wificond:
+    referenced_by:
+    - trigger: onrestart of zygote
+      command: restart wificond
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote32.rc#L1
+    - trigger: onrestart of zygote
+      command: restart wificond
+      source: https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/rootdir/init.zygote64.rc#L1
