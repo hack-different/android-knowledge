@@ -1,26 +1,8 @@
-import json
+import functools
 import os
 import re
 import unittest
 from pathlib import Path
-
-def load(key):
-    return json.loads((Path(__file__).parent / 'data' / (key + '.json')).read_text(encoding='utf-8'))
-
-class Knowledge(unittest.TestCase):
-    def test_play(self):
-        items = load('devices')
-        self.assertGreater(len(items), 50000)
-        self.assertEqual(len(items), len({tuple(row.values()) for row in items}))
-        self.assertTrue(all(set(row) == {'brand','name','device','model'} for row in items))
-
-    def test_android(self):
-        self.assertIn({'name': 'Pixel 7', 'device': 'panther'}, load('codenames'))
-        self.assertTrue(any(row['device'] == 'panther' and row['brand'] == 'Google' for row in load('devices')))
-        self.assertTrue(any(row['version'] == '1.0' and row['api'] == 'API level 1' for row in load('releases')))
-        self.assertGreater(len(load('builds')), 1000)
-        self.assertTrue(any(row['build'] == 'HRI39' for row in load('honeycomb')))
-
 
 try:
     import yaml
@@ -31,8 +13,8 @@ YAML_DIR = Path(__file__).parent / '_data'
 YAML_NAME = re.compile(r'^[a-z0-9]+(?:_[a-z0-9]+)*\.yaml$')
 
 if yaml:
-    class UniqueKeyLoader(yaml.SafeLoader):
-        """SafeLoader that rejects a key repeated within one mapping."""
+    class UniqueKeyLoader(getattr(yaml, 'CSafeLoader', yaml.SafeLoader)):
+        """Safe loader (libyaml when available) that rejects a key repeated within one mapping."""
 
     def _unique_mapping(loader, node, deep=False):
         seen = set()
@@ -48,14 +30,49 @@ if yaml:
         yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _unique_mapping)
 
 
-class YamlData(unittest.TestCase):
-    """Every _data/*.yaml follows the apple-knowledge layout (see CONTRIBUTING.md)."""
+@functools.lru_cache(maxsize=None)
+def documents(path):
+    return list(yaml.load_all(path.read_text(encoding='utf-8'), Loader=UniqueKeyLoader))
 
+
+def load(name):
+    return documents(YAML_DIR / (name + '.yaml'))[0]
+
+
+class YamlTestCase(unittest.TestCase):
     def setUp(self):
         if yaml is None:
             if os.environ.get('CI'):
                 self.fail('PyYAML is required in CI')
             self.skipTest('PyYAML not installed')
+
+
+class Knowledge(YamlTestCase):
+    def test_play(self):
+        items = load('devices')['devices']
+        self.assertGreater(len(items), 50000)
+        self.assertEqual(len(items), len({tuple(row.values()) for row in items}))
+        self.assertTrue(all(set(row) == {'brand', 'name', 'device', 'model'} for row in items))
+
+    def test_android(self):
+        devices, releases = load('devices'), load('releases')
+        self.assertIn({'name': 'Pixel 7', 'device': 'panther'}, devices['codenames'])
+        self.assertTrue(any(row['device'] == 'panther' and row['brand'] == 'Google' for row in devices['devices']))
+        self.assertTrue(any(row['version'] == '1.0' and row['api'] == 'API level 1' for row in releases['releases']))
+        self.assertGreater(len(releases['builds']), 1000)
+        self.assertTrue(any(row['build'] == 'HRI39' for row in releases['honeycomb_builds']))
+
+    def test_strings(self):
+        # Keep identifiers such as API levels and model numbers as strings, never YAML numbers or booleans.
+        for name in ('devices', 'releases'):
+            doc = load(name)
+            for collection in doc['metadata']['collections']:
+                with self.subTest(file=name, collection=collection):
+                    self.assertTrue(all(isinstance(v, str) for row in doc[collection] for v in row.values()))
+
+
+class YamlData(YamlTestCase):
+    """Every _data/*.yaml follows the apple-knowledge layout (see CONTRIBUTING.md)."""
 
     def files(self):
         return sorted(YAML_DIR.iterdir()) if YAML_DIR.is_dir() else []
@@ -72,8 +89,7 @@ class YamlData(unittest.TestCase):
             if not path.name.endswith('.yaml'):
                 continue
             with self.subTest(file=path.name):
-                text = path.read_text(encoding='utf-8')
-                docs = list(yaml.load_all(text, Loader=UniqueKeyLoader))
+                docs = documents(path)
                 self.assertEqual(len(docs), 1, 'Exactly one YAML document')
                 doc = docs[0]
                 self.assertIsInstance(doc, dict)
