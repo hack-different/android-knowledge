@@ -1,0 +1,1813 @@
+---
+metadata:
+  description: Binder services that system_server registers with servicemanager, from the framework services in frameworks/base
+  credits:
+  - rickmark
+  aosp_release: android-17.0.0_r2
+  aosp_source: >-
+    frameworks/base upstream commit 008444ab4b0b846a884dcbe6de97d8d5cd4e7451 ("Merge cherrypicks ... into 26Q4-release"),
+    read from the AOSP history beneath the GrapheneOS fork (branch 17-qpr2, GrapheneOS commits excluded).
+    Not yet compared with android.googlesource.com at the android-17.0.0_r2 tag.
+  sources:
+  - https://github.com/GrapheneOS/platform_frameworks_base/tree/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/services
+  - https://github.com/GrapheneOS/platform_frameworks_base/blob/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/services/java/com/android/server/SystemServer.java
+  - https://github.com/GrapheneOS/platform_frameworks_base/blob/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/content/Context.java
+  collections:
+  - system_services
+  - module_system_services
+system_services:
+  accessibility:
+    description: Giving the user feedback for UI events through the registered event listeners
+    class: com.android.server.accessibility.AccessibilityManagerService
+    aidl: android.view.accessibility.IAccessibilityManager
+    manager: android.view.accessibility.AccessibilityManager
+    constant: Context.ACCESSIBILITY_SERVICE
+    source: services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java
+    line: 581
+  account:
+    description: Manages user accounts and authentication tokens for AccountManager
+    class: com.android.server.accounts.AccountManagerService
+    aidl: android.accounts.IAccountManager
+    manager: android.accounts.AccountManager
+    constant: Context.ACCOUNT_SERVICE
+    source: services/core/java/com/android/server/accounts/AccountManagerService.java
+    line: 177
+  activity:
+    description: Manages app processes, components, broadcasts and the activity lifecycle
+    class: com.android.server.am.ActivityManagerService
+    aidl: android.app.IActivityManager
+    manager: android.app.ActivityManager
+    constant: Context.ACTIVITY_SERVICE
+    source: services/core/java/com/android/server/am/ActivityManagerService.java
+    line: 2255
+  activity_structured:
+    description: Structured (stable AIDL) subset of the activity manager API for native and vendor clients
+    class: com.android.server.am.ActivityManagerStructured
+    aidl: android.app.IActivityManagerStructured
+    registered_by: com.android.server.am.ActivityManagerService
+    source: services/core/java/com/android/server/am/ActivityManagerService.java
+    line: 2266
+  activity_task:
+    description: Manages activities, tasks and their containers (split from activity)
+    class: com.android.server.wm.ActivityTaskManagerService
+    aidl: android.app.IActivityTaskManager
+    manager: android.app.ActivityTaskManager
+    constant: Context.ACTIVITY_TASK_SERVICE
+    source: services/core/java/com/android/server/wm/ActivityTaskManagerService.java
+    line: 1248
+  adb:
+    description: ADB debugging control, including wireless debugging and key authorization
+    class: com.android.server.adb.AdbService
+    aidl: android.debug.IAdbManager
+    manager: android.debug.AdbManager
+    constant: Context.ADB_SERVICE
+    source: services/core/java/com/android/server/adb/AdbService.java
+    line: 83
+  advanced_protection:
+    description: Advanced Protection mode state and feature policy
+    class: com.android.server.security.advancedprotection.AdvancedProtectionService
+    aidl: android.security.advancedprotection.IAdvancedProtectionService
+    manager: android.security.advancedprotection.AdvancedProtectionManager
+    constant: Context.ADVANCED_PROTECTION_SERVICE
+    source: services/core/java/com/android/server/security/advancedprotection/AdvancedProtectionService.java
+    line: 885
+  alarm:
+    description: Receiving intents at a time of your choosing
+    class: com.android.server.alarm.AlarmManagerService
+    aidl: android.app.IAlarmManager
+    manager: android.app.AlarmManager
+    constant: Context.ALARM_SERVICE
+    source: apex/jobscheduler/service/java/com/android/server/alarm/AlarmManagerService.java
+    line: 1798
+  allowlist:
+    description: Serves AllowlistManager clients from the configured AllowlistProviderService
+    class: com.android.server.allowlist.AllowlistService.BinderService
+    aidl: android.os.allowlist.IAllowlistService
+    constant: Context.ALLOWLIST_SERVICE
+    source: services/allowlist/java/com/android/server/allowlist/AllowlistService.java
+    line: 422
+  ambient_context:
+    description: System service for managing AmbientContextEvents
+    class: com.android.server.ambientcontext.AmbientContextManagerService.AmbientContextManagerInternal
+    aidl: android.app.ambientcontext.IAmbientContextManager
+    manager: android.app.ambientcontext.AmbientContextManager
+    constant: Context.AMBIENT_CONTEXT_SERVICE
+    source: services/core/java/com/android/server/ambientcontext/AmbientContextManagerService.java
+    line: 137
+  android.frameworks.devicestate.IDeviceStateService/default:
+    description: A system service that manages the state of a device with user-configurable hardware like a foldable phone
+    class: com.android.server.devicestate.DeviceStateManagerService.HalService
+    aidl: android.frameworks.devicestate.IDeviceStateService
+    source: services/core/java/com/android/server/devicestate/DeviceStateManagerService.java
+    line: 288
+  android.frameworks.location.altitude.IAltitudeService/default:
+    description: Manages altitude information exchange through the HAL, e.g., geoid height requests such that vendors can perform altitude conversions
+    class: com.android.server.location.altitude.AltitudeService
+    aidl: android.frameworks.location.altitude.IAltitudeService
+    source: services/core/java/com/android/server/location/altitude/AltitudeService.java
+    line: 112
+  app_binding:
+    description: "Binds system_server to privileged apps that implement well-known services; dump and shell only"
+    class: com.android.server.appbinding.AppBindingService
+    constant: Context.APP_BINDING_SERVICE
+    dump_only: true
+    source: services/core/java/com/android/server/appbinding/AppBindingService.java
+    line: 135
+  app_function:
+    description: Executing app functions
+    class: com.android.server.appfunctions.AppFunctionManagerServiceImpl
+    aidl: android.app.appfunctions.IAppFunctionManager
+    constant: Context.APP_FUNCTION_SERVICE
+    source: services/appfunctions/java/com/android/server/appfunctions/AppFunctionManagerService.java
+    line: 89
+  app_hibernation:
+    description: Tracks app hibernation, a state for unused apps that lets the system reclaim their storage
+    class: com.android.server.apphibernation.AppHibernationService.AppHibernationServiceStub
+    aidl: android.apphibernation.IAppHibernationService
+    manager: android.apphibernation.AppHibernationManager
+    constant: Context.APP_HIBERNATION_SERVICE
+    source: services/core/java/com/android/server/apphibernation/AppHibernationService.java
+    line: 173
+  app_integrity:
+    description: Implementation of AppIntegrityManagerService
+    class: com.android.server.integrity.AppIntegrityManagerServiceImpl
+    aidl: android.content.integrity.IAppIntegrityManager
+    manager: android.content.integrity.AppIntegrityManager
+    constant: Context.APP_INTEGRITY_SERVICE
+    source: services/core/java/com/android/server/integrity/AppIntegrityManagerService.java
+    line: 41
+  app_interaction:
+    description: Managing app interactions
+    class: com.android.server.appinteraction.AppInteractionManagerService.BinderService
+    aidl: android.app.IAppInteractionManager
+    manager: android.app.AppInteractionManager
+    constant: Context.APP_INTERACTION_SERVICE
+    source: services/appinteraction/java/com/android/server/appinteraction/AppInteractionManagerService.java
+    line: 84
+  app_lock:
+    description: Managing App Lock
+    class: com.android.server.security.applock.AppLockService
+    aidl: android.security.applock.IAppLockManager
+    manager: android.security.applock.AppLockManager
+    constant: Context.APP_LOCK_SERVICE
+    source: services/core/java/com/android/server/security/applock/AppLockService.java
+    line: 170
+  app_personal_context:
+    description: Controlling PersonalContext
+    class: com.android.server.personalcontext.AppBinderService
+    aidl: android.app.personalcontext.IPersonalContextManager
+    manager: android.app.personalcontext.PersonalContextManager
+    constant: Context.APP_PERSONAL_CONTEXT_SERVICE
+    registered_by: com.android.server.personalcontext.PersonalContextManagerService
+    source: services/core/java/com/android/server/personalcontext/PersonalContextManagerService.java
+    line: 495
+  app_prediction:
+    description: App prediction sessions backed by the configured prediction service
+    class: com.android.server.appprediction.AppPredictionManagerService.PredictionManagerServiceStub
+    aidl: android.app.prediction.IPredictionManager
+    constant: Context.APP_PREDICTION_SERVICE
+    source: services/appprediction/java/com/android/server/appprediction/AppPredictionManagerService.java
+    line: 81
+  appops:
+    description: Tracking application operations on the device
+    class: com.android.server.appop.AppOpsService
+    aidl: com.android.internal.app.IAppOpsService
+    manager: android.app.AppOpsManager
+    constant: Context.APP_OPS_SERVICE
+    source: services/core/java/com/android/server/appop/AppOpsService.java
+    line: 1100
+  appwidget:
+    description: Accessing AppWidgets
+    class: com.android.server.appwidget.AppWidgetServiceImpl
+    aidl: com.android.internal.appwidget.IAppWidgetService
+    manager: android.appwidget.AppWidgetManager
+    constant: Context.APPWIDGET_SERVICE
+    source: services/appwidget/java/com/android/server/appwidget/AppWidgetService.java
+    line: 38
+  attention:
+    description: Attention services
+    class: com.android.server.attention.AttentionManagerService.BinderService
+    aidl: android.attention.IAttentionManager
+    manager: com.android.server.attention.AttentionManagerService
+    constant: Context.ATTENTION_SERVICE
+    source: services/core/java/com/android/server/attention/AttentionManagerService.java
+    line: 207
+  attestation_verification:
+    description: A SystemService which provides functionality related to verifying attestations of (usually) remote computing environments
+    class: com.android.server.security.AttestationVerificationManagerService
+    aidl: android.security.attestationverification.IAttestationVerificationManagerService
+    manager: android.security.attestationverification.AttestationVerificationManager
+    constant: Context.ATTESTATION_VERIFICATION_SERVICE
+    source: services/core/java/com/android/server/security/AttestationVerificationManagerService.java
+    line: 149
+  audio:
+    description: Handling management of volume, ringer modes and audio routing
+    class: com.android.server.audio.AudioService
+    aidl: android.media.IAudioService
+    manager: android.media.AudioManager
+    constant: Context.AUDIO_SERVICE
+    source: services/core/java/com/android/server/audio/AudioService.java
+    line: 1470
+  auth:
+    description: AuthService orchestrates biometric and PIN/pattern/password authentication
+    class: com.android.server.biometrics.AuthService.AuthServiceImpl
+    aidl: android.hardware.biometrics.IAuthService
+    manager: android.hardware.biometrics.BiometricManager
+    constant: Context.AUTH_SERVICE
+    source: services/core/java/com/android/server/biometrics/AuthService.java
+    line: 134
+  authentication_policy:
+    description: Authentication policy controls such as secure lock device
+    class: com.android.server.security.authenticationpolicy.AuthenticationPolicyService
+    aidl: android.security.authenticationpolicy.IAuthenticationPolicyService
+    manager: android.security.authenticationpolicy.AuthenticationPolicyManager
+    constant: Context.AUTHENTICATION_POLICY_SERVICE
+    source: services/core/java/com/android/server/security/authenticationpolicy/AuthenticationPolicyService.java
+    line: 194
+  autofill:
+    description: Entry point service for autofill management
+    class: com.android.server.autofill.AutofillManagerService.AutoFillManagerServiceStub
+    aidl: android.view.autofill.IAutoFillManager
+    manager: android.view.autofill.AutofillManager
+    constant: Context.AUTOFILL_SERVICE
+    source: services/autofill/java/com/android/server/autofill/AutofillManagerService.java
+    line: 613
+  background_install_control:
+    description: Tracks apps installed in the background without user interaction
+    class: com.android.server.pm.BackgroundInstallControlService.BinderService
+    aidl: android.content.pm.IBackgroundInstallControlService
+    constant: Context.BACKGROUND_INSTALL_CONTROL_SERVICE
+    source: services/core/java/com/android/server/pm/BackgroundInstallControlService.java
+    line: 603
+  battery:
+    description: "Battery and charging state; dump-only binder used by dumpsys battery"
+    class: com.android.server.BatteryService.BinderService
+    dump_only: true
+    source: services/core/java/com/android/server/BatteryService.java
+    line: 553
+  batteryproperties:
+    description: Battery property queries for BatteryManager, backed by the health HAL
+    class: com.android.server.BatteryService.BatteryPropertiesRegistrar
+    aidl: android.os.IBatteryPropertiesRegistrar
+    source: services/core/java/com/android/server/BatteryService.java
+    line: 555
+  batterystats:
+    description: All information we are collecting about things that can happen that impact battery life
+    class: com.android.server.am.BatteryStatsService
+    aidl: com.android.internal.app.IBatteryStats
+    source: services/core/java/com/android/server/am/BatteryStatsService.java
+    line: 482
+  binder_calls_stats:
+    description: "Binder call statistics collected in system_server; dump and shell only"
+    class: com.android.server.BinderCallsStatsService
+    dump_only: true
+    source: services/core/java/com/android/server/BinderCallsStatsService.java
+    line: 275
+  binder_stats_consumer:
+    description: Service to assist libbinder in logging atoms to statsd
+    class: com.android.server.stats.binder.BinderStatsConsumerService
+    aidl: android.os.binder.IBinderStatsConsumerService
+    constant: Context.BINDER_STATS_CONSUMER_SERVICE
+    source: services/core/java/com/android/server/stats/binder/BinderStatsConsumerService.java
+    line: 389
+  biometric:
+    description: Handling biometric and PIN/pattern/password authentication
+    class: com.android.server.biometrics.BiometricService.BiometricServiceWrapper
+    aidl: android.hardware.biometrics.IBiometricService
+    manager: android.hardware.biometrics.BiometricManager
+    constant: Context.BIOMETRIC_SERVICE
+    source: services/core/java/com/android/server/biometrics/BiometricService.java
+    line: 1660
+  blob_store:
+    description: Contributing and accessing data blobs from the blob store maintained by the system
+    class: com.android.server.blob.BlobStoreManagerService.Stub
+    aidl: android.app.blob.IBlobStoreManager
+    manager: android.app.blob.BlobStoreManager
+    constant: Context.BLOB_STORE_SERVICE
+    source: apex/blobstore/service/java/com/android/server/blob/BlobStoreManagerService.java
+    line: 210
+  broadcastradio:
+    description: Accessing the broadcast radio service
+    class: com.android.server.broadcastradio.IRadioServiceAidlImpl
+    aidl: android.hardware.radio.IRadioService
+    manager: android.hardware.radio.RadioManager
+    constant: Context.RADIO_SERVICE
+    registered_by: com.android.server.broadcastradio.BroadcastRadioService
+    source: services/core/java/com/android/server/broadcastradio/BroadcastRadioService.java
+    line: 42
+    note: IRadioServiceHidlImpl is used instead when no AIDL broadcast radio HAL is declared
+  bugreport:
+    description: Service to capture a bugreport
+    class: com.android.server.os.BugreportManagerServiceImpl
+    aidl: android.os.IDumpstate
+    manager: android.os.BugreportManager
+    constant: Context.BUGREPORT_SERVICE
+    source: services/core/java/com/android/server/os/BugreportManagerService.java
+    line: 40
+  cacheinfo:
+    description: Dumps per-process cache information (dumpsys cacheinfo)
+    class: com.android.server.am.ActivityManagerService.CacheBinder
+    dump_only: true
+    source: services/core/java/com/android/server/am/ActivityManagerService.java
+    line: 2265
+  clipboard:
+    description: Accessing and modifying the contents of the global clipboard
+    class: com.android.server.clipboard.ClipboardService.ClipboardImpl
+    aidl: android.content.IClipboard
+    manager: android.content.ClipboardManager
+    constant: Context.CLIPBOARD_SERVICE
+    source: services/core/java/com/android/server/clipboard/ClipboardService.java
+    line: 280
+  clock_manager:
+    description: Accessing clocks
+    class: com.android.server.customization.clock.ClockManagerService
+    aidl: android.app.customization.clock.IClockManagerService
+    manager: android.app.customization.clock.ClockManager
+    constant: Context.CLOCK_MANAGER_SERVICE
+    source: services/core/java/com/android/server/customization/clock/ClockManagerService.java
+    line: 109
+  color_display:
+    description: Controlling color transforms
+    class: com.android.server.display.color.ColorDisplayService.BinderService
+    aidl: android.hardware.display.IColorDisplayManager
+    manager: android.hardware.display.ColorDisplayManager
+    constant: Context.COLOR_DISPLAY_SERVICE
+    source: services/core/java/com/android/server/display/color/ColorDisplayService.java
+    line: 231
+  com.android.net.IProxyService:
+    description: PAC proxy script resolver from the PacProcessor app
+    aidl: com.android.net.IProxyService
+    registered_by: com.android.server.connectivity.PacProxyService
+    source: services/core/java/com/android/server/connectivity/PacProxyService.java
+    line: 360
+    note: Binder comes from the PacProcessor app (com.android.pacprocessor) and is registered on its behalf as a lazy service
+  companiondevice:
+    description: Managing companion devices
+    class: com.android.server.companion.CompanionDeviceManagerService.CompanionDeviceManagerImpl
+    aidl: android.companion.ICompanionDeviceManager
+    manager: android.companion.CompanionDeviceManager
+    constant: Context.COMPANION_DEVICE_SERVICE
+    source: services/companion/java/com/android/server/companion/CompanionDeviceManagerService.java
+    line: 298
+  connmetrics:
+    description: Event buffering service for core networking and connectivity metrics
+    class: com.android.server.connectivity.IpConnectivityMetrics.Impl
+    aidl: android.net.IIpConnectivityMetrics
+    source: services/core/java/com/android/server/connectivity/IpConnectivityMetrics.java
+    line: 148
+  consumer_ir:
+    description: Transmitting infrared signals from the device
+    class: com.android.server.ConsumerIrService
+    aidl: android.hardware.IConsumerIrService
+    manager: android.hardware.ConsumerIrManager
+    constant: Context.CONSUMER_IR_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 1746
+  content:
+    description: Content observers and sync framework (ContentResolver backend)
+    class: com.android.server.content.ContentService
+    aidl: android.content.IContentService
+    source: services/core/java/com/android/server/content/ContentService.java
+    line: 133
+  content_capture:
+    description: A service used to observe the contents of the screen
+    class: com.android.server.contentcapture.ContentCaptureManagerService.ContentCaptureManagerServiceStub
+    aidl: android.view.contentcapture.IContentCaptureManager
+    source: services/contentcapture/java/com/android/server/contentcapture/ContentCaptureManagerService.java
+    line: 373
+  content_restriction:
+    description: System service for handling content restrictions
+    class: com.android.server.contentrestriction.ContentRestrictionService
+    aidl: android.app.contentsafety.IContentRestrictionService
+    manager: android.app.contentsafety.ContentSafetyManager
+    constant: Context.CONTENT_RESTRICTION_SERVICE
+    source: services/contentrestriction/java/com/android/server/contentrestriction/ContentRestrictionService.java
+    line: 817
+  content_safety:
+    description: This is the system service for handling calls on the ContentSafetyManager
+    class: com.android.server.contentsafety.ContentSafetyManagerService
+    aidl: android.app.contentsafety.IContentSafetyManager
+    manager: android.app.contentsafety.ContentSafetyManager
+    constant: Context.CONTENT_SAFETY_SERVICE
+    source: services/core/java/com/android/server/contentsafety/ContentSafetyManagerService.java
+    line: 199
+  content_suggestions:
+    description: Content selections and classifications for task snapshots
+    class: com.android.server.contentsuggestions.ContentSuggestionsManagerService.ContentSuggestionsManagerStub
+    aidl: android.app.contentsuggestions.IContentSuggestionsManager
+    constant: Context.CONTENT_SUGGESTIONS_SERVICE
+    source: services/contentsuggestions/java/com/android/server/contentsuggestions/ContentSuggestionsManagerService.java
+    line: 90
+  contexthub:
+    description: Accessing context hubs
+    class: com.android.server.location.contexthub.ContextHubService
+    aidl: android.hardware.location.IContextHubService
+    manager: android.hardware.location.ContextHubManager
+    constant: Context.CONTEXTHUB_SERVICE
+    registered_by: com.android.server.ContextHubSystemService
+    source: services/core/java/com/android/server/ContextHubSystemService.java
+    line: 55
+  contextual_mode:
+    description: Controlling modes
+    class: com.android.server.modes.ContextualModeManagerService.BinderService
+    aidl: android.app.modes.IContextualModeManager
+    manager: android.app.modes.ContextualModeManager
+    constant: Context.CONTEXTUAL_MODE_SERVICE
+    source: services/core/java/com/android/server/modes/ContextualModeManagerService.java
+    line: 537
+  contextual_search:
+    description: Starts contextual search sessions for the configured provider
+    class: com.android.server.contextualsearch.ContextualSearchManagerService.ContextualSearchManagerStub
+    aidl: android.app.contextualsearch.IContextualSearchManager
+    constant: Context.CONTEXTUAL_SEARCH_SERVICE
+    source: services/contextualsearch/java/com/android/server/contextualsearch/ContextualSearchManagerService.java
+    line: 208
+  country_detector:
+    description: Detecting the country that the user is in
+    class: com.android.server.CountryDetectorService
+    aidl: android.location.ICountryDetector
+    manager: android.location.CountryDetector
+    constant: Context.COUNTRY_DETECTOR
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2429
+  coverage:
+    description: "A service that responds to `cmd coverage ...` and provides a mechanism for dumping code coverage information from the system server process"
+    class: com.android.server.coverage.CoverageService
+    dump_only: true
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2728
+  cpu_monitor:
+    description: Service to monitor CPU availability and usage
+    class: com.android.server.cpu.CpuMonitorService.CpuMonitorBinder
+    dump_only: true
+    source: services/core/java/com/android/server/cpu/CpuMonitorService.java
+    line: 205
+  cpuinfo:
+    description: A helper class taking care of the profiling, memory and cpu sampling of apps
+    class: com.android.server.am.AppProfiler.CpuBinder
+    dump_only: true
+    source: services/core/java/com/android/server/am/AppProfiler.java
+    line: 2281
+  credential:
+    description: Authenticate a user to your app
+    class: com.android.server.credentials.CredentialManagerService.CredentialManagerServiceStub
+    aidl: android.credentials.ICredentialManager
+    manager: android.credentials.CredentialManager
+    constant: Context.CREDENTIAL_SERVICE
+    source: services/credentials/java/com/android/server/credentials/CredentialManagerService.java
+    line: 187
+  cross_device_trust:
+    description: Managing cross-device trust
+    class: com.android.server.trust.crossdevice.primary.CrossDeviceTrustManagerService
+    aidl: android.app.trust.crossdevice.ICrossDeviceTrustManager
+    manager: android.app.trust.crossdevice.CrossDeviceTrustManager
+    constant: Context.CROSS_DEVICE_TRUST_SERVICE
+    source: services/core/java/com/android/server/trust/crossdevice/primary/CrossDeviceTrustManagerService.java
+    line: 100
+  crossprofileapps:
+    description: Cross profile operations
+    class: com.android.server.pm.CrossProfileAppsServiceImpl
+    aidl: android.content.pm.ICrossProfileApps
+    manager: android.content.pm.CrossProfileApps
+    constant: Context.CROSS_PROFILE_APPS_SERVICE
+    source: services/core/java/com/android/server/pm/CrossProfileAppsService.java
+    line: 33
+  data_leak_prevention:
+    description: Data leak prevention
+    class: com.android.server.dataleakprevention.DataLeakPreventionService
+    aidl: android.app.admin.dataleakprevention.IDataLeakPreventionManager
+    manager: android.app.admin.dataleakprevention.DataLeakPreventionManager
+    constant: Context.DATA_LEAK_PREVENTION_SERVICE
+    source: services/core/java/com/android/server/dataleakprevention/DataLeakPreventionService.java
+    line: 1447
+  dataloader_manager:
+    description: Data loader manager service manages data loader binder services
+    class: com.android.server.pm.DataLoaderManagerService.DataLoaderManagerBinderService
+    aidl: android.content.pm.IDataLoaderManager
+    manager: android.content.pm.DataLoaderManager
+    constant: Context.DATA_LOADER_MANAGER_SERVICE
+    source: services/core/java/com/android/server/pm/DataLoaderManagerService.java
+    line: 69
+  dbinfo:
+    description: Dumps per-process SQLite database information (dumpsys dbinfo)
+    class: com.android.server.am.ActivityManagerService.DbBinder
+    dump_only: true
+    source: services/core/java/com/android/server/am/ActivityManagerService.java
+    line: 2261
+  device_identifiers:
+    description: Service defining the policy for access to device identifiers
+    class: com.android.server.os.DeviceIdentifiersPolicyService.DeviceIdentifiersPolicy
+    aidl: android.os.IDeviceIdentifiersPolicyService
+    constant: Context.DEVICE_IDENTIFIERS_SERVICE
+    source: services/core/java/com/android/server/os/DeviceIdentifiersPolicyService.java
+    line: 44
+  device_policy:
+    description: Working with global device policy management
+    class: com.android.server.devicepolicy.DevicePolicyManagerService
+    aidl: android.app.admin.IDevicePolicyManager
+    manager: android.app.admin.DevicePolicyManager
+    constant: Context.DEVICE_POLICY_SERVICE
+    source: services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java
+    line: 1171
+  device_state:
+    description: Device state (for example folded or unfolded) requests and callbacks
+    class: com.android.server.devicestate.DeviceStateManagerService.BinderService
+    aidl: android.hardware.devicestate.IDeviceStateManager
+    constant: Context.DEVICE_STATE_SERVICE
+    source: services/core/java/com/android/server/devicestate/DeviceStateManagerService.java
+    line: 285
+  deviceidle:
+    description: Keeps track of device idleness and drives low power mode based on that
+    class: com.android.server.DeviceIdleController.BinderService
+    aidl: android.os.IDeviceIdleController
+    source: apex/jobscheduler/service/java/com/android/server/DeviceIdleController.java
+    line: 2733
+  devicestoragemonitor:
+    description: Service that monitors and maintains free space on storage volumes
+    dump_only: true
+    registered_by: com.android.server.storage.DeviceStorageMonitorService
+    source: services/core/java/com/android/server/storage/DeviceStorageMonitorService.java
+    line: 327
+  diskstats:
+    description: Dumpsys-only target reporting disk and storage statistics
+    class: com.android.server.DiskStatsService
+    dump_only: true
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2666
+  display:
+    description: Interacting with display devices
+    class: com.android.server.display.DisplayManagerService.BinderService
+    aidl: android.hardware.display.IDisplayManager
+    manager: android.hardware.display.DisplayManager
+    constant: Context.DISPLAY_SERVICE
+    source: services/core/java/com/android/server/display/DisplayManagerService.java
+    line: 853
+  DockObserver:
+    description: DockObserver monitors for a docking station
+    class: com.android.server.DockObserver.BinderService
+    dump_only: true
+    source: services/core/java/com/android/server/DockObserver.java
+    line: 221
+  domain_verification:
+    description: App link domain verification state
+    class: com.android.server.pm.verify.domain.DomainVerificationManagerStub
+    aidl: android.content.pm.verify.domain.IDomainVerificationManager
+    manager: android.content.pm.verify.domain.DomainVerificationManager
+    constant: Context.DOMAIN_VERIFICATION_SERVICE
+    registered_by: com.android.server.pm.verify.domain.DomainVerificationService
+    source: services/core/java/com/android/server/pm/verify/domain/DomainVerificationService.java
+    line: 185
+  dream:
+    description: Controlling Dream states
+    class: com.android.server.dreams.DreamManagerService.BinderService
+    aidl: android.service.dreams.IDreamManager
+    manager: android.app.DreamManager
+    constant: Context.DREAM_SERVICE
+    source: services/core/java/com/android/server/dreams/DreamManagerService.java
+    line: 488
+  dropbox:
+    description: Persistent store of diagnostic logs and crash reports (DropBoxManager)
+    class: com.android.server.DropBoxManagerService
+    aidl: com.android.internal.os.IDropBoxManagerService
+    manager: android.os.DropBoxManager
+    constant: Context.DROPBOX_SERVICE
+    source: services/core/java/com/android/server/DropBoxManagerService.java
+    line: 492
+  dynamic_instrumentation:
+    description: Service to perform operations needed for dynamic instrumentation
+    class: com.android.server.os.instrumentation.DynamicInstrumentationManagerService.BinderService
+    aidl: android.os.instrumentation.IDynamicInstrumentationManager
+    constant: Context.DYNAMIC_INSTRUMENTATION_SERVICE
+    source: services/core/java/com/android/server/os/instrumentation/DynamicInstrumentationManagerService.java
+    line: 61
+  dynamic_system:
+    description: DynamicSystemService implements IDynamicSystemService
+    class: com.android.server.DynamicSystemService
+    aidl: android.os.image.IDynamicSystemService
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 1740
+  emergency_affordance:
+    description: A service that listens to connectivity and SIM card changes and determines if the emergency affordance should be enabled
+    class: com.android.server.emergency.EmergencyAffordanceService.BinderService
+    dump_only: true
+    source: services/core/java/com/android/server/emergency/EmergencyAffordanceService.java
+    line: 130
+  face:
+    description: Handling management of face authentication
+    class: com.android.server.biometrics.sensors.face.FaceService.FaceServiceWrapper
+    aidl: android.hardware.face.IFaceService
+    manager: android.hardware.face.FaceManager
+    constant: Context.FACE_SERVICE
+    source: services/core/java/com/android/server/biometrics/sensors/face/FaceService.java
+    line: 785
+  file:
+    description: Handling file operations
+    class: com.android.server.files.FileService.FileServiceStub
+    aidl: android.os.storage.IFileService
+    manager: android.os.storage.FileManager
+    constant: Context.FILE_SERVICE
+    source: services/files/java/com/android/server/files/FileService.java
+    line: 118
+  file_integrity:
+    description: A SystemService that provides file integrity related operations
+    class: com.android.server.security.FileIntegrityService.BinderService
+    aidl: android.security.IFileIntegrityService
+    manager: android.security.FileIntegrityManager
+    constant: Context.FILE_INTEGRITY_SERVICE
+    source: services/core/java/com/android/server/security/FileIntegrityService.java
+    line: 138
+  fingerprint:
+    description: Handling management of fingerprints
+    class: com.android.server.biometrics.sensors.fingerprint.FingerprintService
+    aidl: android.hardware.fingerprint.IFingerprintService
+    manager: android.hardware.fingerprint.FingerprintManager
+    constant: Context.FINGERPRINT_SERVICE
+    source: services/core/java/com/android/server/biometrics/sensors/fingerprint/FingerprintService.java
+    line: 1131
+  font:
+    description: Font services
+    class: com.android.server.graphics.fonts.FontManagerService
+    aidl: com.android.internal.graphics.fonts.IFontManager
+    manager: android.graphics.fonts.FontManager
+    constant: Context.FONT_SERVICE
+    source: services/core/java/com/android/server/graphics/fonts/FontManagerService.java
+    line: 180
+  game:
+    description: Service to manage game related features
+    class: com.android.server.app.GameManagerService
+    aidl: android.app.IGameManagerService
+    constant: Context.GAME_SERVICE
+    source: services/core/java/com/android/server/app/GameManagerService.java
+    line: 980
+  gesture_intent:
+    description: Handling gesture intents
+    class: com.android.server.gesture.GestureIntentService
+    aidl: android.view.gesture.IGestureIntentManager
+    manager: android.view.gesture.GestureIntentManager
+    constant: Context.GESTURE_INTENT_SERVICE
+    source: services/core/java/com/android/server/gesture/GestureIntentService.java
+    line: 254
+  gfxinfo:
+    description: Dumps per-process graphics and rendering information (dumpsys gfxinfo)
+    class: com.android.server.am.ActivityManagerService.GraphicsBinder
+    dump_only: true
+    source: services/core/java/com/android/server/am/ActivityManagerService.java
+    line: 2260
+  gnss_time_update_service:
+    description: Monitors the GNSS time
+    class: com.android.server.timedetector.GnssTimeUpdateService
+    dump_only: true
+    source: services/core/java/com/android/server/timedetector/GnssTimeUpdateService.java
+    line: 87
+  grammatical_inflection:
+    description: Per-app and system grammatical gender preference
+    class: com.android.server.grammaticalinflection.GrammaticalInflectionService.GrammaticalInflectionBinderService
+    aidl: android.app.IGrammaticalInflectionManager
+    constant: Context.GRAMMATICAL_INFLECTION_SERVICE
+    source: services/core/java/com/android/server/grammaticalinflection/GrammaticalInflectionService.java
+    line: 118
+  graphicsstats:
+    description: Collects aggregate rendering profile data from apps
+    class: android.graphics.GraphicsStatsService
+    aidl: android.view.IGraphicsStats
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2715
+  hardware_properties:
+    description: Accessing the hardware properties service
+    class: com.android.server.HardwarePropertiesManagerService
+    aidl: android.os.IHardwarePropertiesManager
+    manager: android.os.HardwarePropertiesManager
+    constant: Context.HARDWARE_PROPERTIES_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2600
+  hdmi_control:
+    description: Controlling and managing HDMI-CEC protocol
+    class: com.android.server.hdmi.HdmiControlService.BinderService
+    aidl: android.hardware.hdmi.IHdmiControlService
+    manager: android.hardware.hdmi.HdmiControlManager
+    constant: Context.HDMI_CONTROL_SERVICE
+    source: services/core/java/com/android/server/hdmi/HdmiControlService.java
+    line: 728
+  hid_permission:
+    description: Service handling HID device permissions
+    class: com.android.server.hid.HidPermissionManagerService
+    aidl: android.hardware.hid.IHidPermissionManager
+    source: services/core/java/com/android/server/hid/HidPermissionManagerService.java
+    line: 86
+  imms:
+    description: Broker that forwards MMS API calls to the MmsService in the phone process
+    class: com.android.server.MmsServiceBroker.BinderService
+    aidl: com.android.internal.telephony.IMms
+    source: services/core/java/com/android/server/MmsServiceBroker.java
+    line: 230
+  incidentcompanion:
+    description: Helps incidentd and dumpstate get user consent for incident and bug reports
+    class: com.android.server.incident.IncidentCompanionService.BinderService
+    aidl: android.os.IIncidentCompanion
+    constant: Context.INCIDENT_COMPANION_SERVICE
+    source: services/core/java/com/android/server/incident/IncidentCompanionService.java
+    line: 384
+  input:
+    description: Interacting with input devices
+    class: com.android.server.input.InputManagerService
+    aidl: android.hardware.input.IInputManager
+    manager: android.hardware.input.InputManager
+    constant: Context.INPUT_SERVICE
+    source: services/core/java/com/android/server/input/InputManagerService.java
+    line: 4337
+  input_method:
+    description: Accessing input methods
+    class: com.android.server.inputmethod.IInputMethodManagerImpl
+    aidl: com.android.internal.view.IInputMethodManager
+    manager: android.view.inputmethod.InputMethodManager
+    constant: Context.INPUT_METHOD_SERVICE
+    registered_by: com.android.server.inputmethod.InputMethodManagerService
+    source: services/core/java/com/android/server/inputmethod/InputMethodManagerService.java
+    line: 1035
+  intrusion_detection:
+    description: Intrusion detection logging for supported devices
+    class: com.android.server.security.intrusiondetection.IntrusionDetectionService.BinderService
+    aidl: android.security.intrusiondetection.IIntrusionDetectionService
+    constant: Context.INTRUSION_DETECTION_SERVICE
+    source: services/core/java/com/android/server/security/intrusiondetection/IntrusionDetectionService.java
+    line: 277
+  iris:
+    description: Handling management of iris authentication
+    class: com.android.server.biometrics.sensors.iris.IrisService.IrisServiceWrapper
+    aidl: android.hardware.iris.IIrisService
+    manager: android.hardware.iris.IrisManager
+    constant: Context.IRIS_SERVICE
+    source: services/core/java/com/android/server/biometrics/sensors/iris/IrisService.java
+    line: 102
+  jobscheduler:
+    description: Schedules background jobs (JobScheduler)
+    class: com.android.server.job.JobSchedulerService.JobSchedulerStub
+    aidl: android.app.job.IJobScheduler
+    manager: android.app.job.JobScheduler
+    constant: Context.JOB_SCHEDULER_SERVICE
+    source: apex/jobscheduler/service/java/com/android/server/job/JobSchedulerService.java
+    line: 2987
+  launcherapps:
+    description: Querying and monitoring launchable apps across profiles of a user
+    class: com.android.server.pm.LauncherAppsService.LauncherAppsImpl
+    aidl: android.content.pm.ILauncherApps
+    manager: android.content.pm.LauncherApps
+    constant: Context.LAUNCHER_APPS_SERVICE
+    source: services/core/java/com/android/server/pm/LauncherAppsService.java
+    line: 189
+  legacy_permission:
+    description: Legacy permission manager service
+    class: com.android.server.pm.permission.LegacyPermissionManagerService
+    aidl: android.permission.ILegacyPermissionManager
+    source: services/core/java/com/android/server/pm/permission/LegacyPermissionManagerService.java
+    line: 85
+  lights:
+    description: Controlling device lights
+    class: com.android.server.lights.LightsService.LightsManagerBinderService
+    aidl: android.hardware.lights.ILightsManager
+    manager: android.hardware.lights.LightsManager
+    constant: Context.LIGHTS_SERVICE
+    source: services/core/java/com/android/server/lights/LightsService.java
+    line: 937
+  locale:
+    description: Per-app and system locale preferences
+    class: com.android.server.locales.LocaleManagerService.LocaleManagerBinderService
+    aidl: android.app.ILocaleManager
+    manager: android.app.LocaleManager
+    constant: Context.LOCALE_SERVICE
+    source: services/core/java/com/android/server/locales/LocaleManagerService.java
+    line: 162
+  location:
+    description: Controlling location updates
+    class: com.android.server.location.LocationManagerService
+    aidl: android.location.ILocationManager
+    manager: android.location.LocationManager
+    constant: Context.LOCATION_SERVICE
+    source: services/core/java/com/android/server/location/LocationManagerService.java
+    line: 192
+  location_time_zone_manager:
+    description: "Location-based time zone detection providers; dump and shell only"
+    class: com.android.server.timezonedetector.location.LocationTimeZoneManagerService
+    dump_only: true
+    source: services/core/java/com/android/server/timezonedetector/location/LocationTimeZoneManagerService.java
+    line: 93
+  lock_settings:
+    description: Lock screen credentials (PIN, pattern, password), synthetic passwords and keystore unlocking
+    class: com.android.server.locksettings.LockSettingsService
+    aidl: com.android.internal.widget.ILockSettings
+    source: services/core/java/com/android/server/locksettings/LockSettingsService.java
+    line: 374
+  logcat:
+    description: Service responsible for managing the access to Logcat
+    class: com.android.server.logcat.LogcatManagerService.BinderService
+    aidl: android.os.logcat.ILogcatManagerService
+    source: services/core/java/com/android/server/logcat/LogcatManagerService.java
+    line: 324
+  looper_stats:
+    description: "Looper message statistics collected in system_server; dump and shell only"
+    class: com.android.server.LooperStatsService
+    dump_only: true
+    source: services/core/java/com/android/server/LooperStatsService.java
+    line: 213
+  lskf_reset:
+    description: Executing recovery
+    class: com.android.server.lskfreset.LskfResetManagerService.LskfResetManagerImpl
+    aidl: android.app.lskfreset.ILskfResetManager
+    constant: Context.LSKF_RESET_SERVICE
+    source: services/lskfreset/java/com/android/server/lskfreset/LskfResetManagerService.java
+    line: 113
+  media.camera.proxy:
+    description: CameraServiceProxy is the system_server analog to the camera service running in cameraserver
+    class: com.android.server.camera.CameraServiceProxy
+    aidl: android.hardware.ICameraServiceProxy
+    source: services/core/java/com/android/server/camera/CameraServiceProxy.java
+    line: 1224
+  media_metrics:
+    description: Interacting with media metrics on the device
+    class: com.android.server.media.metrics.MediaMetricsManagerService.BinderService
+    aidl: android.media.metrics.IMediaMetricsManager
+    manager: android.media.metrics.MediaMetricsManager
+    constant: Context.MEDIA_METRICS_SERVICE
+    source: services/core/java/com/android/server/media/metrics/MediaMetricsManagerService.java
+    line: 148
+  media_projection:
+    description: Screen capture and media projection sessions
+    class: com.android.server.media.projection.MediaProjectionManagerService.BinderService
+    aidl: android.media.projection.IMediaProjectionManager
+    manager: android.media.projection.MediaProjectionManager
+    constant: Context.MEDIA_PROJECTION_SERVICE
+    source: services/core/java/com/android/server/media/projection/MediaProjectionManagerService.java
+    line: 313
+  media_quality:
+    description: Standardize picture and audio API parameters
+    class: com.android.server.media.quality.MediaQualityService.BinderService
+    aidl: android.media.quality.IMediaQualityManager
+    manager: android.media.quality.MediaQualityManager
+    constant: Context.MEDIA_QUALITY_SERVICE
+    source: services/core/java/com/android/server/media/quality/MediaQualityService.java
+    line: 284
+  media_resource_monitor:
+    description: Notifies about media resource usage changes such as codec conflicts
+    class: com.android.server.media.MediaResourceMonitorService.MediaResourceMonitorImpl
+    aidl: android.media.IMediaResourceMonitor
+    source: services/core/java/com/android/server/media/MediaResourceMonitorService.java
+    line: 50
+  media_router:
+    description: Controlling and managing routing of media
+    class: com.android.server.media.router.MediaRouterService
+    aidl: android.media.IMediaRouterService
+    manager: android.media.MediaRouter
+    constant: Context.MEDIA_ROUTER_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2817
+  media_session:
+    description: Managing media Sessions
+    class: com.android.server.media.MediaSessionService.SessionManagerImpl
+    aidl: android.media.session.ISessionManager
+    manager: android.media.session.MediaSessionManager
+    constant: Context.MEDIA_SESSION_SERVICE
+    source: services/core/java/com/android/server/media/MediaSessionService.java
+    line: 278
+  meminfo:
+    description: Dumps per-process memory information (dumpsys meminfo)
+    class: com.android.server.am.ActivityManagerService.MemBinder
+    dump_only: true
+    source: services/core/java/com/android/server/am/ActivityManagerService.java
+    line: 2258
+  memory_budget:
+    description: System binder service implementation for managing application dynamic memory budgets
+    class: com.android.server.am.MemoryBudgetService
+    aidl: android.app.IMemoryBudgetService
+    registered_by: com.android.server.am.ActivityManagerService
+    source: services/core/java/com/android/server/am/ActivityManagerService.java
+    line: 2268
+  midi:
+    description: Accessing the MIDI service
+    class: com.android.server.midi.MidiService
+    aidl: android.media.midi.IMidiManager
+    manager: android.media.midi.MidiManager
+    constant: Context.MIDI_SERVICE
+    source: services/midi/java/com/android/server/midi/MidiService.java
+    line: 111
+  mount:
+    description: Service responsible for various storage media
+    class: com.android.server.StorageManagerService
+    aidl: android.os.storage.IStorageManager
+    source: services/core/java/com/android/server/StorageManagerService.java
+    line: 257
+  multisensory_manager:
+    description: Plays multisensory feedback
+    class: com.android.server.multisensory.MultisensoryService
+    aidl: android.os.multisensory.IMultisensoryService
+    constant: Context.MULTISENSORY_MANAGER_SERVICE
+    source: services/core/java/com/android/server/multisensory/MultisensoryService.java
+    line: 70
+  multiuser_compliance_logger:
+    description: Dump and shell-command binder for multi-user compliance logging, registered by UserManagerService
+    class: com.android.server.pm.MultiuserComplianceLogger
+    dump_only: true
+    registered_by: com.android.server.pm.UserManagerService
+    source: services/core/java/com/android/server/pm/UserManagerService.java
+    line: 1316
+  music_recognition:
+    description: Music recognition requests to the configured recognition service
+    class: com.android.server.musicrecognition.MusicRecognitionManagerService.MusicRecognitionManagerStub
+    aidl: android.media.musicrecognition.IMusicRecognitionManager
+    constant: Context.MUSIC_RECOGNITION_SERVICE
+    source: services/musicrecognition/java/com/android/server/musicrecognition/MusicRecognitionManagerService.java
+    line: 86
+  netd_listener:
+    description: Implementation of the INetdEventListener interface
+    class: com.android.server.connectivity.NetdEventListenerService
+    aidl: android.net.INetdEventCallback
+    registered_by: com.android.server.connectivity.IpConnectivityMetrics
+    source: services/core/java/com/android/server/connectivity/IpConnectivityMetrics.java
+    line: 149
+  netpolicy:
+    description: Service that maintains low-level network policy rules, using NetworkStatsService statistics to drive those rules
+    class: com.android.server.net.NetworkPolicyManagerService
+    aidl: android.net.INetworkPolicyManager
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2273
+  network_management:
+    description: Internal interface to netd for interfaces, firewall and bandwidth control
+    class: com.android.server.net.NetworkManagementService
+    aidl: android.os.INetworkManagementService
+    constant: Context.NETWORKMANAGEMENT_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2235
+  network_score:
+    description: Managing network scoring
+    class: com.android.server.NetworkScoreService
+    aidl: android.net.INetworkScoreService
+    manager: android.net.NetworkScoreManager
+    constant: Context.NETWORK_SCORE_SERVICE
+    source: services/core/java/com/android/server/NetworkScoreService.java
+    line: 139
+  network_stack:
+    description: Connector to the NetworkStack module
+    aidl: android.net.INetworkStackConnector
+    constant: Context.NETWORK_STACK_SERVICE
+    registered_by: android.net.NetworkStackClient
+    source: services/net/java/android/net/NetworkStackClient.java
+    line: 88
+    note: Binder is the NetworkStack module connector, registered on its behalf by NetworkStackClient
+  network_time_update_service:
+    description: Refreshes network time periodically, when network connectivity becomes available and when the user enables automatic time detection
+    class: com.android.server.timedetector.NetworkTimeUpdateService
+    dump_only: true
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2683
+  network_watchlist:
+    description: Implementation of network watchlist service
+    class: com.android.server.net.watchlist.NetworkWatchlistService
+    aidl: com.android.internal.net.INetworkWatchlistManager
+    source: services/core/java/com/android/server/net/watchlist/NetworkWatchlistService.java
+    line: 73
+  notification:
+    description: Informing the user of background events
+    class: com.android.server.notification.NotificationManagerService.Stub
+    aidl: android.app.INotificationManager
+    manager: android.app.NotificationManager
+    constant: Context.NOTIFICATION_SERVICE
+    source: services/core/java/com/android/server/notification/NotificationManagerService.java
+    line: 3534
+  oem_lock:
+    description: OEM unlock (bootloader unlock) allowance state
+    class: com.android.server.oemlock.OemLockService
+    aidl: android.service.oemlock.IOemLockService
+    manager: android.service.oemlock.OemLockManager
+    constant: Context.OEM_LOCK_SERVICE
+    source: services/core/java/com/android/server/oemlock/OemLockService.java
+    line: 94
+  overlay:
+    description: Managing overlay packages
+    class: com.android.server.om.OverlayManagerService
+    aidl: android.content.om.IOverlayManager
+    manager: android.content.om.OverlayManager
+    constant: Context.OVERLAY_SERVICE
+    source: services/core/java/com/android/server/om/OverlayManagerService.java
+    line: 319
+  pac_proxy:
+    description: Handling management of pac proxy information
+    class: com.android.server.connectivity.PacProxyService
+    aidl: android.net.IPacProxyManager
+    manager: android.net.PacProxyManager
+    constant: Context.PAC_PROXY_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2334
+  package:
+    description: "Package manager: installed packages, components, intent resolution and installs"
+    class: com.android.server.pm.PackageManagerService.IPackageManagerImpl
+    aidl: android.content.pm.IPackageManager
+    source: services/core/java/com/android/server/pm/PackageManagerService.java
+    line: 1985
+  package_native:
+    description: Package manager queries for native code
+    class: com.android.server.pm.PackageManagerNative
+    aidl: android.content.pm.IPackageManagerNative
+    registered_by: com.android.server.pm.PackageManagerService
+    source: services/core/java/com/android/server/pm/PackageManagerService.java
+    line: 1987
+  pcc_sandbox:
+    description: Implementation of the IPccSandboxManager binder service
+    class: com.android.server.privatecompute.PccSandboxManagerServiceImpl
+    aidl: android.app.privatecompute.IPccSandboxManager
+    manager: android.app.privatecompute.PccSandboxManager
+    constant: Context.PCC_SANDBOX_SERVICE
+    source: services/core/java/com/android/server/privatecompute/PccSandboxManagerService.java
+    line: 66
+  pcc_sandbox_native:
+    description: Service that manages interactions with components configured to run in the Private Compute Core (PCC) sandbox
+    class: com.android.server.privatecompute.PccSandboxManagerServiceImpl.PccSandboxManagerNativeImpl
+    aidl: android.app.privatecompute.IPccSandboxManagerNative
+    source: services/core/java/com/android/server/privatecompute/PccSandboxManagerService.java
+    line: 67
+  people:
+    description: A service that manages the people and conversations provided by apps
+    class: com.android.server.people.PeopleService
+    aidl: android.app.people.IPeopleManager
+    constant: Context.PEOPLE_SERVICE
+    source: services/people/java/com/android/server/people/PeopleService.java
+    line: 124
+  performance_hint:
+    description: Accessing the performance hinting service
+    class: com.android.server.power.hint.HintManagerService.BinderService
+    aidl: android.os.IHintManager
+    manager: android.os.PerformanceHintManager
+    constant: Context.PERFORMANCE_HINT_SERVICE
+    source: services/core/java/com/android/server/power/hint/HintManagerService.java
+    line: 591
+  permission:
+    description: Permission checks for native code
+    class: com.android.server.am.ActivityManagerService.PermissionController
+    aidl: android.os.IPermissionController
+    source: services/core/java/com/android/server/am/ActivityManagerService.java
+    line: 2263
+  permission_checker:
+    description: Permission checks with app op noting for attribution chains
+    class: com.android.server.pm.permission.PermissionManagerService.PermissionCheckerService
+    aidl: android.permission.IPermissionChecker
+    source: services/core/java/com/android/server/pm/permission/PermissionManagerService.java
+    line: 191
+  permissionmgr:
+    description: Manages all permissions and handles permissions related tasks
+    class: com.android.server.pm.permission.PermissionManagerService
+    aidl: android.permission.IPermissionManager
+    source: services/core/java/com/android/server/pm/permission/PermissionManagerService.java
+    line: 190
+  persistent_data_block:
+    description: Persistent data block partition that survives factory reset, used for factory reset protection
+    class: com.android.server.pdb.PersistentDataBlockService
+    aidl: android.service.persistentdata.IPersistentDataBlockService
+    manager: android.service.persistentdata.PersistentDataBlockManager
+    constant: Context.PERSISTENT_DATA_BLOCK_SERVICE
+    source: services/core/java/com/android/server/pdb/PersistentDataBlockService.java
+    line: 269
+  personal_context:
+    description: Controlling PersonalContext
+    class: com.android.server.allowlist.AllowlistService.BinderService
+    aidl: android.os.allowlist.IAllowlistService
+    manager: android.service.personalcontext.PersonalContextManager
+    constant: Context.PERSONAL_CONTEXT_SERVICE
+    registered_by: com.android.server.personalcontext.PersonalContextManagerService
+    source: services/core/java/com/android/server/personalcontext/PersonalContextManagerService.java
+    line: 489
+  pinner:
+    description: Pins files such as the camera app and boot images in memory
+    class: com.android.server.pinner.PinnerService.BinderService
+    aidl: android.app.pinner.IPinnerService
+    source: services/core/java/com/android/server/pinner/PinnerService.java
+    line: 229
+  platform_compat:
+    description: System server internal API for gating and reporting compatibility changes
+    class: com.android.server.compat.PlatformCompat
+    aidl: com.android.internal.compat.IPlatformCompat
+    constant: Context.PLATFORM_COMPAT_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 1230
+  platform_compat_native:
+    description: Entry point to system_server
+    class: com.android.server.compat.PlatformCompatNative
+    aidl: com.android.internal.compat.IPlatformCompatNative
+    constant: Context.PLATFORM_COMPAT_NATIVE_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 1231
+  power:
+    description: "Controlling power management, including \"wake locks,\" which let you keep the device on while you're running long tasks"
+    class: com.android.server.power.PowerManagerService.BinderService
+    aidl: android.os.IPowerManager
+    manager: android.os.PowerManager
+    constant: Context.POWER_SERVICE
+    source: services/core/java/com/android/server/power/PowerManagerService.java
+    line: 1408
+  power_attribution:
+    description: Dump-only binder for power attribution statistics
+    dump_only: true
+    registered_by: com.android.server.power.stats.attribution.PowerAttributionService
+    source: services/core/java/com/android/server/power/stats/attribution/PowerAttributionService.java
+    line: 109
+  powerstats:
+    description: Accessing power stats service
+    class: com.android.server.powerstats.PowerStatsService
+    aidl: android.os.IPowerStatsService
+    manager: android.os.PowerStatsService
+    constant: Context.POWER_STATS_SERVICE
+    source: services/core/java/com/android/server/powerstats/PowerStatsService.java
+    line: 344
+  print:
+    description: Printing and managing printers and print tasks
+    class: com.android.server.print.PrintManagerService.PrintManagerImpl
+    aidl: android.print.IPrintManager
+    manager: android.print.PrintManager
+    constant: Context.PRINT_SERVICE
+    source: services/print/java/com/android/server/print/PrintManagerService.java
+    line: 102
+  processinfo:
+    description: Process state queries for native code
+    class: com.android.server.am.ActivityManagerService.ProcessInfoService
+    aidl: android.os.IProcessInfoService
+    source: services/core/java/com/android/server/am/ActivityManagerService.java
+    line: 2264
+  procstats:
+    description: Process statistics over time (dumpsys procstats)
+    class: com.android.server.am.ProcessStatsService
+    aidl: com.android.internal.app.procstats.IProcessStats
+    registered_by: com.android.server.am.ActivityManagerService
+    source: services/core/java/com/android/server/am/ActivityManagerService.java
+    line: 2257
+  protolog:
+    description: Registering ProtoLog clients
+    class: com.android.internal.protolog.ProtoLogConfigurationServiceImpl
+    aidl: com.android.internal.protolog.IProtoLogConfigurationService
+    constant: Context.PROTOLOG_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 1216
+  protolog_configuration:
+    description: Registering ProtoLog clients
+    class: com.android.internal.protolog.ProtoLogConfigurationServiceImpl
+    aidl: com.android.internal.protolog.IProtoLogConfigurationService
+    constant: Context.PROTOLOG_CONFIGURATION_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 1218
+  recovery:
+    description: Accessing the recovery system service
+    class: com.android.server.recoverysystem.RecoverySystemService
+    aidl: android.os.IRecoverySystem
+    manager: android.os.RecoverySystem
+    constant: Context.RECOVERY_SERVICE
+    source: services/core/java/com/android/server/recoverysystem/RecoverySystemService.java
+    line: 413
+  remote_provisioning:
+    description: Binder service for remote key provisioning
+    class: com.android.server.security.rkp.RemoteProvisioningService.RemoteProvisioningImpl
+    aidl: android.security.rkp.IRemoteProvisioning
+    manager: android.frameworks.rkp.IRemoteProvisioning
+    constant: Context.REMOTE_PROVISIONING_SERVICE
+    source: services/core/java/com/android/server/security/rkp/RemoteProvisioningService.java
+    line: 85
+  resolver:
+    description: Screen rotation resolution through the configured rotation resolver service
+    class: com.android.server.rotationresolver.RotationResolverManagerService.BinderService
+    constant: Context.ROTATION_RESOLVER_SERVICE
+    dump_only: true
+    source: services/core/java/com/android/server/rotationresolver/RotationResolverManagerService.java
+    line: 122
+  resources:
+    description: A service for managing information about ResourcesManagers
+    class: com.android.server.resources.ResourcesManagerService
+    aidl: android.content.res.IResourcesManager
+    constant: Context.RESOURCES_SERVICE
+    source: services/core/java/com/android/server/resources/ResourcesManagerService.java
+    line: 54
+  restrictions:
+    description: Retrieving application restrictions and requesting permissions for restricted operations
+    class: com.android.server.restrictions.RestrictionsManagerService.RestrictionsManagerImpl
+    aidl: android.content.IRestrictionsManager
+    manager: android.content.RestrictionsManager
+    constant: Context.RESTRICTIONS_SERVICE
+    source: services/restrictions/java/com/android/server/restrictions/RestrictionsManagerService.java
+    line: 61
+  rollback:
+    description: Communicating with the rollback manager
+    class: com.android.server.rollback.RollbackManagerServiceImpl
+    aidl: android.content.rollback.IRollbackManager
+    manager: android.content.rollback.RollbackManager
+    constant: Context.ROLLBACK_SERVICE
+    source: services/core/java/com/android/server/rollback/RollbackManagerService.java
+    line: 43
+  runtime:
+    description: Dumpsys-only target reporting runtime and library status
+    class: com.android.server.RuntimeService
+    dump_only: true
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2674
+  scheduling_policy:
+    description: Raises thread priority for audio and other real-time clients on request
+    class: com.android.server.os.SchedulingPolicyService
+    aidl: android.os.ISchedulingPolicyService
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 1632
+  search:
+    description: Handling searches
+    class: com.android.server.search.SearchManagerService
+    aidl: android.app.ISearchManager
+    manager: android.app.SearchManager
+    constant: Context.SEARCH_SERVICE
+    source: services/core/java/com/android/server/search/SearchManagerService.java
+    line: 97
+  search_ui:
+    description: Search UI sessions backed by the configured search service
+    class: com.android.server.searchui.SearchUiManagerService.SearchUiManagerStub
+    aidl: android.app.search.ISearchUiManager
+    constant: Context.SEARCH_UI_SERVICE
+    source: services/searchui/java/com/android/server/searchui/SearchUiManagerService.java
+    line: 75
+  sec_key_att_app_id_provider:
+    description: The KeyAttestationApplicationIdProviderService provides information describing the possible applications identified by a UID
+    class: com.android.server.security.KeyAttestationApplicationIdProviderService
+    aidl: android.security.keystore.IKeyAttestationApplicationIdProvider
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 1619
+  security_state:
+    description: Accessing the security state manager service
+    class: com.android.server.SecurityStateManagerService
+    aidl: android.os.ISecurityStateManager
+    manager: android.os.SecurityStateManager
+    constant: Context.SECURITY_STATE_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2351
+  selection_toolbar:
+    description: Selection toolbar service
+    class: com.android.server.selectiontoolbar.SelectionToolbarManagerService.Stub
+    aidl: android.view.selectiontoolbar.ISelectionToolbarManager
+    manager: android.view.selectiontoolbar.SelectionToolbarManager
+    constant: Context.SELECTION_TOOLBAR_SERVICE
+    source: services/selectiontoolbar/java/com/android/server/selectiontoolbar/SelectionToolbarManagerService.java
+    line: 67
+  sensitive_content_protection_service:
+    description: Service to protect sensitive content during screen share
+    class: com.android.server.SensitiveContentProtectionManagerService.SensitiveContentProtectionManagerServiceBinder
+    aidl: android.view.ISensitiveContentProtectionManager
+    constant: Context.SENSITIVE_CONTENT_PROTECTION_SERVICE
+    source: services/core/java/com/android/server/SensitiveContentProtectionManagerService.java
+    line: 320
+  sensor_privacy:
+    description: Accessing sensor privacy functions
+    class: com.android.server.sensorprivacy.SensorPrivacyService.SensorPrivacyServiceImpl
+    aidl: android.hardware.ISensorPrivacyManager
+    manager: android.hardware.SensorPrivacyManager
+    constant: Context.SENSOR_PRIVACY_SERVICE
+    source: services/core/java/com/android/server/sensorprivacy/SensorPrivacyService.java
+    line: 229
+  serial:
+    description: Access to serial ports
+    class: com.android.server.serial.SerialManagerService
+    aidl: android.hardware.serial.ISerialManager
+    manager: android.hardware.serial.SerialManager
+    constant: Context.SERIAL_SERVICE
+    source: services/serial/java/com/android/server/serial/SerialManagerService.java
+    line: 585
+  shortcut:
+    description: Accessing the launcher shortcut service
+    class: com.android.server.pm.ShortcutService
+    aidl: android.content.pm.IShortcutService
+    manager: android.content.pm.ShortcutManager
+    constant: Context.SHORTCUT_SERVICE
+    source: services/core/java/com/android/server/pm/ShortcutService.java
+    line: 753
+  slice:
+    description: Managing slices
+    class: com.android.server.slice.SliceManagerService
+    aidl: android.app.slice.ISliceManager
+    manager: com.android.server.slice.SliceManagerService
+    constant: Context.SLICE_SERVICE
+    source: services/core/java/com/android/server/slice/SliceManagerService.java
+    line: 680
+  smartspace:
+    description: Smartspace sessions backed by the configured smartspace service
+    class: com.android.server.smartspace.SmartspaceManagerService.SmartspaceManagerStub
+    aidl: android.app.smartspace.ISmartspaceManager
+    constant: Context.SMARTSPACE_SERVICE
+    source: services/smartspace/java/com/android/server/smartspace/SmartspaceManagerService.java
+    line: 79
+  soundtrigger:
+    description: A single SystemService to manage all sound/voice-based sound models on the DSP
+    class: com.android.server.soundtrigger.SoundTriggerService.SoundTriggerServiceStub
+    aidl: com.android.internal.app.ISoundTriggerService
+    constant: Context.SOUND_TRIGGER_SERVICE
+    source: services/voiceinteraction/java/com/android/server/soundtrigger/SoundTriggerService.java
+    line: 257
+  soundtrigger_middleware:
+    description: This is a wrapper around an ISoundTriggerMiddlewareService implementation, which exposes it as a Binder service
+    class: com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareService
+    aidl: android.media.soundtrigger_middleware.ISoundTriggerMiddlewareService
+    constant: Context.SOUND_TRIGGER_MIDDLEWARE_SERVICE
+    source: services/voiceinteraction/java/com/android/server/soundtrigger_middleware/SoundTriggerMiddlewareService.java
+    line: 246
+  speech_recognition:
+    description: System service implementation for Speech Recognizer
+    class: com.android.server.speech.SpeechRecognitionManagerService.SpeechRecognitionManagerServiceStub
+    aidl: android.speech.IRecognitionServiceManager
+    constant: Context.SPEECH_RECOGNITION_SERVICE
+    source: services/core/java/com/android/server/speech/SpeechRecognitionManagerService.java
+    line: 62
+  statsbootstrap:
+    description: Service to assist statsd in logging atoms from bootstrap atoms
+    class: com.android.server.stats.bootstrap.StatsBootstrapAtomService
+    aidl: android.os.IStatsBootstrapAtomService
+    constant: Context.STATS_BOOTSTRAP_ATOM_SERVICE
+    source: services/core/java/com/android/server/stats/bootstrap/StatsBootstrapAtomService.java
+    line: 181
+  statusbar:
+    description: Interacting with the status bar and quick settings
+    class: com.android.server.statusbar.StatusBarManagerService
+    aidl: com.android.internal.statusbar.IStatusBarService
+    manager: android.app.StatusBarManager
+    constant: Context.STATUS_BAR_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2123
+  storagestats:
+    description: Accessing system storage statistics
+    class: com.android.server.usage.StorageStatsService
+    aidl: android.app.usage.IStorageStatsManager
+    manager: android.app.usage.StorageStatsManager
+    constant: Context.STORAGE_STATS_SERVICE
+    source: services/usage/java/com/android/server/usage/StorageStatsService.java
+    line: 121
+  supervision:
+    description: Service for handling system supervision
+    class: com.android.server.supervision.SupervisionService
+    aidl: android.app.supervision.ISupervisionManager
+    manager: android.app.supervision.SupervisionManager
+    constant: Context.SUPERVISION_SERVICE
+    source: services/supervision/java/com/android/server/supervision/SupervisionService.java
+    line: 1756
+  system_config:
+    description: Service class that runs inside the system_server process to handle queries to SystemConfig
+    class: com.android.server.SystemConfigService
+    aidl: android.os.ISystemConfig
+    manager: android.os.SystemConfigManager
+    constant: Context.SYSTEM_CONFIG_SERVICE
+    source: services/java/com/android/server/SystemConfigService.java
+    line: 200
+  system_server_dumper:
+    description: Service used to dump SystemServer state that is not associated with any service
+    class: com.android.server.SystemServer.SystemServerDumper
+    dump_only: true
+    source: services/java/com/android/server/SystemServer.java
+    line: 1005
+  system_update:
+    description: Accessing the system update manager service
+    class: com.android.server.SystemUpdateManagerService
+    aidl: android.os.ISystemUpdateManager
+    manager: android.os.SystemUpdateManager
+    constant: Context.SYSTEM_UPDATE_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2375
+  task_continuity:
+    description: Task continuity (handoff) between companion devices
+    class: com.android.server.companion.datatransfer.continuity.TaskContinuityManagerServiceImpl
+    aidl: android.companion.datatransfer.continuity.ITaskContinuityManager
+    manager: android.companion.datatransfer.continuity.TaskContinuityManager
+    constant: Context.TASK_CONTINUITY_SERVICE
+    source: services/companion/java/com/android/server/companion/datatransfer/continuity/TaskContinuityManagerService.java
+    line: 122
+  telecom:
+    description: Manage telecom-related features of the device
+    aidl: com.android.internal.telecom.ITelecomService
+    manager: android.telecom.TelecomManager
+    constant: Context.TELECOM_SERVICE
+    registered_by: com.android.server.telecom.TelecomLoaderService
+    source: services/telecom/platform/java/com/android/server/telecom/TelecomLoaderService.java
+    line: 80
+    note: Binder is created by the Telecom app (com.android.server.telecom) and registered on its behalf by TelecomLoaderService
+  telephony.registry:
+    description: Telephony state registry that apps register with for callbacks, surviving phone process restarts
+    class: com.android.server.TelephonyRegistry
+    aidl: com.android.internal.telephony.ITelephonyRegistry
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 1655
+  testharness:
+    description: Manages the Test Harness Mode service for setting up test harness mode on the device
+    dump_only: true
+    registered_by: com.android.server.testharness.TestHarnessModeService
+    source: services/core/java/com/android/server/testharness/TestHarnessModeService.java
+    line: 85
+  tethering:
+    description: Managing tethering functions
+    aidl: android.net.ITetheringConnector
+    manager: android.net.TetheringManager
+    constant: Context.TETHERING_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 3612
+    note: Binder is the Tethering module connector, registered on its behalf by SystemServer
+  textclassification:
+    description: Text classification services
+    class: com.android.server.textclassifier.TextClassificationManagerService
+    aidl: android.service.textclassifier.ITextClassifierService
+    constant: Context.TEXT_CLASSIFICATION_SERVICE
+    source: services/core/java/com/android/server/textclassifier/TextClassificationManagerService.java
+    line: 127
+  textservices:
+    description: Accessing text services
+    class: com.android.server.textservices.TextServicesManagerService
+    aidl: com.android.internal.textservice.ITextServicesManager
+    manager: android.view.textservice.TextServicesManager
+    constant: Context.TEXT_SERVICES_MANAGER_SERVICE
+    source: services/core/java/com/android/server/textservices/TextServicesManagerService.java
+    line: 288
+  texttospeech:
+    description: Text-to-speech engine connections
+    class: com.android.server.texttospeech.TextToSpeechManagerService.TextToSpeechManagerServiceStub
+    aidl: android.speech.tts.ITextToSpeechManager
+    constant: Context.TEXT_TO_SPEECH_MANAGER_SERVICE
+    source: services/texttospeech/java/com/android/server/texttospeech/TextToSpeechManagerService.java
+    line: 51
+  theme:
+    description: Theme management
+    class: com.android.server.theming.ThemeBinderService
+    aidl: android.content.theming.IThemeManager
+    constant: Context.THEME_SERVICE
+    registered_by: com.android.server.theming.ThemeManagerService
+    source: services/core/java/com/android/server/theming/ThemeManagerService.java
+    line: 112
+  thermalservice:
+    description: Accessing the thermal service
+    class: com.android.server.power.thermal.ThermalManagerService
+    aidl: android.os.IThermalService
+    manager: android.os.ThermalService
+    constant: Context.THERMAL_SERVICE
+    source: services/core/java/com/android/server/power/thermal/ThermalManagerService.java
+    line: 249
+  time_detector:
+    description: Time suggestions and automatic time detection
+    class: com.android.server.timedetector.TimeDetectorService
+    aidl: android.app.timedetector.ITimeDetectorService
+    manager: android.app.timedetector.TimeDetector
+    constant: Context.TIME_DETECTOR_SERVICE
+    source: services/core/java/com/android/server/timedetector/TimeDetectorService.java
+    line: 110
+  time_zone_detector:
+    description: Time zone suggestions and automatic time zone detection
+    class: com.android.server.timezonedetector.TimeZoneDetectorService
+    aidl: android.app.timezonedetector.ITimeZoneDetectorService
+    manager: android.app.timezonedetector.TimeZoneDetector
+    constant: Context.TIME_ZONE_DETECTOR_SERVICE
+    source: services/core/java/com/android/server/timezonedetector/TimeZoneDetectorService.java
+    line: 137
+  tracing.proxy:
+    description: System_server intermediary between the Perfetto tracing daemon and other components
+    class: com.android.server.tracing.TracingServiceProxy
+    aidl: android.tracing.ITracingServiceProxy
+    source: services/core/java/com/android/server/tracing/TracingServiceProxy.java
+    line: 142
+  tradeinmode:
+    description: Trade-in mode for device evaluation before resale
+    class: com.android.server.TradeInModeService.TradeInMode
+    aidl: android.os.ITradeInMode
+    source: services/core/java/com/android/server/TradeInModeService.java
+    line: 97
+  translation:
+    description: On-device translation sessions
+    class: com.android.server.translation.TranslationManagerService.TranslationManagerServiceStub
+    aidl: android.view.translation.ITranslationManager
+    constant: Context.TRANSLATION_MANAGER_SERVICE
+    source: services/translation/java/com/android/server/translation/TranslationManagerService.java
+    line: 326
+  transparency:
+    description: "Binary transparency: measurements of installed APEXes and system packages"
+    class: com.android.server.BinaryTransparencyService.BinaryTransparencyServiceImpl
+    aidl: com.android.internal.os.IBinaryTransparencyService
+    constant: Context.BINARY_TRANSPARENCY_SERVICE
+    source: services/core/java/com/android/server/BinaryTransparencyService.java
+    line: 1260
+  trust:
+    description: Managing trust agents
+    class: com.android.server.trust.TrustManagerService
+    aidl: android.app.trust.ITrustManager
+    manager: android.app.trust.TrustManager
+    constant: Context.TRUST_SERVICE
+    source: services/core/java/com/android/server/trust/TrustManagerService.java
+    line: 352
+  trust_token:
+    description: A service that manages trust tokens
+    class: com.android.server.security.trusttoken.TrustTokenManagerService.Stub
+    aidl: android.security.trusttoken.ITrustTokenManager
+    manager: android.security.trusttoken.TrustTokenManager
+    constant: Context.TRUST_TOKEN_SERVICE
+    source: services/core/java/com/android/server/security/trusttoken/TrustTokenManagerService.java
+    line: 131
+  tv_ad:
+    description: Interacting with TV client-side advertisement services on the device
+    class: com.android.server.tv.interactive.TvInteractiveAppManagerService.TvAdBinderService
+    aidl: android.media.tv.ad.ITvAdManager
+    manager: android.media.tv.ad.TvAdManager
+    constant: Context.TV_AD_SERVICE
+    source: services/core/java/com/android/server/tv/interactive/TvInteractiveAppManagerService.java
+    line: 571
+  tv_input:
+    description: Interacting with TV inputs on the device
+    class: com.android.server.tv.TvInputManagerService.BinderService
+    aidl: android.media.tv.ITvInputManager
+    manager: android.media.tv.TvInputManager
+    constant: Context.TV_INPUT_SERVICE
+    source: services/core/java/com/android/server/tv/TvInputManagerService.java
+    line: 233
+  tv_interactive_app:
+    description: Interacting with TV interactive applications on the device
+    class: com.android.server.tv.interactive.TvInteractiveAppManagerService.BinderService
+    aidl: android.media.tv.interactive.ITvInteractiveAppManager
+    manager: android.media.tv.interactive.TvInteractiveAppManager
+    constant: Context.TV_INTERACTIVE_APP_SERVICE
+    source: services/core/java/com/android/server/tv/interactive/TvInteractiveAppManagerService.java
+    line: 570
+  tv_tuner_resource_mgr:
+    description: Interacting with TV tuner resources on the device
+    class: com.android.server.tv.tunerresourcemanager.TunerResourceManagerService.BinderService
+    aidl: android.media.tv.tunerresourcemanager.ITunerResourceManager
+    manager: android.media.tv.TunerResourceManager
+    constant: Context.TV_TUNER_RESOURCE_MGR_SERVICE
+    source: services/core/java/com/android/server/tv/tunerresourcemanager/TunerResourceManagerService.java
+    line: 150
+  ui_latency_stats:
+    description: Accessing UI latency stats service
+    class: com.android.server.uilatencystats.UiLatencyStatsService.BinderService
+    aidl: android.uilatencystats.IUiLatencyStats
+    manager: android.uilatencystats.UiLatencyStatsManager
+    constant: Context.UI_LATENCY_STATS_SERVICE
+    source: services/core/java/com/android/server/uilatencystats/UiLatencyStatsService.java
+    line: 80
+  uimode:
+    description: Controlling UI modes
+    class: com.android.server.UiModeManagerService.Stub
+    aidl: android.app.IUiModeManager
+    manager: android.app.UiModeManager
+    constant: Context.UI_MODE_SERVICE
+    source: services/core/java/com/android/server/UiModeManagerService.java
+    line: 695
+  updatelock:
+    description: Managing runtime sequences that must not be interrupted by headless OTA application or similar
+    class: com.android.server.UpdateLockService
+    aidl: android.os.IUpdateLock
+    constant: Context.UPDATE_LOCK_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2384
+  uri_grants:
+    description: Manages URI permission grants between apps
+    class: com.android.server.uri.UriGrantsManagerService
+    aidl: android.app.IUriGrantsManager
+    manager: android.app.UriGrantsManager
+    constant: Context.URI_GRANTS_SERVICE
+    source: services/core/java/com/android/server/uri/UriGrantsManagerService.java
+    line: 250
+  usagestats:
+    description: Querying device usage stats
+    class: com.android.server.usage.UsageStatsService.BinderService
+    aidl: android.app.usage.IUsageStatsManager
+    manager: android.app.usage.UsageStatsManager
+    constant: Context.USAGE_STATS_SERVICE
+    source: services/usage/java/com/android/server/usage/UsageStatsService.java
+    line: 506
+  usb:
+    description: Access to USB devices (as a USB host) and for controlling this device's behavior as a USB device
+    class: com.android.server.usb.UsbService
+    aidl: android.hardware.usb.IUsbManager
+    manager: android.hardware.usb.UsbManager
+    constant: Context.USB_SERVICE
+    source: services/usb/java/com/android/server/usb/UsbService.java
+    line: 131
+  user:
+    description: Managing users on devices that support multiple users
+    class: com.android.server.pm.UserManagerService
+    aidl: android.os.IUserManager
+    manager: android.os.UserManager
+    constant: Context.USER_SERVICE
+    source: services/core/java/com/android/server/pm/UserManagerService.java
+    line: 1312
+  vibrator_manager:
+    description: Accessing the device vibrators, interacting with individual ones and playing synchronized effects on multiple vibrators
+    class: com.android.server.vibrator.VibratorManagerService
+    aidl: android.os.IVibratorManagerService
+    manager: android.os.VibratorManager
+    constant: Context.VIBRATOR_MANAGER_SERVICE
+    source: services/core/java/com/android/server/vibrator/VibratorManagerService.java
+    line: 162
+  virtualdevice:
+    description: Managing virtual devices
+    class: com.android.server.companion.virtual.VirtualDeviceManagerService.VirtualDeviceManagerImpl
+    aidl: android.companion.virtual.IVirtualDeviceManager
+    manager: android.companion.virtual.VirtualDeviceManager
+    constant: Context.VIRTUAL_DEVICE_SERVICE
+    source: services/companion/java/com/android/server/companion/virtual/VirtualDeviceManagerService.java
+    line: 340
+  virtualdevice_native:
+    description: Virtual device manager queries for native code
+    class: com.android.server.companion.virtual.VirtualDeviceManagerService.VirtualDeviceManagerNativeImpl
+    aidl: android.companion.virtualnative.IVirtualDeviceManagerNative
+    source: services/companion/java/com/android/server/companion/virtual/VirtualDeviceManagerService.java
+    line: 342
+  voiceinteraction:
+    description: Voice interaction service and assistant sessions
+    class: com.android.server.voiceinteraction.VoiceInteractionManagerService.VoiceInteractionManagerServiceStub
+    aidl: com.android.internal.app.IVoiceInteractionManagerService
+    constant: Context.VOICE_INTERACTION_MANAGER_SERVICE
+    source: services/voiceinteraction/java/com/android/server/voiceinteraction/VoiceInteractionManagerService.java
+    line: 246
+  vpn_management:
+    description: Manage profiles for the platform built-in VPN
+    class: com.android.server.VpnManagerService
+    aidl: android.net.IVpnManager
+    manager: android.net.VpnManager
+    constant: Context.VPN_MANAGEMENT_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 2362
+  wallpaper:
+    description: Accessing wallpapers
+    aidl: android.app.IWallpaperManager
+    constant: Context.WALLPAPER_SERVICE
+    registered_by: com.android.server.wallpaper.WallpaperManagerService
+    source: services/core/java/com/android/server/wallpaper/WallpaperManagerService.java
+    line: 194
+    note: "Implementation class is read from the config_wallpaperManagerServiceName resource; the default is com.android.server.wallpaper.WallpaperManagerService"
+  wallpaper_effects_generation:
+    description: Wallpaper effects generation through the configured service
+    class: com.android.server.wallpapereffectsgeneration.WallpaperEffectsGenerationManagerService.WallpaperEffectsGenerationManagerStub
+    aidl: android.app.wallpapereffectsgeneration.IWallpaperEffectsGenerationManager
+    constant: Context.WALLPAPER_EFFECTS_GENERATION_SERVICE
+    source: services/wallpapereffectsgeneration/java/com/android/server/wallpapereffectsgeneration/WallpaperEffectsGenerationManagerService.java
+    line: 76
+  wearable_sensing:
+    description: System service for managing sensing AmbientContextEvents on Wearables
+    class: com.android.server.wearable.WearableSensingManagerService.WearableSensingManagerInternal
+    aidl: android.app.wearable.IWearableSensingManager
+    manager: android.app.wearable.WearableSensingManager
+    constant: Context.WEARABLE_SENSING_SERVICE
+    source: services/core/java/com/android/server/wearable/WearableSensingManagerService.java
+    line: 134
+  webviewupdate:
+    description: Private service to wait for the updatable WebView to be ready for use
+    class: com.android.server.webkit.WebViewUpdateService.BinderService
+    aidl: android.webkit.IWebViewUpdateService
+    source: services/core/java/com/android/server/webkit/WebViewUpdateService.java
+    line: 141
+  window:
+    description: Accessing the system's window manager
+    class: com.android.server.wm.WindowManagerService
+    aidl: android.view.IWindowManager
+    manager: android.view.WindowManager
+    constant: Context.WINDOW_SERVICE
+    registered_by: com.android.server.SystemServer
+    source: services/java/com/android/server/SystemServer.java
+    line: 1784
+  window_native:
+    description: Service that exposes native-friendly Window Manager APIs to clients
+    class: com.android.server.wm.WindowManagerNativeService
+    aidl: android.view.IWindowManagerNative
+    registered_by: com.android.server.wm.WindowManagerService
+    source: services/core/java/com/android/server/wm/WindowManagerService.java
+    line: 6179
+module_system_services:
+  android.os.profiling.ProfilingService$Lifecycle:
+    jar: "/apex/com.android.profiling/javalib/service-profiling.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.ThermalObserver:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.connectivity.WearConnectivityService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.debug.WearDebugService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.display.WearDisplayService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.displayoffload.DisplayOffloadService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.gesture.WearGestureService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.healthservices.HealthService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.input.WearInputService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.modes.ModeManagerService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.power.WearPowerService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.settings.WearSettingsService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.systemstatedisplay.SystemStateDisplayService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.clockwork.time.WearTimeService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.ecm.EnhancedConfirmationService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.os.profiling.anomaly.AnomalyDetectorService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.role.RoleService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.safetycenter.SafetyCenterService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.ConnectivityServiceInitializer:
+    jar: "/apex/com.android.tethering/javalib/service-connectivity.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.NetworkStatsServiceInitializer:
+    jar: "/apex/com.android.tethering/javalib/service-connectivity.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.adservices.AdServicesManagerService$Lifecycle:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.appsearch.AppSearchModule$Lifecycle:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.arc.persistent_data_block.ArcPersistentDataBlockService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.bluetooth.BluetoothService:
+    jar: "/apex/com.android.bt/javalib/service-bluetooth.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.compos.IsolatedCompilationService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.crashrecovery.CrashRecoveryModule$Lifecycle:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.deviceconfig.DeviceConfigInit$Lifecycle:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.devicelock.DeviceLockService:
+    jar: "/apex/com.android.devicelock/javalib/service-devicelock.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.devicetodevice.DeviceToDeviceService:
+    jar: "/apex/com.android.bettertogether/javalib/service-device-to-device.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.healthconnect.HealthConnectManagerService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.lowpan.LowpanService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.media.MediaCommunicationService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.npumanager.NpuManagerService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.ondeviceintelligence.OnDeviceIntelligenceManagerService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.ondevicepersonalization.OnDevicePersonalizationSystemService$Lifecycle:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.ranging.RangingService:
+    jar: "/apex/com.android.uwb/javalib/service-ranging.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.safetyevaluator.SafetyEvaluatorManagerService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.scheduling.RebootReadinessManagerService$Lifecycle:
+    jar: "/apex/com.android.scheduling/javalib/service-scheduling.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.sdksandbox.SdkSandboxManagerService$Lifecycle:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.signalcollector.SignalCollectorService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.stats.StatsCompanion$Lifecycle:
+    jar: "/apex/com.android.os.statsd/javalib/service-statsd.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.uwb.UwbService:
+    jar: "/apex/com.android.uwb/javalib/service-uwb.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.wifi.WifiService:
+    jar: "/apex/com.android.wifi/javalib/service-wifi.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.wifi.aware.WifiAwareService:
+    jar: "/apex/com.android.wifi/javalib/service-wifi.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.wifi.p2p.WifiP2pService:
+    jar: "/apex/com.android.wifi/javalib/service-wifi.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.wifi.rtt.RttService:
+    jar: "/apex/com.android.wifi/javalib/service-wifi.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.wifi.scanner.WifiScanningService:
+    jar: "/apex/com.android.wifi/javalib/service-wifi.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.server.wifi.usd.UsdService:
+    jar: "/apex/com.android.wifi/javalib/service-wifi.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.things.server.IoTSystemService:
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
+  com.android.uprobestats.UprobeStatsBridgeService:
+    jar: "/apex/com.android.uprobestats/javalib/service-uprobestats-bridge.jar"
+    note: Started by SystemServer from outside frameworks/base; binder names not yet documented
