@@ -20,14 +20,14 @@ For example, run `jq '.[] | select(.device == "panther")' data/devices.json` or 
 
 The YAML files in [`_data`](_data) describe the Android platform itself, built from the Android Open Source Project in the same layout as [apple-knowledge](https://github.com/hack-different/apple-knowledge/tree/main/_data). Each file opens with a `metadata` block naming its collections. See [CONTRIBUTING](CONTRIBUTING.md#add-reference-data) for the format.
 
-| Area | Covers |
-| --- | --- |
-| System services | Binder services that system_server registers, with their classes and AIDL interfaces |
-| Native daemons and init | init, its `.rc` services, and native daemons such as servicemanager, vold and netd |
-| Partitions and storage | Partition names, dynamic partitions, file systems and mount points |
-| Boot chain and updates | Bootloader stages, Android Verified Boot, A/B slots and OTA updates |
-| HALs and modules | HIDL and AIDL HAL interfaces and Mainline APEX modules |
-| Security and properties | SELinux, permissions, keystore and system properties |
+| Area | Covers | Files |
+| --- | --- | --- |
+| System services | Binder services that system_server and Mainline modules register with servicemanager | [system_services](_data/system_services.yaml) |
+| Native daemons and init | init's boot stages, triggers and `.rc` language, ueventd, and native daemons started from `.rc` files | [init](_data/init.yaml), [daemons](_data/daemons.yaml) |
+| Partitions and storage | Standard partitions, super metadata, fstab format and flags, and the runtime directory layout | [partitions](_data/partitions.yaml), [storage](_data/storage.yaml) |
+| Boot chain and updates | Android Verified Boot, `androidboot.*` arguments, the fastboot protocol, and A/B and Virtual A/B OTA updates | [avb](_data/avb.yaml), [boot_args](_data/boot_args.yaml), [fastboot](_data/fastboot.yaml), [ota](_data/ota.yaml) |
+| HALs and modules | HAL interfaces in the framework compatibility matrices, and APEX modules | [hals](_data/hals.yaml), [apex](_data/apex.yaml) |
+| Security and properties | Platform permissions, AIDs, SELinux policy, Keystore and KeyMint, and system properties | [permissions](_data/permissions.yaml), [aids](_data/aids.yaml), [selinux](_data/selinux.yaml), [keystore](_data/keystore.yaml), [properties](_data/properties.yaml) |
 
 For example, run `yq '.metadata.collections' _data/*.yaml` to list what each file holds.
 
