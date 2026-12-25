@@ -1,0 +1,518 @@
+---
+metadata:
+  description: 'Fastboot protocol: wire commands and getvar variables shared by bootloaders and fastbootd,
+    responses, transports and the host fastboot tool'
+  credits:
+  - rickmark
+  sources:
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/fastboot/constants.h
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/fastboot/README.md
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/fastboot/device/fastboot_device.cpp
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/fastboot/device/commands.cpp
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/fastboot/fastboot.cpp
+  upstream:
+  - project: system/core
+    fork: https://github.com/GrapheneOS/platform_system_core
+    branch: 17-qpr2
+    commit: f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a
+    commit_subject: Snap for 16208812 from 9fae79f8b9315080e84b08b73f6a9666311edb43 to 26Q4-release
+  upstream_note: Read from the newest Google commit beneath the GrapheneOS patches on the 17-qpr2 branch
+    of the GrapheneOS fork. No GrapheneOS commit was used. Intended to match android-17.0.0_r2 (CP4A.261205.010)
+    but not yet compared with android.googlesource.com.
+  collections:
+  - commands
+  - variables
+  - responses
+  - limits
+  - transports
+  - host_commands
+commands:
+  getvar:
+    constant: FB_CMD_GETVAR
+    syntax: getvar:%s
+    fastbootd: true
+    description: Read a variable; the value follows OKAY, and an unknown variable should FAIL
+  download:
+    constant: FB_CMD_DOWNLOAD
+    syntax: download:%08x
+    fastbootd: true
+    description: Announce a download of the given size; the device answers DATA%08x and the image is kept
+      for a later command
+  upload:
+    constant: FB_CMD_UPLOAD
+    syntax: upload
+    fastbootd: false
+    description: Send data staged by the previous command, such as an oem command, back to the host
+  flash:
+    constant: FB_CMD_FLASH
+    syntax: flash:%s
+    fastbootd: true
+    description: Write the downloaded image to the named partition
+  erase:
+    constant: FB_CMD_ERASE
+    syntax: erase:%s
+    fastbootd: true
+    description: Erase the named partition
+  boot:
+    constant: FB_CMD_BOOT
+    syntax: boot
+    fastbootd: false
+    description: Boot the downloaded boot.img from memory
+  set_active:
+    constant: FB_CMD_SET_ACTIVE
+    syntax: set_active:%s
+    fastbootd: true
+    description: Mark a slot active
+  continue:
+    constant: FB_CMD_CONTINUE
+    syntax: continue
+    fastbootd: false
+    description: Continue booting as normal
+  reboot:
+    constant: FB_CMD_REBOOT
+    syntax: reboot
+    fastbootd: true
+    description: Reboot the device
+  shutdown:
+    constant: FB_CMD_SHUTDOWN
+    syntax: shutdown
+    fastbootd: true
+    description: Power the device off
+  reboot-bootloader:
+    constant: FB_CMD_REBOOT_BOOTLOADER
+    syntax: reboot-bootloader
+    fastbootd: true
+    description: Reboot into the bootloader
+  reboot-recovery:
+    constant: FB_CMD_REBOOT_RECOVERY
+    syntax: reboot-recovery
+    fastbootd: true
+    description: Reboot into recovery
+  reboot-fastboot:
+    constant: FB_CMD_REBOOT_FASTBOOT
+    syntax: reboot-fastboot
+    fastbootd: true
+    description: Reboot into fastbootd, the userspace fastboot in recovery
+  create-logical-partition:
+    constant: FB_CMD_CREATE_PARTITION
+    syntax: create-logical-partition:%s:%d
+    fastbootd: true
+    description: Create a logical partition of the given size in super
+  delete-logical-partition:
+    constant: FB_CMD_DELETE_PARTITION
+    syntax: delete-logical-partition:%s
+    fastbootd: true
+    description: Delete a logical partition
+  resize-logical-partition:
+    constant: FB_CMD_RESIZE_PARTITION
+    syntax: resize-logical-partition:%s:%d
+    fastbootd: true
+    description: Resize a logical partition
+  update-super:
+    constant: FB_CMD_UPDATE_SUPER
+    syntax: update-super:%s:%s
+    fastbootd: true
+    description: Write a downloaded lpmake image to super; a last argument of wipe deletes existing logical
+      partitions, otherwise tables are merged
+  oem:
+    constant: FB_CMD_OEM
+    syntax: oem %s
+    fastbootd: true
+    description: Vendor-specific command
+  gsi:
+    constant: FB_CMD_GSI
+    syntax: gsi:%s
+    fastbootd: true
+    description: wipe, disable or status of a DSU (GSI) installation
+  snapshot-update:
+    constant: FB_CMD_SNAPSHOT_UPDATE
+    syntax: snapshot-update:%s
+    fastbootd: true
+    description: cancel or merge a Virtual A/B snapshot update
+  fetch:
+    constant: FB_CMD_FETCH
+    syntax: fetch:%s
+    fastbootd: true
+    description: Read back a partition image from the device
+  flashing:
+    syntax: flashing %s
+    fastbootd: false
+    description: 'Bootloader locking: lock, unlock, lock_critical, unlock_critical, get_unlock_ability.
+      Sent by the host tool; not in constants.h'
+variables:
+  version:
+    constant: FB_VAR_VERSION
+    fastbootd: true
+    description: Protocol version; the README specifies 0.4
+  version-bootloader:
+    constant: FB_VAR_VERSION_BOOTLOADER
+    fastbootd: true
+    description: Bootloader version string
+  version-baseband:
+    constant: FB_VAR_VERSION_BASEBAND
+    fastbootd: true
+    description: Baseband version string
+  version-os:
+    constant: FB_VAR_VERSION_OS
+    fastbootd: true
+    description: OS version
+  version-vndk:
+    constant: FB_VAR_VERSION_VNDK
+    fastbootd: true
+    description: VNDK version
+  product:
+    constant: FB_VAR_PRODUCT
+    fastbootd: true
+    description: Product name
+  serialno:
+    constant: FB_VAR_SERIALNO
+    fastbootd: true
+    description: Serial number
+  secure:
+    constant: FB_VAR_SECURE
+    fastbootd: true
+    description: yes when the bootloader requires signed images
+  unlocked:
+    constant: FB_VAR_UNLOCKED
+    fastbootd: true
+    description: yes when the device is unlocked
+  current-slot:
+    constant: FB_VAR_CURRENT_SLOT
+    fastbootd: true
+    description: Active slot suffix without the underscore
+  max-download-size:
+    constant: FB_VAR_MAX_DOWNLOAD_SIZE
+    fastbootd: true
+    description: Largest download the device accepts
+  has-slot:
+    constant: FB_VAR_HAS_SLOT
+    fastbootd: true
+    description: yes when the partition has A/B slots
+    argument: partition
+  slot-count:
+    constant: FB_VAR_SLOT_COUNT
+    fastbootd: true
+    description: Number of slots
+  partition-size:
+    constant: FB_VAR_PARTITION_SIZE
+    fastbootd: true
+    description: Partition size
+    argument: partition
+  partition-type:
+    constant: FB_VAR_PARTITION_TYPE
+    fastbootd: true
+    description: Filesystem or raw type of a partition
+    argument: partition
+  slot-successful:
+    constant: FB_VAR_SLOT_SUCCESSFUL
+    fastbootd: true
+    description: yes when the slot booted successfully
+  slot-unbootable:
+    constant: FB_VAR_SLOT_UNBOOTABLE
+    fastbootd: true
+    description: yes when the slot is marked unbootable
+  is-logical:
+    constant: FB_VAR_IS_LOGICAL
+    fastbootd: true
+    description: yes when the partition is a logical partition in super
+    argument: partition
+  is-userspace:
+    constant: FB_VAR_IS_USERSPACE
+    fastbootd: true
+    description: yes in fastbootd, no in the bootloader
+  is-force-debuggable:
+    constant: FB_VAR_IS_FORCE_DEBUGGABLE
+    fastbootd: true
+    description: yes when the device boots with force_debuggable
+  hw-revision:
+    constant: FB_VAR_HW_REVISION
+    fastbootd: true
+    description: Hardware revision
+  variant:
+    constant: FB_VAR_VARIANT
+    fastbootd: true
+    description: Hardware variant
+  off-mode-charge:
+    constant: FB_VAR_OFF_MODE_CHARGE_STATE
+    fastbootd: true
+    description: Off-mode charging state
+  battery-voltage:
+    constant: FB_VAR_BATTERY_VOLTAGE
+    fastbootd: true
+    description: Battery voltage
+  battery-soc:
+    constant: FB_VAR_BATTERY_SOC
+    fastbootd: true
+    description: Battery state of charge
+  battery-soc-ok:
+    constant: FB_VAR_BATTERY_SOC_OK
+    fastbootd: true
+    description: yes when the charge is high enough to flash
+  super-partition-name:
+    constant: FB_VAR_SUPER_PARTITION_NAME
+    fastbootd: true
+    description: Name of the super partition, with slot suffix when applicable
+  snapshot-update-status:
+    constant: FB_VAR_SNAPSHOT_UPDATE_STATUS
+    fastbootd: true
+    description: State of a Virtual A/B update
+  cpu-abi:
+    constant: FB_VAR_CPU_ABI
+    fastbootd: true
+    description: Primary CPU ABI
+  system-fingerprint:
+    constant: FB_VAR_SYSTEM_FINGERPRINT
+    fastbootd: true
+    description: Build fingerprint of system
+  vendor-fingerprint:
+    constant: FB_VAR_VENDOR_FINGERPRINT
+    fastbootd: true
+    description: Build fingerprint of vendor
+  dynamic-partition:
+    constant: FB_VAR_DYNAMIC_PARTITION
+    fastbootd: true
+    description: yes when the device uses dynamic partitions
+  first-api-level:
+    constant: FB_VAR_FIRST_API_LEVEL
+    fastbootd: true
+    description: First API level the device shipped with
+  security-patch-level:
+    constant: FB_VAR_SECURITY_PATCH_LEVEL
+    fastbootd: true
+    description: Security patch level
+  treble-enabled:
+    constant: FB_VAR_TREBLE_ENABLED
+    fastbootd: true
+    description: yes when Treble is enabled
+  max-fetch-size:
+    constant: FB_VAR_MAX_FETCH_SIZE
+    fastbootd: true
+    description: Largest size the fetch command returns at once
+  dmesg:
+    constant: FB_VAR_DMESG
+    fastbootd: false
+    description: Kernel log
+  battery-serial-number:
+    constant: FB_VAR_BATTERY_SERIAL_NUMBER
+    fastbootd: true
+    description: Battery serial number
+  battery-part-status:
+    constant: FB_VAR_BATTERY_PART_STATUS
+    fastbootd: true
+    description: Battery part status
+responses:
+  OKAY:
+    description: Command completed
+  FAIL:
+    description: Command failed; the rest of the packet is the reason
+  DATA:
+    description: Ready for the data phase; followed by an 8-digit hex size
+  INFO:
+    description: Progress message printed as "(bootloader) " plus the payload; another response follows
+  TEXT:
+    description: Unformatted message printed as is; another response follows
+limits:
+  FB_COMMAND_SZ:
+    value: 4096
+    description: Maximum command length
+  FB_RESPONSE_SZ:
+    value: 256
+    description: Maximum response length
+transports:
+  usb:
+    interface_class: '0xff'
+    interface_subclass: '0x42'
+    interface_protocol: '0x03'
+    description: Two bulk endpoints; max packet size 64 (full speed), 512 (high speed) or 1024 (SuperSpeed)
+  tcp:
+    port: 5554
+    handshake: FB01
+    description: Each packet is prefixed with an 8-byte big-endian length
+  udp:
+    port: 5554
+    packet_types:
+      '0x00': Error
+      '0x01': Query
+      '0x02': Initialization
+      '0x03': Fastboot
+    description: 4-byte header of ID, flags (bit 0 continuation) and big-endian sequence number; packets
+      of at least 512 bytes
+host_commands:
+- usage: update ZIP
+  section: flashing
+  description: Flash all partitions from an update.zip package.
+- usage: flashall
+  section: flashing
+  description: Flash all partitions from $ANDROID_PRODUCT_OUT. On A/B devices, flashed slot is set as
+    active. Secondary images may be flashed to inactive slot.
+- usage: flash PARTITION [FILENAME]
+  section: flashing
+  description: Flash given partition, using the image from $ANDROID_PRODUCT_OUT if no filename is given.
+- usage: flash vendor_boot:RAMDISK [FILENAME]
+  section: flashing
+  description: Flash vendor_boot ramdisk, fetching the existing vendor_boot image and repackaging it with
+    the new ramdisk.
+- usage: --dtb DTB
+  section: flashing
+  description: If set with flash vendor_boot:RAMDISK, then update the vendor_boot image with provided
+    DTB.
+- usage: devices [-l]
+  section: basics
+  description: 'List devices in bootloader (-l: with device paths).'
+- usage: getvar NAME
+  section: basics
+  description: Display given bootloader variable.
+- usage: reboot [bootloader]
+  section: basics
+  description: Reboot device.
+- usage: flashing lock|unlock
+  section: locking/unlocking
+  description: Lock/unlock partitions for flashing
+- usage: flashing lock_critical|unlock_critical
+  section: locking/unlocking
+  description: Lock/unlock 'critical' bootloader partitions.
+- usage: flashing get_unlock_ability
+  section: locking/unlocking
+  description: Check whether unlocking is allowed (1) or not(0).
+- usage: erase PARTITION
+  section: advanced
+  description: Erase a flash partition.
+- usage: format[:FS_TYPE[:SIZE]] PARTITION
+  section: advanced
+  description: Format a flash partition.
+- usage: set_active SLOT
+  section: advanced
+  description: Set the active slot.
+- usage: oem [COMMAND...]
+  section: advanced
+  description: Execute OEM-specific command.
+- usage: gsi wipe|disable|status
+  section: advanced
+  description: Wipe, disable or show status of a GSI installation (fastbootd only).
+- usage: wipe-super [SUPER_EMPTY]
+  section: advanced
+  description: Wipe the super partition. This will reset it to contain an empty set of default dynamic
+    partitions.
+- usage: create-logical-partition NAME SIZE
+  section: advanced
+  description: Create a logical partition with the given name and size, in the super partition.
+- usage: delete-logical-partition NAME
+  section: advanced
+  description: Delete a logical partition with the given name.
+- usage: resize-logical-partition NAME SIZE
+  section: advanced
+  description: Change the size of the named logical partition.
+- usage: snapshot-update cancel
+  section: advanced
+  description: On devices that support snapshot-based updates, cancel an in-progress update. This may
+    make the device unbootable until it is reflashed.
+- usage: snapshot-update merge
+  section: advanced
+  description: On devices that support snapshot-based updates, finish an in-progress update if it is in
+    the \"merging\" phase.
+- usage: fetch PARTITION OUT_FILE
+  section: advanced
+  description: Fetch a partition image from the device.
+- usage: boot KERNEL [RAMDISK [SECOND]]
+  section: boot image
+  description: Download and boot kernel from RAM.
+- usage: flash:raw PARTITION KERNEL [RAMDISK [SECOND]]
+  section: boot image
+  description: Create boot image and flash it.
+- usage: --dtb DTB
+  section: boot image
+  description: Specify path to DTB for boot image header version 2.
+- usage: --cmdline CMDLINE
+  section: boot image
+  description: Override kernel command line.
+- usage: --base ADDRESS
+  section: boot image
+  description: 'Set kernel base address (default: 0x10000000).'
+- usage: --kernel-offset
+  section: boot image
+  description: 'Set kernel offset (default: 0x00008000).'
+- usage: --ramdisk-offset
+  section: boot image
+  description: 'Set ramdisk offset (default: 0x01000000).'
+- usage: --tags-offset
+  section: boot image
+  description: 'Set tags offset (default: 0x00000100).'
+- usage: --dtb-offset
+  section: boot image
+  description: 'Set dtb offset (default: 0x01100000).'
+- usage: --page-size BYTES
+  section: boot image
+  description: 'Set flash page size (default: 2048).'
+- usage: --header-version VERSION
+  section: boot image
+  description: Set boot image header version.
+- usage: --os-version MAJOR[.MINOR[.PATCH]]
+  section: boot image
+  description: 'Set boot image OS version (default: 0.0.0).'
+- usage: --os-patch-level YYYY-MM-DD
+  section: boot image
+  description: Set boot image OS security patch level.
+- usage: stage IN_FILE
+  section: Android Things
+  description: Sends given file to stage for the next command.
+- usage: get_staged OUT_FILE
+  section: Android Things
+  description: Writes data staged by the last command to a file.
+- usage: -w
+  section: options
+  description: Wipe userdata.
+- usage: -s SERIAL
+  section: options
+  description: Specify a USB device.
+- usage: -s tcp|udp:HOST[:PORT]
+  section: options
+  description: Specify a network device.
+- usage: -S SIZE[K|M|G]
+  section: options
+  description: Break into sparse files no larger than SIZE.
+- usage: --force
+  section: options
+  description: Force a flash operation that may be unsafe.
+- usage: --slot SLOT
+  section: options
+  description: 'Use SLOT; ''all'' for both slots, ''other'' for non-current slot (default: current active
+    slot).'
+- usage: --set-active[=SLOT]
+  section: options
+  description: Sets the active slot before rebooting.
+- usage: --skip-secondary
+  section: options
+  description: Don't flash secondary slots in flashall/update.
+- usage: --skip-reboot
+  section: options
+  description: Don't reboot device after flashing.
+- usage: --disable-verity
+  section: options
+  description: Sets disable-verity when flashing vbmeta.
+- usage: --disable-verification
+  section: options
+  description: Sets disable-verification when flashing vbmeta.
+- usage: --disable-super-optimization
+  section: options
+  description: Disables optimizations on flashing super partition.
+- usage: --exclude-dynamic-partitions
+  section: options
+  description: Excludes flashing of dynamic partitions.
+- usage: --disable-fastboot-info
+  section: options
+  description: Will collects tasks from image list rather than  $OUT/fastboot-info.txt.
+- usage: --fs-options=OPTION[,OPTION]
+  section: options
+  description: Enable filesystem features. OPTION supports casefold, projid, compress
+- usage: --unbuffered
+  section: options
+  description: Don't buffer input or output.
+- usage: --verbose, -v
+  section: options
+  description: Verbose output.
+- usage: --version
+  section: options
+  description: Display version.
+- usage: --help, -h
+  section: options
+  description: Show this message.

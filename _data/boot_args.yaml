@@ -1,0 +1,889 @@
+---
+metadata:
+  description: androidboot.* parameters that the bootloader and libavb pass through the kernel command
+    line or bootconfig, the ro.boot.* properties init derives from them, and the boot reasons bootstat
+    knows
+  credits:
+  - rickmark
+  sources:
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/property_service.cpp
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/first_stage_init.cpp
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/init.cpp
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/selinux.cpp
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/reboot_utils.cpp
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/init/devices.cpp
+  - https://github.com/GrapheneOS/platform_system_core/blob/f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a/bootstat/bootstat.cpp
+  - https://github.com/GrapheneOS/platform_external_avb/blob/d0168f0691745c7e74c1c2ac6d644feb2f23a63c/libavb/avb_cmdline.c
+  - https://github.com/GrapheneOS/platform_external_avb/blob/d0168f0691745c7e74c1c2ac6d644feb2f23a63c/README.md
+  upstream:
+  - project: system/core
+    fork: https://github.com/GrapheneOS/platform_system_core
+    branch: 17-qpr2
+    commit: f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a
+    commit_subject: Snap for 16208812 from 9fae79f8b9315080e84b08b73f6a9666311edb43 to 26Q4-release
+  - project: external/avb
+    fork: https://github.com/GrapheneOS/platform_external_avb
+    branch: 17-qpr2
+    commit: d0168f0691745c7e74c1c2ac6d644feb2f23a63c
+    commit_subject: Snap for 16130228 from 3dec4de9112674f8dc50943d7935d73f0b944417 to 26Q4-release
+  upstream_note: Read from the newest Google commit beneath the GrapheneOS patches on the 17-qpr2 branch
+    of the GrapheneOS fork. No GrapheneOS commit was used. Intended to match android-17.0.0_r2 (CP4A.261205.010)
+    but not yet compared with android.googlesource.com.
+  collections:
+  - property_import
+  - androidboot
+  - derived_properties
+  - boot_reasons
+property_import:
+- step: device_tree
+  description: Files in the Android device-tree firmware node become ro.boot.<name>. Set first, so they
+    win over the command line and bootconfig
+- step: bootconfig
+  description: androidboot.<key> in /proc/bootconfig becomes ro.boot.<key>
+- step: kernel_cmdline
+  description: androidboot.<key>=<value> in /proc/cmdline becomes ro.boot.<key>
+- step: export
+  description: Some ro.boot.* values are copied to legacy properties such as ro.serialno and ro.hardware;
+    see exported_as
+androidboot:
+  androidboot.verifiedbootstate:
+    property: ro.boot.verifiedbootstate
+    set_by: bootloader
+    description: Verified boot state of the device
+    values:
+      green: Locked, key not set by the user
+      yellow: Locked, key set by the user
+      orange: Unlocked
+    consumers:
+    - system/core/init/init.cpp
+    - system/core/fastboot/device/utility.cpp
+    - bootable/recovery/recovery_main.cpp
+    - system/update_engine/payload_consumer/delta_performer.cc
+  androidboot.veritymode:
+    property: ro.boot.veritymode
+    set_by: libavb
+    description: dm-verity error handling chosen from the hashtree error mode
+    values:
+      enforcing: RESTART_AND_INVALIDATE or RESTART
+      eio: EIO
+      logging: LOGGING
+      panicking: PANIC
+      disabled: Hashtree disabled in the top-level vbmeta
+    consumers:
+    - bootable/recovery/update_verifier/update_verifier.cpp
+  androidboot.veritymode.managed:
+    property: ro.boot.veritymode.managed
+    set_by: libavb
+    description: yes when the requested mode is MANAGED_RESTART_AND_EIO
+    values:
+    - 'yes'
+  androidboot.vbmeta.device:
+    property: ro.boot.vbmeta.device
+    set_by: libavb
+    description: Partition holding the top-level vbmeta, as PARTUUID=$(ANDROID_VBMETA_PARTUUID)
+  androidboot.vbmeta.public_key_digest:
+    property: ro.boot.vbmeta.public_key_digest
+    set_by: libavb
+    description: Hex SHA-256 of the public key that signed the top-level vbmeta
+  androidboot.vbmeta.avb_version:
+    property: ro.boot.vbmeta.avb_version
+    set_by: libavb
+    description: libavb major.minor version of the bootloader
+  androidboot.vbmeta.device_state:
+    property: ro.boot.vbmeta.device_state
+    set_by: libavb
+    description: Lock state reported by the bootloader
+    values:
+    - locked
+    - unlocked
+  androidboot.vbmeta.hash_alg:
+    property: ro.boot.vbmeta.hash_alg
+    set_by: libavb
+    description: Digest algorithm for androidboot.vbmeta.digest
+    values:
+    - sha256
+    - sha512
+  androidboot.vbmeta.size:
+    property: ro.boot.vbmeta.size
+    set_by: libavb
+    description: Total size of all vbmeta images that were verified
+  androidboot.vbmeta.digest:
+    property: ro.boot.vbmeta.digest
+    set_by: libavb
+    description: Hex digest over all verified vbmeta images
+  androidboot.vbmeta.invalidate_on_error:
+    property: ro.boot.vbmeta.invalidate_on_error
+    set_by: libavb
+    description: yes when the hashtree error mode is RESTART_AND_INVALIDATE
+    values:
+    - 'yes'
+  androidboot.vbmeta.<partition>.hash_alg:
+    property: ro.boot.vbmeta.<partition>.hash_alg
+    set_by: libavb
+    description: Digest algorithm of a loaded partition
+    values:
+    - sha256
+    - sha512
+    - unknown
+  androidboot.vbmeta.<partition>.digest:
+    property: ro.boot.vbmeta.<partition>.digest
+    set_by: libavb
+    description: Hex digest of a loaded partition
+  androidboot.slot_suffix:
+    property: ro.boot.slot_suffix
+    set_by: bootloader
+    description: Suffix of the slot being booted, such as _a
+    consumers:
+    - system/update_engine/update_engine.rc
+    - bootable/recovery/recovery.cpp
+    - bootable/recovery/update_verifier/update_verifier_main.cpp
+    - external/avb/tools/avbctl/avbctl.cc
+  androidboot.serialno:
+    property: ro.boot.serialno
+    set_by: bootloader
+    description: Serial number; init copies it to ro.serialno
+    exported_as: ro.serialno
+  androidboot.mode:
+    property: ro.boot.mode
+    set_by: bootloader
+    description: Boot mode; charger selects charger mode in first-stage init
+    values:
+    - charger
+    consumers:
+    - system/core/init/first_stage_init.cpp
+    exported_as: ro.bootmode
+    default: unknown
+  androidboot.baseband:
+    property: ro.boot.baseband
+    set_by: bootloader
+    description: Baseband type
+    exported_as: ro.baseband
+    default: unknown
+  androidboot.bootloader:
+    property: ro.boot.bootloader
+    set_by: bootloader
+    description: Bootloader version
+    exported_as: ro.bootloader
+    default: unknown
+  androidboot.hardware:
+    property: ro.boot.hardware
+    set_by: bootloader
+    description: Hardware name used to pick init.${ro.hardware}.rc
+    exported_as: ro.hardware
+    default: unknown
+  androidboot.revision:
+    property: ro.boot.revision
+    set_by: bootloader
+    description: Hardware revision
+    exported_as: ro.revision
+    default: '0'
+  androidboot.product.model:
+    property: ro.boot.product.model
+    set_by: bootloader
+    description: Product model
+    exported_as: ro.product.model
+  androidboot.product.name:
+    property: ro.boot.product.name
+    set_by: bootloader
+    description: Product name
+    exported_as: ro.product.name
+  androidboot.force_normal_boot:
+    property: ro.boot.force_normal_boot
+    set_by: bootloader
+    description: 1 boots Android from the recovery ramdisk on devices without a separate recovery partition
+    values:
+    - '1'
+    consumers:
+    - system/core/init/first_stage_init.cpp
+    exported_as: ro.force_normal_boot
+    exported_when: init is built with OVERRIDE_FORCE_NORMAL_BOOT
+  androidboot.override_force_normal_boot:
+    property: ro.boot.override_force_normal_boot
+    set_by: bootloader
+    description: 1 overrides force_normal_boot
+    values:
+    - '1'
+    consumers:
+    - system/core/init/util.cpp
+  androidboot.selinux:
+    property: ro.boot.selinux
+    set_by: bootloader
+    description: permissive makes SELinux permissive, only in builds that allow it (ALLOW_PERMISSIVE_SELINUX)
+    values:
+    - permissive
+    consumers:
+    - system/core/init/selinux.cpp
+  androidboot.first_stage_console:
+    property: ro.boot.first_stage_console
+    set_by: bootloader
+    description: Shell on the console during first-stage init, only in builds with ALLOW_FIRST_STAGE_CONSOLE
+    values:
+      '0': DISABLED
+      '1': CONSOLE_ON_FAILURE
+      '2': IGNORE_FAILURE
+    consumers:
+    - system/core/init/first_stage_console.cpp
+  androidboot.load_modules_parallel:
+    property: ro.boot.load_modules_parallel
+    set_by: bootloader
+    description: Load first-stage kernel modules in parallel; read from bootconfig only
+    values:
+      'true': NORMAL
+      performance: PERFORMANCE
+      conservative: CONSERVATIVE
+    consumers:
+    - system/core/init/first_stage_init.cpp
+  androidboot.load_modules_parallel_test:
+    property: ro.boot.load_modules_parallel_test
+    set_by: bootloader
+    description: true enables parallel module loading test mode; read from bootconfig only
+    values:
+    - 'true'
+    consumers:
+    - system/core/init/first_stage_init.cpp
+  androidboot.hibernation_resume_device:
+    property: ro.boot.hibernation_resume_device
+    set_by: bootloader
+    description: Block device to resume from hibernation
+    consumers:
+    - system/core/init/first_stage_init.cpp
+  androidboot.init_fatal_panic:
+    property: ro.boot.init_fatal_panic
+    set_by: bootloader
+    description: true makes a fatal init error panic the kernel instead of rebooting
+    values:
+    - 'true'
+    consumers:
+    - system/core/init/reboot_utils.cpp
+  androidboot.init_fatal_reboot_target:
+    property: ro.boot.init_fatal_reboot_target
+    set_by: bootloader
+    description: Reboot target after a fatal init error; bootloader when unset
+    consumers:
+    - system/core/init/reboot_utils.cpp
+  androidboot.partition_map:
+    property: ro.boot.partition_map
+    set_by: bootloader
+    description: Extra partition symlinks as device,partition pairs separated by semicolons
+    consumers:
+    - system/core/init/devices.cpp
+  androidboot.microdroid.mount_vendor:
+    property: ro.boot.microdroid.mount_vendor
+    set_by: bootloader
+    description: 1 makes Microdroid first-stage init mount vendor
+    values:
+    - '1'
+    consumers:
+    - system/core/init/first_stage_mount_microdroid.cpp
+  androidboot.bootreason:
+    property: ro.boot.bootreason
+    set_by: bootloader
+    description: Reason the bootloader gives for this boot; see boot_reasons
+    consumers:
+    - system/core/bootstat/bootstat.cpp
+    - bootable/recovery/recovery.cpp
+  androidboot.boottime:
+    property: ro.boot.boottime
+    set_by: bootloader
+    description: Bootloader stage timings as stage1:time1,...,stageN:timeN
+    consumers:
+    - system/core/bootstat/bootstat.cpp
+  androidboot.boottime_offset:
+    property: ro.boot.boottime_offset
+    set_by: bootloader
+    description: Offset applied to boot time measurements
+    consumers:
+    - system/core/bootstat/bootstat.cpp
+  androidboot.boot_timeout:
+    property: ro.boot.boot_timeout
+    set_by: bootloader
+    description: Seconds before the second-stage boot monitor panics; overrides ro.board.boot_timeout
+    consumers:
+    - system/core/init/init.cpp
+  androidboot.init_rc:
+    property: ro.boot.init_rc
+    set_by: bootloader
+    description: Replaces /system/etc/init/hw/init.rc and the init directories with a single script
+    consumers:
+    - system/core/init/init.cpp
+  androidboot.wait_for_udc:
+    property: ro.boot.wait_for_udc
+    set_by: bootloader
+    description: true makes init wait for the USB device controller outside normal mode
+    values:
+    - 'true'
+    consumers:
+    - system/core/init/init.cpp
+  androidboot.bootchart.enabled:
+    property: ro.boot.bootchart.enabled
+    set_by: bootloader
+    description: Enables bootchart
+    consumers:
+    - system/core/init/bootchart.cpp
+    - system/core/rootdir/init.rc
+  androidboot.console:
+    property: ro.boot.console
+    set_by: bootloader
+    description: Console device for console services; default console
+    consumers:
+    - system/core/init/service.cpp
+  androidboot.serialconsole:
+    property: ro.boot.serialconsole
+    set_by: bootloader
+    description: 0 disables services that need the console
+    values:
+    - '0'
+    consumers:
+    - system/core/init/service.cpp
+  androidboot.disable_runas:
+    property: ro.boot.disable_runas
+    set_by: bootloader
+    description: When set, run-as refuses to run
+    consumers:
+    - system/core/run-as/run-as.cpp
+  androidboot.dynamic_partitions:
+    property: ro.boot.dynamic_partitions
+    set_by: bootloader
+    description: true on devices with dynamic partitions in super
+    values:
+    - 'true'
+    consumers:
+    - system/core/init/reboot.cpp
+    - system/core/fastboot/device/variables.cpp
+    - system/update_engine/aosp/dynamic_partition_control_android.cc
+    - bootable/recovery/recovery_main.cpp
+  androidboot.fake_battery:
+    property: ro.boot.fake_battery
+    set_by: bootloader
+    description: Report a fake battery to healthd
+    consumers:
+    - system/core/healthd/BatteryMonitor.cpp
+  androidboot.quiescent:
+    property: ro.boot.quiescent
+    set_by: bootloader
+    description: Boot without turning on the screen; recovery keeps it across reboots
+    consumers:
+    - bootable/recovery/recovery_main.cpp
+    - bootable/recovery/otautil/sysutil.cpp
+  androidboot.hardware.sku:
+    property: ro.boot.hardware.sku
+    set_by: bootloader
+    description: Hardware SKU
+    consumers:
+    - system/update_engine/aosp/hardware_android.cc
+  androidboot.hardware.cpu.pagesize:
+    property: ro.boot.hardware.cpu.pagesize
+    set_by: bootloader
+    description: Kernel page size; init sets it from getpagesize() when the bootloader does not
+    consumers:
+    - system/core/init/property_service.cpp
+  androidboot.wrist_orientation:
+    property: ro.boot.wrist_orientation
+    set_by: bootloader
+    description: Wear recovery flips the display when set
+    consumers:
+    - bootable/recovery/recovery_ui/wear_ui.cpp
+derived_properties:
+  ro.boot.avb_version:
+    set_by: init
+    description: libavb version from first-stage mount, passed as INIT_AVB_VERSION
+  ro.boot.flash.locked:
+    set_by: init
+    description: 0 when androidboot.verifiedbootstate is orange, else 1; only when ro.oem_unlock_supported
+      is true
+  ro.boot.<dt node>:
+    set_by: init
+    description: Each file in the Android device-tree firmware node, with commas replaced by dots
+boot_reasons:
+  reboot,[empty]:
+    id: 0
+  __BOOTSTAT_UNKNOWN__:
+    id: 1
+  normal:
+    id: 2
+  recovery:
+    id: 3
+  reboot:
+    id: 4
+  PowerKey:
+    id: 5
+  hard_reset:
+    id: 6
+  kernel_panic:
+    id: 7
+  rpm_err:
+    id: 8
+  hw_reset:
+    id: 9
+  tz_err:
+    id: 10
+  adsp_err:
+    id: 11
+  modem_err:
+    id: 12
+  mba_err:
+    id: 13
+  Watchdog:
+    id: 14
+  Panic:
+    id: 15
+  power_key:
+    id: 16
+  power_on:
+    id: 17
+  Reboot:
+    id: 18
+  rtc:
+    id: 19
+  edl:
+    id: 20
+  oem_pon1:
+    id: 21
+  oem_powerkey:
+    id: 22
+  oem_unknown_reset:
+    id: 23
+  'srto: HWWDT reset SC':
+    id: 24
+  'srto: HWWDT reset platform':
+    id: 25
+  'srto: bootloader':
+    id: 26
+  'srto: kernel panic':
+    id: 27
+  'srto: kernel watchdog reset':
+    id: 28
+  'srto: normal':
+    id: 29
+  'srto: reboot':
+    id: 30
+  'srto: reboot-bootloader':
+    id: 31
+  'srto: security watchdog reset':
+    id: 32
+  'srto: wakesrc':
+    id: 33
+  'srto: watchdog':
+    id: 34
+  srto:1-1:
+    id: 35
+  srto:omap_hsmm:
+    id: 36
+  srto:phy0:
+    id: 37
+  srto:rtc0:
+    id: 38
+  srto:touchpad:
+    id: 39
+  watchdog:
+    id: 40
+  watchdogr:
+    id: 41
+  wdog_bark:
+    id: 42
+  wdog_bite:
+    id: 43
+  wdog_reset:
+    id: 44
+  shutdown,:
+    id: 45
+  shutdown,userrequested:
+    id: 46
+  reboot,bootloader:
+    id: 47
+  reboot,cold:
+    id: 48
+  reboot,recovery:
+    id: 49
+  thermal_shutdown:
+    id: 50
+  s3_wakeup:
+    id: 51
+  kernel_panic,sysrq:
+    id: 52
+  kernel_panic,NULL:
+    id: 53
+  kernel_panic,null:
+    id: 53
+  kernel_panic,BUG:
+    id: 54
+  kernel_panic,bug:
+    id: 54
+  bootloader:
+    id: 55
+  cold:
+    id: 56
+  hard:
+    id: 57
+  warm:
+    id: 58
+  reboot,kernel_power_off_charging__reboot_system:
+    id: 59
+  thermal-shutdown:
+    id: 60
+  shutdown,thermal:
+    id: 61
+  shutdown,battery:
+    id: 62
+  reboot,ota:
+    id: 63
+  reboot,factory_reset:
+    id: 64
+  reboot,:
+    id: 65
+  reboot,shell:
+    id: 66
+  reboot,adb:
+    id: 67
+  reboot,userrequested:
+    id: 68
+  shutdown,container:
+    id: 69
+  cold,powerkey:
+    id: 70
+  warm,s3_wakeup:
+    id: 71
+  hard,hw_reset:
+    id: 72
+  shutdown,suspend:
+    id: 73
+  shutdown,hibernate:
+    id: 74
+  power_on_key:
+    id: 75
+  reboot_by_key:
+    id: 76
+  wdt_by_pass_pwk:
+    id: 77
+  reboot_longkey:
+    id: 78
+  powerkey:
+    id: 79
+  usb:
+    id: 80
+  wdt:
+    id: 81
+  tool_by_pass_pwk:
+    id: 82
+  2sec_reboot:
+    id: 83
+  reboot,by_key:
+    id: 84
+  reboot,longkey:
+    id: 85
+  reboot,2sec:
+    id: 86
+  shutdown,thermal,battery:
+    id: 87
+  reboot,its_just_so_hard:
+    id: 88
+  reboot,Its Just So Hard:
+    id: 89
+  reboot,rescueparty:
+    id: 90
+  charge:
+    id: 91
+  oem_tz_crash:
+    id: 92
+  uvlo:
+    id: 93
+  oem_ps_hold:
+    id: 94
+  abnormal_reset:
+    id: 95
+  oemerr_unknown:
+    id: 96
+  reboot_fastboot_mode:
+    id: 97
+  watchdog_apps_bite:
+    id: 98
+  xpu_err:
+    id: 99
+  power_on_usb:
+    id: 100
+  watchdog_rpm:
+    id: 101
+  watchdog_nonsec:
+    id: 102
+  watchdog_apps_bark:
+    id: 103
+  reboot_dmverity_corrupted:
+    id: 104
+  reboot_smpl:
+    id: 105
+  watchdog_sdi_apps_reset:
+    id: 106
+  smpl:
+    id: 107
+  oem_modem_failed_to_powerup:
+    id: 108
+  reboot_normal:
+    id: 109
+  oem_lpass_cfg:
+    id: 110
+  oem_xpu_ns_error:
+    id: 111
+  power_key_press:
+    id: 112
+  hardware_reset:
+    id: 113
+  reboot_by_powerkey:
+    id: 114
+  reboot_verity:
+    id: 115
+  oem_rpm_undef_error:
+    id: 116
+  oem_crash_on_the_lk:
+    id: 117
+  oem_rpm_reset:
+    id: 118
+  reboot,powerloss:
+    id: 119
+  reboot,undervoltage:
+    id: 120
+  factory_cable:
+    id: 121
+  oem_ar6320_failed_to_powerup:
+    id: 122
+  watchdog_rpm_bite:
+    id: 123
+  power_on_cable:
+    id: 124
+  reboot_unknown:
+    id: 125
+  wireless_charger:
+    id: 126
+  '0x776655ff':
+    id: 127
+  oem_thermal_bite_reset:
+    id: 128
+  charger:
+    id: 129
+  pon1:
+    id: 130
+  unknown:
+    id: 131
+  reboot_rtc:
+    id: 132
+  cold_boot:
+    id: 133
+  hard_rst:
+    id: 134
+  power-on:
+    id: 135
+  oem_adsp_resetting_the_soc:
+    id: 136
+  kpdpwr:
+    id: 137
+  oem_modem_timeout_waiting:
+    id: 138
+  usb_chg:
+    id: 139
+  warm_reset_0x02:
+    id: 140
+  warm_reset_0x80:
+    id: 141
+  pon_reason_0xb0:
+    id: 142
+  reboot_download:
+    id: 143
+  reboot_recovery_mode:
+    id: 144
+  oem_sdi_err_fatal:
+    id: 145
+  pmic_watchdog:
+    id: 146
+  software_master:
+    id: 147
+  cold,charger:
+    id: 148
+  cold,rtc:
+    id: 149
+  cold,rtc,2sec:
+    id: 150
+  reboot,tool:
+    id: 151
+  reboot,wdt:
+    id: 152
+  reboot,unknown:
+    id: 153
+  kernel_panic,audit:
+    id: 154
+  kernel_panic,atomic:
+    id: 155
+  kernel_panic,hung:
+    id: 156
+  kernel_panic,hung,rcu:
+    id: 157
+  kernel_panic,init:
+    id: 158
+  kernel_panic,oom:
+    id: 159
+  kernel_panic,stack:
+    id: 160
+  kernel_panic,sysrq,livelock,alarm:
+    id: 161
+  kernel_panic,sysrq,livelock,driver:
+    id: 162
+  kernel_panic,sysrq,livelock,zombie:
+    id: 163
+  kernel_panic,modem:
+    id: 164
+  kernel_panic,adsp:
+    id: 165
+  kernel_panic,dsps:
+    id: 166
+  kernel_panic,wcnss:
+    id: 167
+  kernel_panic,_sde_encoder_phys_cmd_handle_ppdone_timeout:
+    id: 168
+  recovery,quiescent:
+    id: 169
+  reboot,quiescent:
+    id: 170
+  reboot,rtc:
+    id: 171
+  reboot,dm-verity_device_corrupted:
+    id: 172
+  reboot,dm-verity_enforcing:
+    id: 173
+  reboot,keys_clear:
+    id: 174
+  reboot,pmic_off_fault,.*:
+    id: 175
+  reboot,pmic_off_s3rst,.*:
+    id: 176
+  reboot,pmic_off_other,.*:
+    id: 177
+  reboot,userrequested,fastboot:
+    id: 178
+  reboot,userrequested,recovery:
+    id: 179
+  reboot,userrequested,recovery,ui:
+    id: 180
+  shutdown,userrequested,fastboot:
+    id: 181
+  shutdown,userrequested,recovery:
+    id: 182
+  reboot,unknown[0-9]*:
+    id: 183
+  reboot,longkey,.*:
+    id: 184
+  reboot,boringssl-self-check-failed:
+    id: 185
+  reboot,userspace_failed,shutdown_aborted:
+    id: 186
+  reboot,userspace_failed,watchdog_triggered:
+    id: 187
+  reboot,userspace_failed,watchdog_fork:
+    id: 188
+  reboot,userspace_failed,*:
+    id: 189
+  reboot,mount_userdata_failed:
+    id: 190
+  reboot,forcedsilent:
+    id: 191
+  reboot,forcednonsilent:
+    id: 192
+  reboot,thermal,tj.*:
+    id: 193
+  reboot,emergency:
+    id: 194
+  reboot,factory:
+    id: 195
+  reboot,fastboot:
+    id: 196
+  reboot,gsa,hard:
+    id: 197
+  reboot,gsa,soft:
+    id: 198
+  reboot,master_dc,fault_n:
+    id: 199
+  reboot,master_dc,reset:
+    id: 200
+  reboot,ocp:
+    id: 201
+  reboot,pin:
+    id: 202
+  reboot,rom_recovery:
+    id: 203
+  reboot,uvlo:
+    id: 204
+  reboot,uvlo,pmic,if:
+    id: 205
+  reboot,uvlo,pmic,main:
+    id: 206
+  reboot,uvlo,pmic,sub:
+    id: 207
+  reboot,warm:
+    id: 208
+  watchdog,aoc:
+    id: 209
+  watchdog,apc:
+    id: 210
+  watchdog,apc,bl,debug,early:
+    id: 211
+  watchdog,apc,bl,early:
+    id: 212
+  watchdog,apc,early:
+    id: 213
+  watchdog,apm:
+    id: 214
+  watchdog,gsa,hard:
+    id: 215
+  watchdog,gsa,soft:
+    id: 216
+  watchdog,pmucal:
+    id: 217
+  reboot,early,bl:
+    id: 218
+  watchdog,apc,gsa,crashed:
+    id: 219
+  watchdog,apc,bl31,crashed:
+    id: 220
+  watchdog,apc,pbl,crashed:
+    id: 221
+  reboot,memory_protect,hyp:
+    id: 222
+  reboot,tsd,pmic,main:
+    id: 223
+  reboot,tsd,pmic,sub:
+    id: 224
+  reboot,ocp,pmic,main:
+    id: 225
+  reboot,ocp,pmic,sub:
+    id: 226
+  reboot,sys_ldo_ok,pmic,main:
+    id: 227
+  reboot,sys_ldo_ok,pmic,sub:
+    id: 228
+  reboot,smpl_timeout,pmic,main:
+    id: 229
+  reboot,ota,.*:
+    id: 230
+  reboot,periodic,.*:
+    id: 231
+  reboot,early,abl:
+    id: 232
+  reboot,early,bl2:
+    id: 233
+  reboot,longkey,pmic_cold:
+    id: 234
+  reboot,longkey,master_dc:
+    id: 235
+  reboot,ocp2,pmic,if:
+    id: 236
+  reboot,ocp,pmic,if:
+    id: 237
+  reboot,fship.*:
+    id: 238
+  reboot,ocp,.*:
+    id: 239
+  reboot,ntc,pmic,sub:
+    id: 240
+  reboot,telemtemp,pmic,main:
+    id: 241
+  reboot,longkey,powerkey,warmboot:
+    id: 242
+  reboot,longkey,powerkey,false_alarm:
+    id: 243
