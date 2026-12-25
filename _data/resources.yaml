@@ -1,0 +1,867 @@
+---
+metadata:
+  description: Tools, libraries and guides for reverse engineering Android apps, firmware and devices
+  credits:
+  - rickmark
+  collections:
+  - resources
+resources:
+# --- App static analysis and decompilers ---
+- url: https://github.com/skylot/jadx
+  type: repo
+  name: skylot/jadx
+  description: Dex to Java decompiler with a GUI, CLI and plugin API; the default first stop for reading
+    an APK
+  categories:
+  - tool
+  - re
+  - static_analysis
+  - decompiler
+  - java
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/iBotPeaches/Apktool
+  type: repo
+  name: iBotPeaches/Apktool
+  description: Decodes an APK resources and manifest to near-original form and smali, then rebuilds it
+  categories:
+  - tool
+  - re
+  - static_analysis
+  - apk
+  - java
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/google/smali
+  type: repo
+  name: google/smali
+  description: smali / baksmali assembler and disassembler for dex; Google's maintained fork of JesusFreke/smali
+  categories:
+  - tool
+  - re
+  - dex
+  - assembler
+  - java
+  open_source: true
+  license: BSD-3-Clause
+- url: https://github.com/ThexXTURBOXx/dex2jar
+  type: repo
+  name: ThexXTURBOXx/dex2jar
+  description: 'Maintained fork of pxb1988/dex2jar: converts dex to Java class files for JVM decompilers'
+  categories:
+  - tool
+  - re
+  - dex
+  - java
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/androguard/androguard
+  type: repo
+  name: androguard/androguard
+  description: Python library and CLI for parsing APK, dex and binary XML, with call graphs and analysis
+  categories:
+  - library
+  - re
+  - static_analysis
+  - python
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/Vineflower/vineflower
+  type: repo
+  name: Vineflower/vineflower
+  description: Modern Java decompiler (Fernflower fork); pairs with dex2jar output or as a jadx alternative
+  categories:
+  - tool
+  - re
+  - decompiler
+  - java
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/Col-E/Recaf
+  type: repo
+  name: Col-E/Recaf
+  description: Java bytecode editor and decompiler front end that also opens Android dex and APK files
+  categories:
+  - tool
+  - re
+  - decompiler
+  - java
+  open_source: true
+  license: MIT
+- url: https://github.com/Konloch/bytecode-viewer
+  type: repo
+  name: Konloch/bytecode-viewer
+  description: APK, dex and JAR viewer that shows several decompilers side by side
+  categories:
+  - tool
+  - re
+  - decompiler
+  - java
+  open_source: true
+  license: GPL-3.0
+- url: https://www.pnfsoftware.com/jeb/
+  type: tool
+  name: JEB Decompiler
+  description: Commercial dex, native and APK decompiler and debugger from PNF Software
+  categories:
+  - tool
+  - re
+  - decompiler
+  - commercial
+  open_source: false
+- url: https://github.com/CalebFenton/simplify
+  type: repo
+  name: CalebFenton/simplify
+  description: Generic Android deobfuscator that executes dex in a virtual machine and simplifies the
+    result
+  categories:
+  - tool
+  - re
+  - deobfuscation
+  - java
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/rednaga/APKiD
+  type: repo
+  name: rednaga/APKiD
+  description: Identifies packers, protectors, obfuscators and the compiler that built an APK or dex (PEiD
+    for Android)
+  categories:
+  - tool
+  - re
+  - static_analysis
+  - yara
+  - python
+  open_source: true
+  license: GPL-3.0 or commercial
+- url: https://github.com/quark-engine/quark-engine
+  type: repo
+  name: quark-engine/quark-engine
+  description: Rule-based Android malware scoring engine that maps behaviors onto Dalvik bytecode
+  categories:
+  - tool
+  - malware
+  - static_analysis
+  - python
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/MobSF/Mobile-Security-Framework-MobSF
+  type: repo
+  name: MobSF/Mobile-Security-Framework-MobSF
+  description: All-in-one static and dynamic analysis framework for APK, AAB and IPA files
+  categories:
+  - tool
+  - static_analysis
+  - dynamic_analysis
+  - python
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/evilpan/jni_helper
+  type: repo
+  name: evilpan/jni_helper
+  description: Finds JNI function signatures in an APK and applies them in Ghidra, IDA or Binary Ninja
+  categories:
+  - tool
+  - re
+  - jni
+  - native
+  open_source: true
+- url: https://github.com/Ayrx/JNIAnalyzer
+  type: repo
+  name: Ayrx/JNIAnalyzer
+  description: Ghidra extension with scripts for analysing Android NDK libraries and JNI types (Binary
+    Ninja port available)
+  categories:
+  - plugin
+  - ghidra
+  - jni
+  - native
+  open_source: true
+# --- APK editing, signing and bundles ---
+- url: https://github.com/APKLab/APKLab
+  type: repo
+  name: APKLab/APKLab
+  description: VS Code extension wrapping apktool, jadx and signing for decode, edit, rebuild and patch
+  categories:
+  - tool
+  - apk
+  - vscode
+  open_source: true
+  license: AGPL-3.0
+- url: https://github.com/REAndroid/APKEditor
+  type: repo
+  name: REAndroid/APKEditor
+  description: Decompiles, edits, merges split APKs and rebuilds without apktool
+  categories:
+  - tool
+  - apk
+  - java
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/patrickfav/uber-apk-signer
+  type: repo
+  name: patrickfav/uber-apk-signer
+  description: Signs, zipaligns and verifies one or many APKs with v1 to v4 schemes
+  categories:
+  - tool
+  - apk
+  - signing
+  - java
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/google/bundletool
+  type: repo
+  name: google/bundletool
+  description: Official tool for building and converting Android App Bundles (.aab) and APK sets
+  categories:
+  - tool
+  - apk
+  - aab
+  - java
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/shroudedcode/apk-mitm
+  type: repo
+  name: shroudedcode/apk-mitm
+  description: Patches an APK to trust user CAs and drop certificate pinning for HTTPS inspection
+  categories:
+  - tool
+  - apk
+  - network
+  - pinning
+  open_source: true
+  license: MIT
+# --- Disassemblers ---
+- url: https://github.com/NationalSecurityAgency/ghidra
+  type: repo
+  name: Ghidra
+  description: Open-source SRE suite; loads dex, ELF .so and Android kernel images
+  categories:
+  - tool
+  - re
+  - disassembler
+  - decompiler
+  open_source: true
+  license: Apache-2.0
+- url: https://hex-rays.com/ida-pro/
+  type: tool
+  name: IDA Pro
+  description: Commercial disassembler and decompiler with dex and ARM64 support
+  categories:
+  - tool
+  - re
+  - disassembler
+  - commercial
+  open_source: false
+- url: https://binary.ninja
+  type: tool
+  name: Binary Ninja
+  description: Commercial reverse engineering platform; strong for native Android libraries
+  categories:
+  - tool
+  - re
+  - disassembler
+  - commercial
+  open_source: false
+- url: https://github.com/radareorg/radare2
+  type: repo
+  name: radareorg/radare2
+  description: Command-line reversing framework with dex, ELF and ARM support
+  categories:
+  - tool
+  - re
+  - disassembler
+  - c
+  open_source: true
+  license: LGPL-3.0
+- url: https://github.com/rizinorg/cutter
+  type: repo
+  name: rizinorg/cutter
+  description: Qt reversing GUI on rizin, with a Ghidra decompiler plugin
+  categories:
+  - tool
+  - re
+  - disassembler
+  - gui
+  open_source: true
+  license: GPL-3.0
+# --- Dynamic analysis and instrumentation ---
+- url: https://github.com/frida/frida
+  type: repo
+  name: frida/frida
+  description: 'Dynamic instrumentation toolkit: inject JavaScript into Android apps and native processes'
+  categories:
+  - tool
+  - dynamic_analysis
+  - frida
+  - instrumentation
+  open_source: true
+  license: wxWindows-3.1
+- url: https://github.com/sensepost/objection
+  type: repo
+  name: sensepost/objection
+  description: 'Frida-powered runtime exploration: pinning bypass, root detection bypass, heap and filesystem
+    access'
+  categories:
+  - tool
+  - dynamic_analysis
+  - frida
+  - python
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/nowsecure/r2frida
+  type: repo
+  name: nowsecure/r2frida
+  description: Joins radare2 and Frida to inspect and patch live processes
+  categories:
+  - tool
+  - dynamic_analysis
+  - frida
+  - radare2
+  open_source: true
+  license: MIT
+- url: https://github.com/hluwa/frida-dexdump
+  type: repo
+  name: hluwa/frida-dexdump
+  description: Finds and dumps dex files from memory to defeat packers
+  categories:
+  - tool
+  - dynamic_analysis
+  - frida
+  - unpacking
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/Ch0pin/medusa
+  type: repo
+  name: Ch0pin/medusa
+  description: Modular Frida framework for runtime testing and malware analysis of Android and iOS apps
+  categories:
+  - tool
+  - dynamic_analysis
+  - frida
+  - malware
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/m0bilesecurity/RMS-Runtime-Mobile-Security
+  type: repo
+  name: m0bilesecurity/RMS-Runtime-Mobile-Security
+  description: Web UI for Frida to trace, hook and inspect Android and iOS apps at runtime
+  categories:
+  - tool
+  - dynamic_analysis
+  - frida
+  - gui
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/nccgroup/house
+  type: repo
+  name: nccgroup/house
+  description: Web UI for Frida hooking and method tracing on Android
+  categories:
+  - tool
+  - dynamic_analysis
+  - frida
+  - gui
+  open_source: true
+  license: MIT
+- url: https://github.com/FrenchYeti/dexcalibur
+  type: repo
+  name: FrenchYeti/dexcalibur
+  description: Frida-based dynamic analysis platform for Android apps; v2 is renamed Reversense
+  categories:
+  - tool
+  - dynamic_analysis
+  - frida
+  open_source: true
+  license: AGPL-3.0
+- url: https://github.com/WithSecureLabs/drozer
+  type: repo
+  name: WithSecureLabs/drozer
+  description: Attack-surface tool for exported activities, services, providers and broadcast receivers
+    over IPC
+  categories:
+  - tool
+  - dynamic_analysis
+  - ipc
+  - python
+  open_source: true
+  license: BSD-3-Clause
+- url: https://github.com/foundryzero/binder-trace
+  type: repo
+  name: foundryzero/binder-trace
+  description: 'Intercepts and parses Binder transactions: Wireshark for Binder'
+  categories:
+  - tool
+  - dynamic_analysis
+  - binder
+  - frida
+  open_source: true
+  license: MIT
+- url: https://github.com/Genymobile/scrcpy
+  type: repo
+  name: Genymobile/scrcpy
+  description: Mirrors and controls an Android device over adb with low latency
+  categories:
+  - tool
+  - adb
+  - device
+  open_source: true
+  license: Apache-2.0
+# --- Root and hooking frameworks ---
+- url: https://github.com/topjohnwu/Magisk
+  type: repo
+  name: topjohnwu/Magisk
+  description: Systemless root by patching boot or init_boot, with modules, Zygisk and magiskboot
+  categories:
+  - tool
+  - root
+  - boot
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/tiann/KernelSU
+  type: repo
+  name: tiann/KernelSU
+  description: Kernel-based root for Android GKI devices, with modules
+  categories:
+  - tool
+  - root
+  - kernel
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/bmax121/APatch
+  type: repo
+  name: bmax121/APatch
+  description: Kernel patch based root (KernelPatch) for ARM64 kernels without source
+  categories:
+  - tool
+  - root
+  - kernel
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/LSPosed/LSPosed
+  type: repo
+  name: LSPosed/LSPosed
+  description: Xposed framework on Zygisk / Riru for hooking Java methods system-wide; active again in
+    the v2.x series
+  categories:
+  - tool
+  - root
+  - hooking
+  - xposed
+  open_source: true
+- url: https://github.com/NVISOsecurity/AlwaysTrustUserCerts
+  type: repo
+  name: NVISOsecurity/AlwaysTrustUserCerts
+  description: Magisk / KernelSU module that copies user CAs into the system store
+  categories:
+  - tool
+  - root
+  - network
+  open_source: true
+# --- Network interception ---
+- url: https://github.com/mitmproxy/mitmproxy
+  type: repo
+  name: mitmproxy/mitmproxy
+  description: Scriptable HTTPS interception proxy
+  categories:
+  - tool
+  - network
+  - proxy
+  - python
+  open_source: true
+  license: MIT
+- url: https://github.com/httptoolkit/httptoolkit
+  type: repo
+  name: httptoolkit/httptoolkit
+  description: HTTP(S) interception with one-click Android device and emulator setup
+  categories:
+  - tool
+  - network
+  - proxy
+  open_source: true
+- url: https://portswigger.net/burp
+  type: tool
+  name: Burp Suite
+  description: Commercial (with free Community edition) web and API interception proxy
+  categories:
+  - tool
+  - network
+  - proxy
+  - commercial
+  open_source: false
+- url: https://github.com/emanuele-f/PCAPdroid
+  type: repo
+  name: emanuele-f/PCAPdroid
+  description: On-device traffic capture and TLS decryption without root, using a VPN service
+  categories:
+  - tool
+  - network
+  - pcap
+  open_source: true
+  license: GPL-3.0
+# --- Emulation and virtualization ---
+- url: https://developer.android.com/studio/run/emulator
+  type: tool
+  name: Android Emulator
+  description: Official QEMU-based emulator in Android Studio; Google APIs images without Play Store can
+    be rooted with adb root
+  categories:
+  - tool
+  - emulation
+  - qemu
+  open_source: true
+- url: https://github.com/google/android-cuttlefish
+  type: repo
+  name: google/android-cuttlefish
+  description: Host packages for Cuttlefish, the configurable virtual Android device that runs AOSP builds
+    in crosvm or QEMU
+  categories:
+  - tool
+  - emulation
+  - virtualization
+  - aosp
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/newbit1/rootAVD
+  type: repo
+  name: newbit1/rootAVD
+  description: Roots Android Studio emulator images with Magisk (GitHub copy archived; development moved
+    to GitLab)
+  categories:
+  - tool
+  - emulation
+  - root
+  open_source: true
+  license: GPL-3.0
+- url: https://www.genymotion.com
+  type: tool
+  name: Genymotion
+  description: Commercial Android emulator for desktop and cloud
+  categories:
+  - tool
+  - emulation
+  - commercial
+  open_source: false
+- url: https://www.corellium.com
+  type: tool
+  name: Corellium
+  description: Commercial ARM virtualization of Android and iOS devices for security research
+  categories:
+  - tool
+  - emulation
+  - virtualization
+  - commercial
+  open_source: false
+- url: https://github.com/zhkl0228/unidbg
+  type: repo
+  name: zhkl0228/unidbg
+  description: Emulates Android ARM32 / ARM64 native libraries (and iOS) on Unicorn to call JNI functions
+    without a device
+  categories:
+  - tool
+  - emulation
+  - native
+  - unicorn
+  - java
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/qilingframework/qiling
+  type: repo
+  name: qilingframework/qiling
+  description: Cross-platform binary emulation framework on Unicorn, with Linux / Android ELF support
+  categories:
+  - tool
+  - emulation
+  - unicorn
+  - python
+  open_source: true
+  license: GPL-2.0
+- url: https://github.com/AeonLucid/AndroidNativeEmu
+  type: repo
+  name: AeonLucid/AndroidNativeEmu
+  description: Partly emulates Android native libraries and JNI on Unicorn (educational)
+  categories:
+  - tool
+  - emulation
+  - native
+  - unicorn
+  - python
+  open_source: true
+  license: GPL-3.0
+# --- Firmware, OTA and boot images ---
+- url: https://github.com/ssut/payload-dumper-go
+  type: repo
+  name: ssut/payload-dumper-go
+  description: Fast extractor for partition images from A/B OTA payload.bin
+  categories:
+  - tool
+  - firmware
+  - ota
+  - go
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/vm03/payload_dumper
+  type: repo
+  name: vm03/payload_dumper
+  description: Python payload.bin extractor for full and incremental OTAs
+  categories:
+  - tool
+  - firmware
+  - ota
+  - python
+  open_source: true
+- url: https://github.com/cfig/Android_boot_image_editor
+  type: repo
+  name: cfig/Android_boot_image_editor
+  description: Unpacks and repacks boot, vendor_boot, init_boot, dtbo, vbmeta and super images
+  categories:
+  - tool
+  - firmware
+  - boot
+  - avb
+  open_source: true
+  license: Apache-2.0
+- url: https://xdaforums.com/t/tool-android-image-kitchen-unpack-repack-kernel-ramdisk-win-android-linux-mac.2073775/
+  type: tool
+  name: osm0sis Android Image Kitchen
+  description: Unpack and repack kernel and ramdisk of boot and recovery images
+  categories:
+  - tool
+  - firmware
+  - boot
+  open_source: true
+- url: https://github.com/LonelyFool/lpunpack_and_lpmake
+  type: repo
+  name: LonelyFool/lpunpack_and_lpmake
+  description: Standalone build of AOSP lpunpack and lpmake for dynamic partition super images
+  categories:
+  - tool
+  - firmware
+  - super
+  open_source: true
+- url: https://github.com/sebaubuntu-python/dumpyara
+  type: repo
+  name: sebaubuntu-python/dumpyara
+  description: Dumps a vendor firmware package into a browsable tree of partitions and files
+  categories:
+  - tool
+  - firmware
+  - python
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/AndroidDumps/Firmware_extractor
+  type: repo
+  name: AndroidDumps/Firmware_extractor
+  description: Extracts images from many vendor firmware archive formats
+  categories:
+  - tool
+  - firmware
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/bkerler/oppo_decrypt
+  type: repo
+  name: bkerler/oppo_decrypt
+  description: Decrypts Oppo .ofp and OnePlus .ops firmware
+  categories:
+  - tool
+  - firmware
+  - oppo
+  - oneplus
+  open_source: true
+- url: https://github.com/marin-m/vmlinux-to-elf
+  type: repo
+  name: marin-m/vmlinux-to-elf
+  description: Turns a raw or compressed kernel image into an ELF with recovered kallsyms symbols
+  categories:
+  - tool
+  - kernel
+  - firmware
+  open_source: true
+  license: GPL-3.0
+# --- Bootrom, flashing and kernel ---
+- url: https://github.com/bkerler/edl
+  type: repo
+  name: bkerler/edl
+  description: Qualcomm Emergency Download (EDL, Sahara / Firehose) client for flashing and reading
+  categories:
+  - tool
+  - qualcomm
+  - edl
+  - bootrom
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/bkerler/mtkclient
+  type: repo
+  name: bkerler/mtkclient
+  description: 'MediaTek BROM / preloader client: dump, flash, unlock, bypass SLA / DAA'
+  categories:
+  - tool
+  - mediatek
+  - bootrom
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/Benjamin-Dobell/Heimdall
+  type: repo
+  name: Benjamin-Dobell/Heimdall
+  description: Open-source flashing tool for Samsung Download (Odin) mode
+  categories:
+  - tool
+  - samsung
+  - flashing
+  open_source: true
+  license: MIT
+- url: https://github.com/google/syzkaller
+  type: repo
+  name: google/syzkaller
+  description: Coverage-guided kernel fuzzer, widely used on Android kernels
+  categories:
+  - tool
+  - fuzzing
+  - kernel
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/F8LEFT/SoFixer
+  type: repo
+  name: F8LEFT/SoFixer
+  description: Rebuilds section headers of a native .so dumped from memory
+  categories:
+  - tool
+  - native
+  - unpacking
+  open_source: true
+  license: BSD-3-Clause
+# --- Cross-platform app frameworks ---
+- url: https://github.com/Perfare/Il2CppDumper
+  type: repo
+  name: Perfare/Il2CppDumper
+  description: Recovers classes, methods and strings from Unity IL2CPP libil2cpp.so and global-metadata.dat
+  categories:
+  - tool
+  - unity
+  - il2cpp
+  open_source: true
+  license: MIT
+- url: https://github.com/vfsfitvnm/frida-il2cpp-bridge
+  type: repo
+  name: vfsfitvnm/frida-il2cpp-bridge
+  description: Frida module to trace and hook Unity IL2CPP games at runtime
+  categories:
+  - tool
+  - unity
+  - il2cpp
+  - frida
+  open_source: true
+  license: MIT
+- url: https://github.com/worawit/blutter
+  type: repo
+  name: worawit/blutter
+  description: Flutter libapp.so reversing tool that recovers Dart objects and generates Frida scripts
+  categories:
+  - tool
+  - flutter
+  - dart
+  open_source: true
+  license: MIT
+- url: https://github.com/Impact-I/reFlutter
+  type: repo
+  name: Impact-I/reFlutter
+  description: Patches the Flutter engine to dump Dart offsets and route traffic to a proxy
+  categories:
+  - tool
+  - flutter
+  - dart
+  - network
+  open_source: true
+  license: GPL-3.0
+- url: https://github.com/P1sec/hermes-dec
+  type: repo
+  name: P1sec/hermes-dec
+  description: Disassembler and decompiler for React Native Hermes bytecode (index.android.bundle)
+  categories:
+  - tool
+  - react_native
+  - hermes
+  - python
+  open_source: true
+  license: AGPL-3.0
+# --- AI-assisted reversing (MCP / LLM) ---
+- url: https://github.com/zinja-coder/jadx-ai-mcp
+  type: repo
+  name: zinja-coder/jadx-ai-mcp
+  description: jadx plugin plus MCP server so an LLM can browse and query a decompiled APK
+  categories:
+  - ai
+  - mcp
+  - static_analysis
+  - jadx
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/zinja-coder/apktool-mcp-server
+  type: repo
+  name: zinja-coder/apktool-mcp-server
+  description: MCP server over apktool for manifest, resource and smali analysis by an LLM
+  categories:
+  - ai
+  - mcp
+  - static_analysis
+  - apktool
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/Qtty/jadx-mcp-server
+  type: repo
+  name: Qtty/jadx-mcp-server
+  description: Standalone MCP server that decompiles and searches APKs through the jadx library
+  categories:
+  - ai
+  - mcp
+  - static_analysis
+  - jadx
+  open_source: true
+- url: https://github.com/mobile-next/mobile-mcp
+  type: repo
+  name: mobile-next/mobile-mcp
+  description: MCP server that drives Android devices and emulators (and iOS) through accessibility trees
+    and screenshots
+  categories:
+  - ai
+  - mcp
+  - dynamic_analysis
+  - automation
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/LaurieWired/GhidraMCP
+  type: repo
+  name: LaurieWired/GhidraMCP
+  description: Ghidra MCP server, useful for native Android libraries
+  categories:
+  - ai
+  - mcp
+  - ghidra
+  open_source: true
+  license: Apache-2.0
+- url: https://github.com/mrexodia/ida-pro-mcp
+  type: repo
+  name: mrexodia/ida-pro-mcp
+  description: IDA Pro MCP server (idalib-mcp recommended for headless use)
+  categories:
+  - ai
+  - mcp
+  - ida
+  open_source: true
+  license: MIT
+# --- Guides and curated lists ---
+- url: https://github.com/OWASP/mastg
+  title: OWASP Mobile Application Security Testing Guide (MASTG)
+  type: article
+- url: https://github.com/maddiestone/AndroidAppRE
+  title: 'Maddie Stone: Android App Reverse Engineering 101 workshop'
+  type: article
+- url: https://github.com/ashishb/android-security-awesome
+  title: android-security-awesome (curated list)
+  type: article
+- url: https://github.com/user1342/Awesome-Android-Reverse-Engineering
+  title: Awesome Android Reverse Engineering (curated list)
+  type: article
+- url: https://github.com/muyang520/awesome-mobile-re-mcp-skills
+  title: awesome-mobile-re-mcp-skills (AI / MCP tools for mobile RE)
+  type: article
